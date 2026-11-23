@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Biblia Online (RV1960, NTV, LBLA) | Pulso de Fe — Evangelista Santiago Delgado</title>
+  <meta name="description" content="Biblia Online de Pulso de Fe (pulsodefe.auraflowtech.lat): lee, busca y escucha la Santa Biblia gratis en español (Reina-Valera 1960, NTV, LBLA) con audio y música de oración.">
+  <meta name="keywords" content="Biblia Online Pulso de Fe, Santa Biblia Reina Valera 1960 audio, leer Biblia gratis, Pulso de Fe Santiago Delgado, Biblia en español">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://pulsodefe.auraflowtech.lat/biblia">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:site_name" content="Pulso de Fe">
+  <meta property="og:title" content="Biblia Online (RV1960, NTV, LBLA) | Pulso de Fe">
+  <meta property="og:description" content="Lee, subraya y escucha la Biblia gratis en español mientras disfrutas música cristiana de oración en Pulso de Fe.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pulsodefe.auraflowtech.lat/biblia">
+  <meta property="og:image" content="https://pulsodefe.auraflowtech.lat/img/biblia-pulsodefe.jpg">
+  <meta property="og:locale" content="es_CR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Biblia Online | Pulso de Fe">
+  <meta name="twitter:description" content="Lee, subraya y escucha la Biblia gratis en español en Pulso de Fe.">
+  <meta name="twitter:image" content="https://pulsodefe.auraflowtech.lat/img/biblia-pulsodefe.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pulso de Fe">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/jpeg" href="img/icon-pulsodefe.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/icon-pulsodefe.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a id="backToSite" href="/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg transition-colors">
+          ← Volver
+        </a>
+        <img src="img/icon-pulsodefe.jpg" alt="Logo Pulso de Fe" class="w-9 h-9 rounded-xl object-cover border border-amber-500/30 shrink-0" />
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Biblia — Pulso de Fe</h1>
+          <p class="text-[11px] text-slate-400">Palabra de Dios en línea y audio</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-1.5 w-full md:w-auto">
+        <button id="myUnderlinesBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-amber-300 text-xs font-semibold transition-colors" title="Ver mis versículos subrayados">
+          <span>🔖</span> <span class="hidden md:inline">Subrayados</span>
+        </button>
+        <button id="bibleAiBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-indigo-300 text-xs font-semibold transition-colors" title="Preguntar al Asistente Bíblico IA (RV1960)">
+          <span>✨</span> <span class="hidden sm:inline">Asistente IA</span>
+        </button>
+        <button id="musicDrawerBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-semibold transition-colors" title="Escuchar música cristiana mientras lees">
+          <span id="musicBtnIcon">🎵</span> <span id="musicBtnLabel" class="hidden sm:inline">Música</span>
+        </button>
+        <button id="audioBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold transition-colors" title="Escuchar capítulo en audio">
+          <span id="audioIcon">🔊</span> <span id="audioLabel">Escuchar</span>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="fontDownBtn" type="button" title="Reducir texto" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300">A-</button>
+          <button id="fontUpBtn" type="button" title="Aumentar texto" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300">A+</button>
+          <button id="themeModeBtn" type="button" title="Cambiar modo Oscuro / Sepia" class="px-2 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs">📜</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 pb-3 grid grid-cols-12 gap-2">
+      <select id="bookSelect" aria-label="Libro" class="col-span-5 bg-slate-900 border border-slate-800 rounded-xl px-2.5 sm:px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+      <select id="chapterSelect" aria-label="Capítulo" class="col-span-3 bg-slate-900 border border-slate-800 rounded-xl px-2 sm:px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none"></select>
+      <select id="versionSelect" aria-label="Versión" class="col-span-4 bg-slate-900 border border-slate-800 rounded-xl px-2 sm:px-3 py-2 text-base sm:text-sm text-amber-300 font-semibold focus:border-amber-500 focus:outline-none">
+        <optgroup label="Español">
+          <option value="RV1960">Reina-Valera 1960</option>
+          <option value="NTV">NTV (Nueva Traducción Viviente)</option>
+          <option value="LBLA">LBLA (Biblia de las Américas)</option>
+          <option value="RV2004">Reina-Valera Gómez 2004</option>
+          <option value="BTX3">Biblia Textual (BTX 3ª ed.)</option>
+          <option value="PDT">Palabra de Dios para Todos (PDT)</option>
+          <option value="NTBT">Nueva Traducción BibliaTodo</option>
+        </optgroup>
+        <optgroup label="English">
+          <option value="NKJV">NKJV (New King James)</option>
+          <option value="ESV">ESV (English Standard)</option>
+          <option value="NLT">NLT (New Living)</option>
+          <option value="KJV">KJV (King James)</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <form id="bibleSearchForm" class="max-w-5xl mx-auto px-4 pb-3 flex gap-2">
+      <input id="bibleSearchInput" type="text" placeholder="Buscar palabra en la Biblia (ej: paz, ansiedad, amor, fe)..." class="min-w-0 flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-base sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+      <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0">Buscar</button>
+    </form>
+  </header>
+
+  <section id="searchResultsBox" class="hidden max-w-3xl w-full mx-auto px-4 pt-6">
+    <div class="rounded-2xl bg-slate-900/90 border border-amber-500/30 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="searchResultsTitle" class="text-xs font-bold uppercase tracking-wider text-amber-400">Resultados</h3>
+        <button id="closeSearchBtn" type="button" class="text-xs text-slate-400 hover:text-white">Cerrar ✕</button>
+      </div>
+      <div id="searchResultsList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+    <div class="mb-6 flex items-baseline justify-between border-b border-slate-800/80 pb-4">
+      <h2 id="chapterTitle" class="font-serif text-2xl sm:text-3xl font-bold text-white">Juan 3</h2>
+      <span id="versionBadge" class="text-xs font-semibold text-amber-400 uppercase tracking-wider">RV1960</span>
+    </div>
+
+    <div id="versesContainer" class="space-y-3 text-base sm:text-lg leading-relaxed text-slate-200">
+      <p class="text-slate-400 text-sm">Cargando capítulo...</p>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-slate-800/80 flex items-center justify-between gap-4">
+      <button id="prevChapterBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm font-semibold text-slate-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Capítulo anterior
+      </button>
+      <button id="nextChapterBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Siguiente capítulo →
+      </button>
+    </div>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 border border-amber-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Versículo copiado
+  </div>
+  <audio id="bibleAudio" playsinline preload="auto" class="hidden"></audio>
+
+  <script>
+    (function () {
+      const isSubpath = window.location.pathname.startsWith('/evangelista');
+      const apiBase = isSubpath ? '/evangelista/api' : '/api';
+      const backLink = document.getElementById('backToSite');
+      if (backLink) backLink.href = isSubpath ? '/evangelista/' : '/';
+
+      const BOOKS = [
+        [1,'Génesis',50,'AT'],[2,'Éxodo',40,'AT'],[3,'Levítico',27,'AT'],[4,'Números',36,'AT'],[5,'Deuteronomio',34,'AT'],
+        [6,'Josué',24,'AT'],[7,'Jueces',21,'AT'],[8,'Rut',4,'AT'],[9,'1 Samuel',31,'AT'],[10,'2 Samuel',24,'AT'],
+        [11,'1 Reyes',22,'AT'],[12,'2 Reyes',25,'AT'],[13,'1 Crónicas',29,'AT'],[14,'2 Crónicas',36,'AT'],[15,'Esdras',10,'AT'],
+        [16,'Nehemías',13,'AT'],[17,'Ester',10,'AT'],[18,'Job',42,'AT'],[19,'Salmos',150,'AT'],[20,'Proverbios',31,'AT'],
+        [21,'Eclesiastés',12,'AT'],[22,'Cantares',8,'AT'],[23,'Isaías',66,'AT'],[24,'Jeremías',52,'AT'],[25,'Lamentaciones',5,'AT'],
+        [26,'Ezequiel',48,'AT'],[27,'Daniel',12,'AT'],[28,'Oseas',14,'AT'],[29,'Joel',3,'AT'],[30,'Amós',9,'AT'],
+        [31,'Abdías',1,'AT'],[32,'Jonás',4,'AT'],[33,'Miqueas',7,'AT'],[34,'Nahúm',3,'AT'],[35,'Habacuc',3,'AT'],
+        [36,'Sofonías',3,'AT'],[37,'Hageo',2,'AT'],[38,'Zacarías',14,'AT'],[39,'Malaquías',4,'AT'],
+        [40,'Mateo',28,'NT'],[41,'Marcos',16,'NT'],[42,'Lucas',24,'NT'],[43,'Juan',21,'NT'],[44,'Hechos',28,'NT'],
+        [45,'Romanos',16,'NT'],[46,'1 Corintios',16,'NT'],[47,'2 Corintios',13,'NT'],[48,'Gálatas',6,'NT'],[49,'Efesios',6,'NT'],
+        [50,'Filipenses',4,'NT'],[51,'Colosenses',4,'NT'],[52,'1 Tesalonicenses',5,'NT'],[53,'2 Tesalonicenses',3,'NT'],
+        [54,'1 Timoteo',6,'NT'],[55,'2 Timoteo',4,'NT'],[56,'Tito',3,'NT'],[57,'Filemón',1,'NT'],[58,'Hebreos',13,'NT'],
+        [59,'Santiago',5,'NT'],[60,'1 Pedro',5,'NT'],[61,'2 Pedro',3,'NT'],[62,'1 Juan',5,'NT'],[63,'2 Juan',1,'NT'],
+        [64,'3 Juan',1,'NT'],[65,'Judas',1,'NT'],[66,'Apocalipsis',22,'NT']
+      ];
+
+      const bookSelect = document.getElementById('bookSelect');
+      const chapterSelect = document.getElementById('chapterSelect');
+      const versionSelect = document.getElementById('versionSelect');
+      const chapterTitle = document.getElementById('chapterTitle');
+      const versionBadge = document.getElementById('versionBadge');
+      const versesContainer = document.getElementById('versesContainer');
+      const prevBtn = document.getElementById('prevChapterBtn');
+      const nextBtn = document.getElementById('nextChapterBtn');
+      const audioBtn = document.getElementById('audioBtn');
+      const audioIcon = document.getElementById('audioIcon');
+      const audioLabel = document.getElementById('audioLabel');
+      const toast = document.getElementById('toast');
+
+      let currentBook = Number(localStorage.getItem('pf_biblia_book')) || 43;
+      let currentChapter = Number(localStorage.getItem('pf_biblia_chapter')) || 3;
+      let currentVersion = localStorage.getItem('pf_biblia_version') || 'RV1960';
+      let fontSizePx = Number(localStorage.getItem('pf_biblia_font')) || 18;
+      let currentVerses = [];
+      let isSpeaking = false;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 1800);
+      }
+
+      function populateBooks() {
+        const atGroup = document.createElement('optgroup');
+        atGroup.label = 'Antiguo Testamento';
+        const ntGroup = document.createElement('optgroup');
+        ntGroup.label = 'Nuevo Testamento';
+        BOOKS.forEach(([id, name, , test]) => {
+          const opt = document.createElement('option');
+          opt.value = id;
+          opt.textContent = name;
+          (test === 'AT' ? atGroup : ntGroup).appendChild(opt);
+        });
+        bookSelect.appendChild(atGroup);
+        bookSelect.appendChild(ntGroup);
+        bookSelect.value = String(currentBook);
+      }
+
+      function populateChapters() {
+        const book = BOOKS.find(b => b[0] === currentBook) || BOOKS[42];
+        chapterSelect.innerHTML = '';
+        for (let i = 1; i <= book[2]; i++) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = 'Cap. ' + i;
+          chapterSelect.appendChild(opt);
+        }
+        if (currentChapter > book[2]) currentChapter = 1;
+        chapterSelect.value = String(currentChapter);
+      }
+
+      function cleanHtml(raw) {
+        const div = document.createElement('div');
+        div.innerHTML = String(raw || '').replace(/<S>\d+<\/S>/g, '');
+        return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+      }
+
+      const bibleAudio = document.getElementById('bibleAudio');
+      let audioQueue = [];
+      let audioIdx = 0;
+
+      function clearHighlight() {
+        versesContainer.querySelectorAll('p').forEach(p => p.classList.remove('bg-amber-500/15', 'ring-1', 'ring-amber-500/30'));
+      }
+
+      function stopAudio() {
+        isSpeaking = false;
+        audioQueue = [];
+        bibleAudio.pause();
+        bibleAudio.removeAttribute('src');
+        clearHighlight();
+        audioIcon.textContent = '🔊';
+        audioLabel.textContent = 'Escuchar';
+      }
+
+      function applyFontSize() {
+        versesContainer.style.fontSize = fontSizePx + 'px';
+        localStorage.setItem('pf_biblia_font', String(fontSizePx));
+      }
+
+      async function loadChapter() {
+        stopAudio();
+        const book = BOOKS.find(b => b[0] === currentBook) || BOOKS[42];
+        chapterTitle.textContent = `${book[1]} ${currentChapter}`;
+        versionBadge.textContent = currentVersion;
+        versesContainer.innerHTML = '<p class="text-slate-400 text-sm">Cargando capítulo...</p>';
+
+        localStorage.setItem('pf_biblia_book', String(currentBook));
+        localStorage.setItem('pf_biblia_chapter', String(currentChapter));
+        localStorage.setItem('pf_biblia_version', currentVersion);
+
+        prevBtn.disabled = (currentBook === 1 && currentChapter === 1);
+        nextBtn.disabled = (currentBook === 66 && currentChapter === 22);
+
+        try {
+          const res = await fetch(`${apiBase}/biblia/${currentVersion}/${currentBook}/${currentChapter}`);
+          const data = await res.json();
+          if (!data.ok || !Array.isArray(data.verses) || !data.verses.length) {
+            throw new Error(data.error || 'No se pudo cargar');
+          }
+          currentVerses = data.verses.map(v => ({ verse: v.verse, text: cleanHtml(v.text) }));
+          const favs = JSON.parse(localStorage.getItem('pf_biblia_favs') || '{}');
+          const allUnderlines = JSON.parse(localStorage.getItem('pf_biblia_underlines') || '{}');
+          const chapUnderlines = allUnderlines[`${currentBook}:${currentChapter}`] || {};
+          versesContainer.innerHTML = '';
+          currentVerses.forEach(v => {
+            const favKey = `${currentBook}:${currentChapter}:${v.verse}`;
+            const isFav = Boolean(favs[favKey]);
+            const quote = `"${v.text}" — ${book[1]} ${currentChapter}:${v.verse} (${currentVersion})`;
+
+            const p = document.createElement('p');
+            p.className = `group rounded-xl px-2.5 py-1.5 -mx-2 hover:bg-slate-900/70 transition-colors flex items-start justify-between gap-2 ${isFav ? 'bg-amber-500/10 border-l-2 border-amber-400' : ''}`;
+            p.innerHTML = `
+              <span class="flex-1 cursor-pointer"><span class="text-amber-400 font-bold text-xs align-super mr-1.5 select-none">${v.verse}</span><span class="verse-text ${isFav ? 'underline decoration-amber-400 decoration-2 underline-offset-4' : ''}" data-verse="${v.verse}"></span></span>
+              <span class="shrink-0 flex items-center gap-1 opacity-75 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity pt-0.5">
+                <button type="button" class="btn-fav-verse px-1.5 py-0.5 rounded-md text-xs font-bold underline underline-offset-2 ${isFav ? 'text-amber-400 bg-amber-500/15' : 'text-slate-400 hover:text-amber-300'}" title="Subrayar versículo">U</button>
+                <button type="button" class="btn-share-verse p-1 rounded-md text-slate-400 hover:text-amber-300 hover:bg-amber-500/10 transition-colors" title="Compartir o descargar">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8m-4-6l-4-4m0 0L8 6m4-4v13"/>
+                  </svg>
+                </button>
+              </span>
+            `;
+            const verseTextEl = p.querySelector('.verse-text');
+            if (window.__renderVerseUnderlines) {
+              window.__renderVerseUnderlines(verseTextEl, v.text, chapUnderlines[v.verse] || []);
+            } else {
+              verseTextEl.textContent = v.text;
+            }
+            p.querySelector('.btn-share-verse').addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (window.__openShareVerseMenu) {
+                window.__openShareVerseMenu(v.text, `${book[1]} ${currentChapter}:${v.verse} (${currentVersion})`, quote);
+              }
+            });
+            p.querySelector('span.flex-1').addEventListener('click', () => {
+              const sel = window.getSelection();
+              if (sel && sel.toString().trim().length > 0) return;
+              if (navigator.clipboard) {
+                navigator.clipboard.writeText(quote).then(() => showToast('Versículo copiado'));
+              }
+            });
+            const favBtn = p.querySelector('.btn-fav-verse');
+            favBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const cur = JSON.parse(localStorage.getItem('pf_biblia_favs') || '{}');
+              if (cur[favKey]) {
+                delete cur[favKey];
+                favBtn.className = 'btn-fav-verse px-1.5 py-0.5 rounded-md text-xs font-bold underline underline-offset-2 text-slate-400 hover:text-amber-300';
+                p.classList.remove('bg-amber-500/10', 'border-l-2', 'border-amber-400');
+                verseTextEl.classList.remove('underline', 'decoration-amber-400', 'decoration-2', 'underline-offset-4');
+                showToast('Subrayado quitado');
+              } else {
+                cur[favKey] = quote;
+                favBtn.className = 'btn-fav-verse px-1.5 py-0.5 rounded-md text-xs font-bold underline underline-offset-2 text-amber-400 bg-amber-500/15';
+                p.classList.add('bg-amber-500/10', 'border-l-2', 'border-amber-400');
+                verseTextEl.classList.add('underline', 'decoration-amber-400', 'decoration-2', 'underline-offset-4');
+                showToast('Versículo subrayado');
+              }
+              localStorage.setItem('pf_biblia_favs', JSON.stringify(cur));
+            });
+            versesContainer.appendChild(p);
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          versesContainer.innerHTML = '<p class="text-rose-400 text-sm">No se pudo cargar el capítulo. Intenta de nuevo en un momento.</p>';
+        }
+      }
+
+      bookSelect.addEventListener('change', () => {
+        currentBook = Number(bookSelect.value);
+        currentChapter = 1;
+        populateChapters();
+        loadChapter();
+      });
+
+      chapterSelect.addEventListener('change', () => {
+        currentChapter = Number(chapterSelect.value);
+        loadChapter();
+      });
+
+      versionSelect.addEventListener('change', () => {
+        currentVersion = versionSelect.value;
+        loadChapter();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        if (currentChapter > 1) {
+          currentChapter--;
+        } else if (currentBook > 1) {
+          currentBook--;
+          const prevBook = BOOKS.find(b => b[0] === currentBook);
+          currentChapter = prevBook[2];
+          bookSelect.value = String(currentBook);
+          populateChapters();
+        }
+        chapterSelect.value = String(currentChapter);
+        loadChapter();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const book = BOOKS.find(b => b[0] === currentBook);
+        if (currentChapter < book[2]) {
+          currentChapter++;
+        } else if (currentBook < 66) {
+          currentBook++;
+          currentChapter = 1;
+          bookSelect.value = String(currentBook);
+          populateChapters();
+        }
+        chapterSelect.value = String(currentChapter);
+        loadChapter();
+      });
+
+      function playQueueItem(idx) {
+        if (!isSpeaking || idx >= audioQueue.length) {
+          stopAudio();
+          return;
+        }
+        audioIdx = idx;
+        const item = audioQueue[idx];
+        clearHighlight();
+        if (item.el) {
+          item.el.classList.add('bg-amber-500/15', 'ring-1', 'ring-amber-500/30');
+          item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        const lang = ['KJV', 'NKJV', 'ESV', 'NLT'].includes(currentVersion) ? 'en' : 'es';
+        bibleAudio.src = `${apiBase}/biblia-audio?lang=${lang}&text=${encodeURIComponent(item.text)}`;
+        bibleAudio.play().catch(() => {
+          showToast('No se pudo reproducir el audio');
+          stopAudio();
+        });
+      }
+
+      bibleAudio.addEventListener('ended', () => {
+        if (isSpeaking) playQueueItem(audioIdx + 1);
+      });
+
+      bibleAudio.addEventListener('error', () => {
+        if (isSpeaking) stopAudio();
+      });
+
+      audioBtn.addEventListener('click', () => {
+        if (isSpeaking) {
+          stopAudio();
+          return;
+        }
+        if (!currentVerses.length) return;
+        const book = BOOKS.find(b => b[0] === currentBook);
+        const pEls = Array.from(versesContainer.querySelectorAll('p'));
+        audioQueue = [
+          { text: `${book[1]}, capítulo ${currentChapter}.`, el: null },
+          ...currentVerses.map((v, i) => ({ text: v.text, el: pEls[i] || null }))
+        ];
+        isSpeaking = true;
+        audioIcon.textContent = '⏹️';
+        audioLabel.textContent = 'Detener';
+        playQueueItem(0);
+      });
+
+      document.getElementById('fontDownBtn').addEventListener('click', () => {
+        fontSizePx = Math.max(14, fontSizePx - 2);
+        applyFontSize();
+      });
+
+      document.getElementById('fontUpBtn').addEventListener('click', () => {
+        fontSizePx = Math.min(28, fontSizePx + 2);
+        applyFontSize();
+      });
+
+      const bibleSearchForm = document.getElementById('bibleSearchForm');
+      const bibleSearchInput = document.getElementById('bibleSearchInput');
+      const searchResultsBox = document.getElementById('searchResultsBox');
+      const searchResultsTitle = document.getElementById('searchResultsTitle');
+      const searchResultsList = document.getElementById('searchResultsList');
+
+      document.getElementById('closeSearchBtn').addEventListener('click', () => {
+        searchResultsBox.classList.add('hidden');
+      });
+
+      bibleSearchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = bibleSearchInput.value.trim();
+        if (q.length < 2) {
+          showToast('Escribe al menos 2 letras para buscar');
+          return;
+        }
+        searchResultsBox.classList.remove('hidden');
+        searchResultsTitle.textContent = `Buscando "${q}" en ${currentVersion}...`;
+        searchResultsList.innerHTML = '<p class="text-xs text-slate-400">Buscando versículos...</p>';
+        try {
+          const resp = await fetch(`${apiBase}/biblia-buscar/${currentVersion}?q=${encodeURIComponent(q)}`);
+          const data = await resp.json();
+          if (!data.ok || !Array.isArray(data.results) || !data.results.length) {
+            searchResultsTitle.textContent = `Sin resultados para "${q}"`;
+            searchResultsList.innerHTML = '<p class="text-xs text-slate-400">Prueba con otra palabra (sin tildes o más corta).</p>';
+            return;
+          }
+          searchResultsTitle.textContent = `${data.results.length} versículos con "${q}" (${currentVersion})`;
+          searchResultsList.innerHTML = '';
+          data.results.forEach(item => {
+            const b = BOOKS.find(x => x[0] === item.book);
+            const bName = b ? b[1] : `Libro ${item.book}`;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left p-3 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 transition-colors';
+            btn.innerHTML = `<p class="text-xs font-bold text-amber-400">${bName} ${item.chapter}:${item.verse}</p><p class="text-xs sm:text-sm text-slate-200 mt-1">${cleanHtml(item.text)}</p>`;
+            btn.addEventListener('click', () => {
+              currentBook = item.book;
+              currentChapter = item.chapter;
+              bookSelect.value = String(currentBook);
+              populateChapters();
+              chapterSelect.value = String(currentChapter);
+              searchResultsBox.classList.add('hidden');
+              loadChapter();
+            });
+            searchResultsList.appendChild(btn);
+          });
+        } catch (err) {
+          searchResultsList.innerHTML = '<p class="text-xs text-rose-400">Error al buscar. Intenta de nuevo.</p>';
+        }
+      });
+
+      versionSelect.value = currentVersion;
+      populateBooks();
+      populateChapters();
+      applyFontSize();
+      loadChapter();
+    })();
+  </script>
+
+  <!-- Reproductor de Música Cristiana mientras lees la Biblia -->
+  <div id="bibleMusicDrawer" class="hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-amber-500/30 shadow-2xl">
+    <div class="max-w-5xl mx-auto px-4 pt-2.5 pb-20 sm:pb-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-amber-400 text-sm">🎵</span>
+          <span id="musicNowPlaying" class="text-xs font-semibold text-white truncate">Música Cristiana de Fondo</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="tabInstrumentalBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition-colors">Instrumental</button>
+          <button id="tabYoutubeBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-colors">Alabanzas</button>
+          <button id="musicCollapseBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-colors" title="Minimizar o expandir">▾</button>
+          <button id="musicCloseBtn" type="button" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition-colors" title="Cerrar reproductor">✕</button>
+        </div>
+      </div>
+
+      <div id="musicDrawerBody" class="mt-3 pt-3 border-t border-slate-800/80">
+        <!-- Tab 1: Instrumental continuo Web Audio -->
+        <div id="musicTabInstrumental" class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="instPlayBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors flex items-center gap-1.5">
+              <span id="instPlayIcon">▶</span> <span id="instPlayText">Reproducir</span>
+            </button>
+            <select id="instTrackSelect" aria-label="Pista instrumental" class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-base sm:text-xs text-white focus:border-amber-500 focus:outline-none">
+              <option value="0">Paz en el Hogar (Do mayor)</option>
+              <option value="1">Momento de Oración (Re mayor)</option>
+              <option value="2">Presencia y Quietud (Adoración)</option>
+              <option value="3">Descanso Nocturno (Fa mayor)</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-400">
+            <span>Volumen</span>
+            <input id="instVolume" type="range" min="5" max="100" value="40" class="accent-amber-500 w-24">
+          </label>
+        </div>
+
+        <!-- Tab 2: Alabanzas YouTube -->
+        <div id="musicTabYoutube" class="hidden space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <form id="bibliaMusicSearchForm" class="flex-1 min-w-[200px] flex gap-1.5">
+              <input id="bibliaMusicInput" type="text" placeholder="Buscar alabanza cristiana..." class="min-w-0 flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-base sm:text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">Buscar</button>
+            </form>
+            <div class="flex flex-wrap gap-1.5" id="bibliaMusicChips"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+            <div id="bibliaYtBox" class="hidden sm:col-span-4 aspect-video rounded-xl overflow-hidden bg-black border border-slate-800">
+              <iframe id="bibliaYtPlayer" class="w-full h-full" src="" title="Alabanza Cristiana" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div id="bibliaMusicResults" class="sm:col-span-8 flex gap-2 overflow-x-auto pb-1">
+              <p class="text-xs text-slate-400">Elige una alabanza para escucharla mientras lees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const isSubpath = window.location.pathname.startsWith('/evangelista');
+      const apiBase = isSubpath ? '/evangelista/api' : '/api';
+
+      const drawer = document.getElementById('bibleMusicDrawer');
+      const drawerBtn = document.getElementById('musicDrawerBtn');
+      const btnIcon = document.getElementById('musicBtnIcon');
+      const btnLabel = document.getElementById('musicBtnLabel');
+      const nowPlaying = document.getElementById('musicNowPlaying');
+      const drawerBody = document.getElementById('musicDrawerBody');
+      const collapseBtn = document.getElementById('musicCollapseBtn');
+      const closeBtn = document.getElementById('musicCloseBtn');
+
+      const tabInstBtn = document.getElementById('tabInstrumentalBtn');
+      const tabYtBtn = document.getElementById('tabYoutubeBtn');
+      const tabInst = document.getElementById('musicTabInstrumental');
+      const tabYt = document.getElementById('musicTabYoutube');
+
+      const TRACKS = [
+        { title: 'Paz en el Hogar', chords: [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]], tempoMs: 5200 },
+        { title: 'Momento de Oración', chords: [[293.66,369.99,440.00,554.37],[246.94,293.66,369.99,440.00],[196.00,246.94,293.66,392.00],[220.00,277.18,329.63,440.00]], tempoMs: 5800 },
+        { title: 'Presencia y Quietud', chords: [[174.61,220.00,261.63,329.63],[196.00,246.94,293.66,349.23],[220.00,261.63,329.63,392.00],[164.81,196.00,246.94,329.63]], tempoMs: 6200 },
+        { title: 'Descanso Nocturno', chords: [[174.61,220.00,261.63,349.23],[146.83,174.61,220.00,261.63],[116.54,146.83,174.61,233.08],[130.81,164.81,196.00,261.63]], tempoMs: 6800 }
+      ];
+
+      let audioCtx = null, masterGain = null, isPlaying = false, chordIdx = 0, loopTimer = null;
+      let currentTrackIdx = 0, ytLoaded = false;
+
+      const instPlayBtn = document.getElementById('instPlayBtn');
+      const instPlayIcon = document.getElementById('instPlayIcon');
+      const instPlayText = document.getElementById('instPlayText');
+      const instTrackSelect = document.getElementById('instTrackSelect');
+      const instVolume = document.getElementById('instVolume');
+
+      function updateHeaderBadge(active, text) {
+        if (active) {
+          drawerBtn.classList.remove('bg-slate-900', 'border-slate-800', 'text-slate-200');
+          drawerBtn.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+          btnIcon.textContent = '🎶';
+          btnLabel.textContent = text || 'Sonando';
+        } else {
+          drawerBtn.classList.add('bg-slate-900', 'border-slate-800', 'text-slate-200');
+          drawerBtn.classList.remove('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+          btnIcon.textContent = '🎵';
+          btnLabel.textContent = 'Música';
+        }
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (Number(instVolume.value) / 100) * 0.25;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playChord() {
+        if (!isPlaying || !audioCtx || !masterGain) return;
+        const track = TRACKS[currentTrackIdx];
+        const freqs = track.chords[chordIdx % track.chords.length];
+        chordIdx++;
+        const now = audioCtx.currentTime;
+        const dur = track.tempoMs / 1000 + 1.4;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(idx === 0 ? 500 : 900, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.32 : 0.16, now + 1.6);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(filter); filter.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + dur + 0.1);
+        });
+      }
+
+      function startInst() {
+        ensureAudio();
+        isPlaying = true;
+        chordIdx = 0;
+        playChord();
+        clearInterval(loopTimer);
+        loopTimer = setInterval(playChord, TRACKS[currentTrackIdx].tempoMs);
+        instPlayIcon.textContent = '⏸';
+        instPlayText.textContent = 'Pausar';
+        nowPlaying.textContent = `Instrumental: ${TRACKS[currentTrackIdx].title}`;
+        updateHeaderBadge(true, 'Sonando');
+      }
+
+      function stopInst() {
+        isPlaying = false;
+        clearInterval(loopTimer);
+        instPlayIcon.textContent = '▶';
+        instPlayText.textContent = 'Reproducir';
+        if (!bibliaYtPlayer.src) {
+          nowPlaying.textContent = 'Música Cristiana de Fondo';
+          updateHeaderBadge(false);
+        }
+      }
+
+      instPlayBtn.addEventListener('click', () => (isPlaying ? stopInst() : startInst()));
+      instTrackSelect.addEventListener('change', () => {
+        currentTrackIdx = Number(instTrackSelect.value) || 0;
+        chordIdx = 0;
+        if (isPlaying) startInst();
+      });
+      instVolume.addEventListener('input', () => {
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime((Number(instVolume.value) / 100) * 0.25, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // YouTube alabanzas
+      const bibliaYtBox = document.getElementById('bibliaYtBox');
+      const bibliaYtPlayer = document.getElementById('bibliaYtPlayer');
+      const bibliaMusicResults = document.getElementById('bibliaMusicResults');
+      const bibliaMusicSearchForm = document.getElementById('bibliaMusicSearchForm');
+      const bibliaMusicInput = document.getElementById('bibliaMusicInput');
+      const bibliaMusicChips = document.getElementById('bibliaMusicChips');
+
+      ['Adoración', 'Instrumental Cristiano', 'Miel San Marcos', 'Marcos Witt'].forEach(q => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = q;
+        b.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-900 hover:bg-amber-500/15 border border-slate-800 hover:border-amber-500/40 text-slate-300 hover:text-amber-300 transition-colors';
+        b.addEventListener('click', () => { bibliaMusicInput.value = q; searchAlabanzas(q); });
+        bibliaMusicChips.appendChild(b);
+      });
+
+      async function searchAlabanzas(q) {
+        bibliaMusicResults.innerHTML = '<p class="text-xs text-slate-400">Buscando alabanzas...</p>';
+        try {
+          const r = await fetch(`${apiBase}/musica?q=${encodeURIComponent(q || 'adoracion cristiana')}`);
+          const d = await r.json();
+          if (!d.ok || !Array.isArray(d.videos) || !d.videos.length) {
+            bibliaMusicResults.innerHTML = '<p class="text-xs text-slate-400">No se encontraron alabanzas.</p>';
+            return;
+          }
+          bibliaMusicResults.innerHTML = '';
+          d.videos.slice(0, 8).forEach(v => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'w-44 shrink-0 text-left rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-amber-500/40 overflow-hidden transition-all';
+            card.innerHTML = `
+              <div class="aspect-video bg-black overflow-hidden">
+                <img src="${v.thumbnail}" alt="" loading="lazy" class="w-full h-full object-cover">
+              </div>
+              <div class="p-2">
+                <p class="text-[11px] font-bold text-white line-clamp-2">${v.title}</p>
+                <p class="text-[10px] text-slate-400 truncate mt-0.5">${v.channel || ''}</p>
+              </div>
+            `;
+            card.addEventListener('click', () => {
+              stopInst();
+              bibliaYtBox.classList.remove('hidden');
+              bibliaYtPlayer.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`;
+              nowPlaying.textContent = v.title;
+              updateHeaderBadge(true, 'Alabanza');
+            });
+            bibliaMusicResults.appendChild(card);
+          });
+        } catch (_) {
+          bibliaMusicResults.innerHTML = '<p class="text-xs text-rose-400">Error al buscar alabanzas.</p>';
+        }
+      }
+
+      bibliaMusicSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchAlabanzas(bibliaMusicInput.value.trim());
+      });
+
+      function setTab(mode) {
+        const inst = mode === 'inst';
+        tabInst.classList.toggle('hidden', !inst);
+        tabYt.classList.toggle('hidden', inst);
+        tabInstBtn.className = inst
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition-colors'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-colors';
+        tabYtBtn.className = !inst
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition-colors'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:text-white transition-colors';
+        if (!inst && !ytLoaded) {
+          ytLoaded = true;
+          searchAlabanzas('adoracion cristiana instrumental');
+        }
+      }
+
+      tabInstBtn.addEventListener('click', () => setTab('inst'));
+      tabYtBtn.addEventListener('click', () => setTab('yt'));
+
+      drawerBtn.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !isHidden);
+        if (isHidden) {
+          drawerBody.classList.remove('hidden');
+          collapseBtn.textContent = '▾';
+        }
+      });
+
+      collapseBtn.addEventListener('click', () => {
+        const collapsed = drawerBody.classList.toggle('hidden');
+        collapseBtn.textContent = collapsed ? '▴' : '▾';
+      });
+
+      closeBtn.addEventListener('click', () => {
+        stopInst();
+        bibliaYtPlayer.src = '';
+        bibliaYtBox.classList.add('hidden');
+        drawer.classList.add('hidden');
+        nowPlaying.textContent = 'Música Cristiana de Fondo';
+        updateHeaderBadge(false);
+      });
+    })();
+  </script>
+
+  <!-- Barra flotante para subrayar texto seleccionado -->
+  <div id="selectionToolbar" class="hidden fixed z-50 -translate-x-1/2 flex items-center gap-2 px-3 py-2 rounded-full bg-slate-900 border border-amber-500/40 shadow-2xl">
+    <span class="text-xs text-slate-300 font-semibold pl-1">Subrayar:</span>
+    <button type="button" data-ul-color="amber" class="w-7 h-7 rounded-full bg-amber-400 active:scale-95 transition-transform border border-white/25" title="Subrayar ámbar"></button>
+    <button type="button" data-ul-color="emerald" class="w-7 h-7 rounded-full bg-emerald-400 active:scale-95 transition-transform border border-white/25" title="Subrayar verde"></button>
+    <button type="button" data-ul-color="sky" class="w-7 h-7 rounded-full bg-sky-400 active:scale-95 transition-transform border border-white/25" title="Subrayar azul"></button>
+    <button type="button" data-ul-color="rose" class="w-7 h-7 rounded-full bg-rose-400 active:scale-95 transition-transform border border-white/25" title="Subrayar rosa"></button>
+    <button type="button" id="ulRemoveBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold text-slate-300 hover:text-rose-300 bg-slate-800/80 transition-colors">Quitar</button>
+    <button type="button" id="ulCopyBtn" class="px-2.5 py-1 rounded-full text-xs font-semibold text-amber-300 bg-slate-800/80 transition-colors">Copiar</button>
+  </div>
+
+  <script>
+    (function () {
+      const COLOR_CLASSES = {
+        amber: 'underline decoration-amber-400 decoration-2 underline-offset-4 bg-amber-500/15 rounded px-0.5',
+        emerald: 'underline decoration-emerald-400 decoration-2 underline-offset-4 bg-emerald-500/15 rounded px-0.5',
+        sky: 'underline decoration-sky-400 decoration-2 underline-offset-4 bg-sky-500/15 rounded px-0.5',
+        rose: 'underline decoration-rose-400 decoration-2 underline-offset-4 bg-rose-500/15 rounded px-0.5'
+      };
+
+      const toolbar = document.getElementById('selectionToolbar');
+      const versesContainer = document.getElementById('versesContainer');
+      const ulRemoveBtn = document.getElementById('ulRemoveBtn');
+      const ulCopyBtn = document.getElementById('ulCopyBtn');
+      let pendingSelection = null;
+      let selTimer = null;
+      let toolbarBusy = false;
+
+      toolbar.addEventListener('pointerdown', () => {
+        toolbarBusy = true;
+        setTimeout(() => { toolbarBusy = false; }, 400);
+      });
+
+      function getChapKey() {
+        const b = localStorage.getItem('pf_biblia_book') || '43';
+        const c = localStorage.getItem('pf_biblia_chapter') || '3';
+        return `${b}:${c}`;
+      }
+
+      function loadAllUnderlines() {
+        try { return JSON.parse(localStorage.getItem('pf_biblia_underlines') || '{}'); } catch (_) { return {}; }
+      }
+
+      function saveAllUnderlines(data) {
+        localStorage.setItem('pf_biblia_underlines', JSON.stringify(data));
+      }
+
+      function renderVerseUnderlines(el, rawText, ranges) {
+        if (!el) return;
+        const text = String(rawText || el.textContent || '');
+        const list = Array.isArray(ranges) ? ranges.slice().sort((a, b) => a.start - b.start) : [];
+        if (!list.length) {
+          el.textContent = text;
+          return;
+        }
+        el.innerHTML = '';
+        let cursor = 0;
+        for (const r of list) {
+          const s = Math.max(cursor, Math.min(text.length, Number(r.start) || 0));
+          const e = Math.max(s, Math.min(text.length, Number(r.end) || 0));
+          if (s > cursor) el.appendChild(document.createTextNode(text.slice(cursor, s)));
+          if (e > s) {
+            const u = document.createElement('u');
+            u.className = COLOR_CLASSES[r.color] || COLOR_CLASSES.amber;
+            u.textContent = text.slice(s, e);
+            el.appendChild(u);
+          }
+          cursor = Math.max(cursor, e);
+        }
+        if (cursor < text.length) el.appendChild(document.createTextNode(text.slice(cursor)));
+      }
+      window.__renderVerseUnderlines = renderVerseUnderlines;
+
+      function findVerseEl(node) {
+        const el = node && (node.nodeType === 3 ? node.parentElement : node);
+        if (!el) return null;
+        const direct = el.closest('.verse-text');
+        if (direct) return direct;
+        const p = el.closest('p');
+        return p ? p.querySelector('.verse-text') : null;
+      }
+
+      function getOffsetInVerse(verseEl, node, offset) {
+        if (!verseEl.contains(node)) {
+          return (node.compareDocumentPosition(verseEl) & Node.DOCUMENT_POSITION_FOLLOWING) ? 0 : verseEl.textContent.length;
+        }
+        const walker = document.createTreeWalker(verseEl, NodeFilter.SHOW_TEXT, null);
+        let total = 0;
+        let cur;
+        while ((cur = walker.nextNode())) {
+          if (cur === node) return total + offset;
+          total += cur.textContent.length;
+        }
+        return total;
+      }
+
+      function checkSelection() {
+        if (toolbarBusy) return;
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.rangeCount) {
+          toolbar.classList.add('hidden');
+          pendingSelection = null;
+          return;
+        }
+        const selectedText = sel.toString().trim();
+        if (!selectedText) {
+          toolbar.classList.add('hidden');
+          pendingSelection = null;
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        const startEl = findVerseEl(range.startContainer);
+        const endEl = findVerseEl(range.endContainer);
+        if (!startEl || startEl !== endEl || !versesContainer.contains(startEl)) {
+          toolbar.classList.add('hidden');
+          pendingSelection = null;
+          return;
+        }
+
+        const start = getOffsetInVerse(startEl, range.startContainer, range.startOffset);
+        const end = getOffsetInVerse(startEl, range.endContainer, range.endOffset);
+        if (end <= start) {
+          toolbar.classList.add('hidden');
+          pendingSelection = null;
+          return;
+        }
+
+        pendingSelection = {
+          verseEl: startEl,
+          verseNum: startEl.getAttribute('data-verse'),
+          start,
+          end,
+          text: selectedText
+        };
+
+        if (window.innerWidth < 640) {
+          toolbar.style.top = '';
+          toolbar.style.bottom = '5.5rem';
+          toolbar.style.left = '50%';
+        } else {
+          const rect = range.getBoundingClientRect();
+          const top = Math.max(60, rect.top - 48);
+          const left = Math.min(window.innerWidth - 150, Math.max(150, rect.left + rect.width / 2));
+          toolbar.style.bottom = '';
+          toolbar.style.top = `${top}px`;
+          toolbar.style.left = `${left}px`;
+        }
+        toolbar.classList.remove('hidden');
+      }
+
+      document.addEventListener('selectionchange', () => {
+        clearTimeout(selTimer);
+        selTimer = setTimeout(checkSelection, 150);
+      });
+
+      toolbar.querySelectorAll('[data-ul-color]').forEach((btn) => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => {
+          if (!pendingSelection) return;
+          const color = btn.getAttribute('data-ul-color');
+          const key = getChapKey();
+          const all = loadAllUnderlines();
+          if (!all[key]) all[key] = {};
+          const list = (all[key][pendingSelection.verseNum] || []).filter(
+            (r) => r.end <= pendingSelection.start || r.start >= pendingSelection.end
+          );
+          list.push({ start: pendingSelection.start, end: pendingSelection.end, color, text: pendingSelection.text });
+          all[key][pendingSelection.verseNum] = list;
+          saveAllUnderlines(all);
+
+          const fullText = pendingSelection.verseEl.textContent;
+          renderVerseUnderlines(pendingSelection.verseEl, fullText, list);
+          window.getSelection().removeAllRanges();
+          toolbar.classList.add('hidden');
+          pendingSelection = null;
+        });
+      });
+
+      ulRemoveBtn.addEventListener('mousedown', (e) => e.preventDefault());
+      ulRemoveBtn.addEventListener('click', () => {
+        if (!pendingSelection) return;
+        const key = getChapKey();
+        const all = loadAllUnderlines();
+        if (all[key] && all[key][pendingSelection.verseNum]) {
+          all[key][pendingSelection.verseNum] = all[key][pendingSelection.verseNum].filter(
+            (r) => r.end <= pendingSelection.start || r.start >= pendingSelection.end
+          );
+          saveAllUnderlines(all);
+          renderVerseUnderlines(pendingSelection.verseEl, pendingSelection.verseEl.textContent, all[key][pendingSelection.verseNum]);
+        }
+        window.getSelection().removeAllRanges();
+        toolbar.classList.add('hidden');
+        pendingSelection = null;
+      });
+
+      ulCopyBtn.addEventListener('mousedown', (e) => e.preventDefault());
+      ulCopyBtn.addEventListener('click', () => {
+        if (!pendingSelection) return;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(pendingSelection.text);
+        }
+        window.getSelection().removeAllRanges();
+        toolbar.classList.add('hidden');
+        pendingSelection = null;
+      });
+    })();
+  </script>
+
+  <!-- Modal Asistente Bíblico IA (RV1960) -->
+  <div id="bibleAiModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-start sm:items-center justify-center p-3 pt-12 sm:p-4">
+    <div class="w-[calc(100vw-1.5rem)] sm:w-full max-w-lg rounded-2xl bg-slate-900 border border-indigo-400/30 shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]">
+      <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold text-indigo-300">✨ Asistente Bíblico IA (RV1960)</p>
+          <p id="bibleAiContextLabel" class="text-[11px] text-slate-400">Pregunta sobre el capítulo actual o cualquier pasaje</p>
+        </div>
+        <button id="bibleAiClose" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-sm">✕</button>
+      </div>
+
+      <div id="bibleAiMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-sm">
+        <div class="bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed">
+          ¡Hola! Pregúntame cualquier duda teológica, contexto histórico o aplicación práctica basada en la Biblia <strong>Reina-Valera 1960</strong>.
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="bible-ai-chip text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 transition-colors">Explica este capítulo</button>
+          <button type="button" class="bible-ai-chip text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 transition-colors">Contexto histórico</button>
+          <button type="button" class="bible-ai-chip text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-400/30 transition-colors">¿Cómo aplicarlo hoy?</button>
+        </div>
+      </div>
+
+      <form id="bibleAiForm" class="p-3 border-t border-slate-800 bg-slate-950/60 flex items-center gap-2">
+        <input id="bibleAiInput" type="text" maxlength="900" placeholder="Ej: ¿Qué significa este pasaje?" class="min-w-0 flex-1 bg-slate-900 border border-slate-700 focus:border-indigo-400 rounded-xl px-3 py-2 text-base sm:text-sm text-white placeholder-slate-500 focus:outline-none">
+        <button id="bibleAiSend" type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 disabled:opacity-50 text-white font-bold text-xs sm:text-sm transition-colors">Enviar</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const isSubpath = window.location.pathname.startsWith('/evangelista');
+      const apiBase = isSubpath ? '/evangelista/api' : '/api';
+
+      const modal = document.getElementById('bibleAiModal');
+      const openBtn = document.getElementById('bibleAiBtn');
+      const closeBtn = document.getElementById('bibleAiClose');
+      const form = document.getElementById('bibleAiForm');
+      const input = document.getElementById('bibleAiInput');
+      const sendBtn = document.getElementById('bibleAiSend');
+      const messages = document.getElementById('bibleAiMessages');
+      const ctxLabel = document.getElementById('bibleAiContextLabel');
+      const history = [];
+
+      function getChapterTitle() {
+        const el = document.getElementById('chapterTitle');
+        return el ? el.textContent.trim() : 'la Biblia';
+      }
+
+      function addBubble(role, text) {
+        const div = document.createElement('div');
+        div.className = role === 'user'
+          ? 'ml-auto max-w-[85%] bg-indigo-500 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 leading-relaxed'
+          : 'max-w-[90%] bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed whitespace-pre-line';
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+        return div;
+      }
+
+      async function askBibleAi(question) {
+        const q = String(question || '').trim();
+        if (!q) return;
+        const chapter = getChapterTitle();
+        addBubble('user', q);
+        input.value = '';
+        sendBtn.disabled = true;
+        const loading = addBubble('model', 'Consultando las Escrituras (RV1960)...');
+
+        const contextualMessage = `[Contexto: el usuario está leyendo ${chapter} en Pulso de Fe. Responde con base bíblica en Reina-Valera 1960 (RV1960), de forma clara y edificante.]\n\nPregunta: ${q}`;
+
+        try {
+          const resp = await fetch(`${apiBase}/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: contextualMessage, history: history.slice(-8) })
+          });
+          const data = await resp.json();
+          if (!data.ok || !data.reply) {
+            loading.textContent = data.error || 'No se pudo obtener respuesta en este momento.';
+          } else {
+            loading.textContent = data.reply;
+            history.push({ role: 'user', text: q }, { role: 'model', text: data.reply });
+          }
+        } catch (_) {
+          loading.textContent = 'Error de conexión con el asistente.';
+        } finally {
+          sendBtn.disabled = false;
+          messages.scrollTop = messages.scrollHeight;
+        }
+      }
+
+      openBtn.addEventListener('click', () => {
+        ctxLabel.textContent = `Leyendo: ${getChapterTitle()} · Basado en RV1960`;
+        modal.classList.remove('hidden');
+        if (window.innerWidth >= 640) input.focus();
+      });
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+      form.addEventListener('submit', (e) => { e.preventDefault(); askBibleAi(input.value); });
+      modal.querySelectorAll('.bible-ai-chip').forEach((chip) => {
+        chip.addEventListener('click', () => askBibleAi(chip.textContent));
+      });
+    })();
+  </script>
+
+  <!-- Modal Mis Subrayados -->
+  <div id="underlinesModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div class="w-[calc(100vw-1.5rem)] sm:w-full max-w-lg rounded-2xl bg-slate-900 border border-amber-500/30 shadow-2xl overflow-hidden flex flex-col max-h-[82dvh]">
+      <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold text-amber-300">🔖 Mis Versículos Subrayados</p>
+          <p class="text-[11px] text-slate-400">Guardados en este dispositivo</p>
+        </div>
+        <button id="underlinesClose" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-sm">✕</button>
+      </div>
+      <div id="underlinesList" class="flex-1 overflow-y-auto p-4 space-y-2.5 text-xs sm:text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Generador de tarjeta de imagen 1080x1080 para versículos
+      window.__shareVerseCard = async function (text, ref, forceDownload = false) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1080;
+        canvas.height = 1080;
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#020617');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(48, 48, 984, 984);
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('PALABRA DE DIOS', 540, 140);
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 40px Georgia, serif';
+        const words = String(text || '').split(' ');
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > 860) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        const maxLines = lines.slice(0, 11);
+        const startY = Math.max(240, 540 - (maxLines.length * 56) / 2);
+        maxLines.forEach((l, i) => ctx.fillText(l, 540, startY + i * 56));
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText('— ' + ref + ' —', 540, Math.min(900, startY + maxLines.length * 56 + 60));
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 22px sans-serif';
+        ctx.fillText('PULSO DE FE · EVANGELISTA SANTIAGO DELGADO', 540, 975);
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], 'versiculo-pulso-de-fe.png', { type: 'image/png' });
+          if (!forceDownload && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: ref, text: `${text} — ${ref}` });
+              return;
+            } catch (_) {}
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'versiculo-pulso-de-fe.png';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }, 'image/png');
+      };
+
+      // Modal Mis Subrayados
+      const modal = document.getElementById('underlinesModal');
+      const openBtn = document.getElementById('myUnderlinesBtn');
+      const closeBtn = document.getElementById('underlinesClose');
+      const list = document.getElementById('underlinesList');
+
+      function renderList() {
+        const favs = JSON.parse(localStorage.getItem('pf_biblia_favs') || '{}');
+        const phraseMap = JSON.parse(localStorage.getItem('pf_biblia_underlines') || '{}');
+        const entries = Object.entries(favs).map(([key, quote]) => ({ type: 'verse', key, quote }));
+
+        Object.entries(phraseMap).forEach(([chapKey, byVerse]) => {
+          Object.entries(byVerse || {}).forEach(([vNum, arr]) => {
+            (arr || []).forEach((r, idx) => {
+              if (r && r.text) {
+                entries.push({ type: 'phrase', key: `${chapKey}:${vNum}`, idx, color: r.color || 'amber', quote: `"${r.text}" (v.${vNum})` });
+              }
+            });
+          });
+        });
+
+        list.innerHTML = '';
+        if (!entries.length) {
+          list.innerHTML = '<p class="text-slate-400 text-xs text-center py-6">Todavía no has subrayado versículos ni frases.</p>';
+          return;
+        }
+        entries.forEach((entry) => {
+          const [bId, chId] = entry.key.split(':').map(Number);
+          const item = document.createElement('div');
+          item.className = 'p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2';
+          item.innerHTML = `
+            <p class="text-slate-200 leading-relaxed">${entry.quote}</p>
+            <div class="flex items-center justify-end gap-2">
+              <button type="button" class="btn-go text-[11px] font-semibold text-amber-300 hover:underline">Ir al capítulo</button>
+              <button type="button" class="btn-del text-[11px] font-semibold text-rose-400 hover:underline">Quitar</button>
+            </div>
+          `;
+          item.querySelector('.btn-go').addEventListener('click', () => {
+            const bookSel = document.getElementById('bookSelect');
+            const chapSel = document.getElementById('chapterSelect');
+            if (bookSel && chapSel && bId && chId) {
+              bookSel.value = String(bId);
+              bookSel.dispatchEvent(new Event('change'));
+              setTimeout(() => {
+                chapSel.value = String(chId);
+                chapSel.dispatchEvent(new Event('change'));
+              }, 30);
+            }
+            modal.classList.add('hidden');
+          });
+          item.querySelector('.btn-del').addEventListener('click', () => {
+            if (entry.type === 'verse') {
+              const cur = JSON.parse(localStorage.getItem('pf_biblia_favs') || '{}');
+              delete cur[entry.key];
+              localStorage.setItem('pf_biblia_favs', JSON.stringify(cur));
+            } else {
+              const [bk, ch, vn] = entry.key.split(':');
+              const cur = JSON.parse(localStorage.getItem('pf_biblia_underlines') || '{}');
+              if (cur[`${bk}:${ch}`] && Array.isArray(cur[`${bk}:${ch}`][vn])) {
+                cur[`${bk}:${ch}`][vn].splice(entry.idx, 1);
+                localStorage.setItem('pf_biblia_underlines', JSON.stringify(cur));
+              }
+            }
+            renderList();
+          });
+          list.appendChild(item);
+        });
+      }
+
+      // Modo Oscuro / Sepia cálido para lectura
+      const themeBtn = document.getElementById('themeModeBtn');
+      const versesEl = document.getElementById('versesContainer');
+      const chapTitleEl = document.getElementById('chapterTitle');
+      let isSepia = localStorage.getItem('pf_biblia_theme') === 'sepia';
+
+      function applyReadingTheme() {
+        document.body.classList.toggle('bg-slate-950', !isSepia);
+        document.body.classList.toggle('text-slate-200', !isSepia);
+        document.body.classList.toggle('bg-[#f6efd9]', isSepia);
+        document.body.classList.toggle('text-stone-900', isSepia);
+        if (versesEl) {
+          versesEl.classList.toggle('text-slate-200', !isSepia);
+          versesEl.classList.toggle('text-stone-900', isSepia);
+        }
+        if (chapTitleEl) {
+          chapTitleEl.classList.toggle('text-white', !isSepia);
+          chapTitleEl.classList.toggle('text-stone-900', isSepia);
+        }
+        if (themeBtn) themeBtn.textContent = isSepia ? '🌙' : '📜';
+        localStorage.setItem('pf_biblia_theme', isSepia ? 'sepia' : 'dark');
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          isSepia = !isSepia;
+          applyReadingTheme();
+        });
+        applyReadingTheme();
+      }
+
+      openBtn.addEventListener('click', () => {
+        renderList();
+        modal.classList.remove('hidden');
+      });
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+    })();
+  </script>
+
+  <!-- Modal Menú Compartir / Descargar Versículo -->
+  <div id="shareVerseModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="w-[calc(100vw-1.5rem)] sm:w-full max-w-md rounded-2xl bg-slate-900 border border-amber-500/30 shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-slate-950/70 border-b border-slate-800 flex items-center justify-between">
+        <p id="shareVerseRef" class="text-sm font-bold text-amber-300">Compartir versículo</p>
+        <button id="shareVerseClose" type="button" class="text-slate-400 hover:text-white px-2 py-1 text-sm">✕</button>
+      </div>
+      <div class="p-4 space-y-4">
+        <p id="shareVersePreview" class="text-xs sm:text-sm text-slate-300 italic leading-relaxed bg-slate-950/60 border border-slate-800 rounded-xl p-3 max-h-36 overflow-y-auto"></p>
+        <div class="grid grid-cols-1 gap-2">
+          <a id="shareMenuWa" href="#" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold text-center transition-colors">
+            Enviar por WhatsApp
+          </a>
+          <button id="shareMenuCopy" type="button" class="w-full px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+            Copiar texto y cita
+          </button>
+          <button id="shareMenuImgShare" type="button" class="w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
+            Compartir como imagen
+          </button>
+          <button id="shareMenuImgDownload" type="button" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+            Descargar imagen PNG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('shareVerseModal');
+      const closeBtn = document.getElementById('shareVerseClose');
+      const refEl = document.getElementById('shareVerseRef');
+      const previewEl = document.getElementById('shareVersePreview');
+      const waEl = document.getElementById('shareMenuWa');
+      const copyBtn = document.getElementById('shareMenuCopy');
+      const imgShareBtn = document.getElementById('shareMenuImgShare');
+      const imgDownBtn = document.getElementById('shareMenuImgDownload');
+
+      let currentData = null;
+
+      window.__openShareVerseMenu = function (text, ref, quote) {
+        currentData = { text, ref, quote };
+        refEl.textContent = ref;
+        previewEl.textContent = `"${text}"`;
+        waEl.href = `https://wa.me/?text=${encodeURIComponent(quote + '\n\nhttps://pulsodefe.auraflowtech.lat/biblia')}`;
+        modal.classList.remove('hidden');
+      };
+
+      closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      copyBtn.addEventListener('click', () => {
+        if (!currentData) return;
+        if (navigator.clipboard) navigator.clipboard.writeText(currentData.quote);
+        modal.classList.add('hidden');
+      });
+
+      imgShareBtn.addEventListener('click', () => {
+        if (!currentData || !window.__shareVerseCard) return;
+        window.__shareVerseCard(currentData.text, currentData.ref, false);
+        modal.classList.add('hidden');
+      });
+
+      imgDownBtn.addEventListener('click', () => {
+        if (!currentData || !window.__shareVerseCard) return;
+        window.__shareVerseCard(currentData.text, currentData.ref, true);
+        modal.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

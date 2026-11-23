@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Pastoral — Pulso de Fe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <!-- Pantalla de Login -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-3">Panel Pastoral</span>
+        <h1 class="text-2xl font-bold text-white">Pulso de Fe</h1>
+        <p class="text-slate-400 text-sm mt-1">Ingresa la contraseña para gestionar peticiones y configuración.</p>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <input id="loginPassword" type="password" required placeholder="Contraseña de administrador" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none" />
+        <p id="loginError" class="hidden text-rose-400 text-xs"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">
+          Entrar al Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Principal -->
+  <div id="dashboardView" class="hidden max-w-6xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-5">
+      <div>
+        <h1 class="text-2xl font-bold text-amber-400">Panel Pastoral — Pulso de Fe</h1>
+        <p class="text-slate-400 text-sm">Seguimiento de peticiones de oración, decisiones de fe y ajustes del ministerio.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./biblia" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs sm:text-sm font-medium transition-colors">📖 Biblia</a>
+        <a href="./alabanza" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">🎵 Alabanza</a>
+        <a id="backToSite" href="./" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">Ver Sitio</a>
+        <button id="btnLogout" class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs sm:text-sm transition-colors">Salir</button>
+      </div>
+    </header>
+
+    <!-- Métricas -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Total registros</p>
+        <p id="statTotal" class="text-2xl font-bold text-white mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Hoy</p>
+        <p id="statHoy" class="text-2xl font-bold text-amber-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Peticiones</p>
+        <p id="statPeticiones" class="text-2xl font-bold text-sky-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Decisiones de Fe</p>
+        <p id="statSalvaciones" class="text-2xl font-bold text-emerald-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 col-span-2 lg:col-span-1">
+        <p class="text-xs text-slate-400">Pendientes</p>
+        <p id="statPendientes" class="text-2xl font-bold text-rose-400 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Métricas de Visitas -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Personas que entraron hoy</p>
+        <p id="statVisitasHoy" class="text-2xl font-bold text-violet-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Personas totales (únicas)</p>
+        <p id="statVisitasUnicas" class="text-2xl font-bold text-indigo-400 mt-1">0</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <p class="text-xs text-slate-400">Páginas vistas totales</p>
+        <p id="statVisitasTotales" class="text-2xl font-bold text-slate-200 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Estado del Sistema y Aviso en Portada -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-white">⚡ Estado del Sistema</h2>
+          <button id="btnRefreshStatus" type="button" class="text-xs text-amber-300 hover:underline">Actualizar</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <p class="text-slate-400">Suscriptores Telegram</p>
+            <p id="sysTgSubs" class="text-lg font-bold text-sky-400 mt-0.5">—</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <p class="text-slate-400">WhatsApp AuraFlow</p>
+            <p id="sysWaStatus" class="text-sm font-bold text-slate-200 mt-1">—</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <p class="text-slate-400">Asistente IA (Gemini)</p>
+            <p id="sysAiStatus" class="text-sm font-bold text-slate-200 mt-1">—</p>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+            <p class="text-slate-400">Tiempo en línea</p>
+            <p id="sysUptime" class="text-sm font-bold text-emerald-400 mt-1">—</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-amber-400">📣 Aviso en Vivo en Portada</h2>
+            <p class="text-xs text-slate-400">Muestra una franja destacada arriba en la página principal.</p>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+            <input id="bannerActiveChk" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+            <span>Activo</span>
+          </label>
+        </div>
+        <input id="bannerTextInput" type="text" maxlength="280" placeholder="Ej: 🔥 Culto especial hoy a las 7:00 PM — ¡Te esperamos!" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        <div class="flex items-center gap-2">
+          <button id="btnSaveBanner" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors">Guardar Aviso</button>
+          <span id="bannerStatus" class="hidden text-xs"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transmisión en Vivo / Video Destacado -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-rose-400">🔴 Transmisión en Vivo / Video Destacado</h2>
+          <p class="text-xs text-slate-400">Pega un enlace de YouTube, TikTok o Facebook Live para mostrarlo en portada.</p>
+        </div>
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 cursor-pointer">
+          <input id="liveActiveChk" type="checkbox" class="w-4 h-4 accent-rose-500 rounded" />
+          <span>En Vivo</span>
+        </label>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <input id="liveTitleInput" type="text" maxlength="160" placeholder="Título (ej: Culto en Vivo — Domingo 10:00 AM)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-rose-500 focus:outline-none" />
+        <input id="liveUrlInput" type="url" maxlength="500" placeholder="URL (ej: https://youtube.com/watch?v=... o TikTok Live)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-rose-500 focus:outline-none" />
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnSaveLive" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-colors">Guardar Transmisión</button>
+        <span id="liveStatus" class="hidden text-xs"></span>
+      </div>
+    </section>
+
+    <!-- Origen de las visitas -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+        <h2 class="text-sm font-bold text-white">🌍 De dónde vienen las visitas</h2>
+        <span class="text-[11px] text-slate-400">Tip para TikTok: usa <code class="text-amber-300">?utm_source=tiktok</code> en tu enlace</span>
+      </div>
+      <div id="fuentesVisitasList" class="flex flex-wrap gap-2 text-xs text-slate-300">
+        <span class="text-slate-500">Sin datos de origen aún.</span>
+      </div>
+    </section>
+
+    <!-- Radar en Vivo: Quién entra a la Web -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-amber-400 flex items-center gap-2">
+            <span>👀 Quién entra a la Web (Radar en Vivo)</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          </h2>
+          <p class="text-xs text-slate-400">Ve en tiempo real cada persona que entra: su nombre (si se identificó), celular/PC, ubicación, origen y qué botones toca.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl cursor-pointer">
+            <input id="chkNotifyVisits" type="checkbox" class="w-4 h-4 accent-amber-500 rounded" />
+            <span>🔔 Avisar en Telegram al entrar alguien</span>
+          </label>
+          <button id="btnRefreshVisitas" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 font-semibold transition-colors">
+            🔄 Actualizar
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950/70 border border-slate-800 rounded-xl p-3 text-xs">
+        <div class="text-slate-300">
+          <span class="font-bold text-amber-300">🔗 Link rastreable con nombre:</span>
+          <span class="text-slate-400">Si envías este link a alguien, sabrás quién es al instante aunque no llene la tarjeta.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="trackLinkName" type="text" maxlength="40" placeholder="Nombre (ej: Maykol)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          <button id="btnCopyTrackLink" type="button" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shrink-0 transition-colors">
+            📋 Copiar Link
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+        <button id="tabVisitasPersonas" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold transition-colors">
+          👤 Personas / Dispositivos
+        </button>
+        <button id="tabVisitasEventos" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+          ⚡ Actividad Minuto a Minuto
+        </button>
+      </div>
+
+      <div id="visitasPersonasBox" class="space-y-2.5 max-h-96 overflow-y-auto pr-1">
+        <p class="text-xs text-slate-500">Cargando visitantes...</p>
+      </div>
+
+      <div id="visitasEventosBox" class="hidden space-y-2 max-h-96 overflow-y-auto pr-1">
+        <p class="text-xs text-slate-500">Cargando historial de actividad...</p>
+      </div>
+    </section>
+
+    <!-- Configuración del Ministerio (WhatsApp + Telegram) -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white">Configuración del Ministerio</h2>
+          <p class="text-xs text-slate-400">Conecta tu WhatsApp y tu bot propio de Telegram para recibir alertas en tiempo real.</p>
+        </div>
+        <button id="btnTestTelegram" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-colors">
+          Probar Telegram
+        </button>
+      </div>
+      <form id="configForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">WhatsApp (con código país, ej: 50688887777)</label>
+          <input id="cfgWhatsapp" type="text" placeholder="Ej: 50688887777" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Telegram Bot Token (<span id="cfgTokenStatus" class="text-slate-500">no configurado</span>)</label>
+          <input id="cfgTgToken" type="password" placeholder="123456:ABC-DEF..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Telegram Chat ID</label>
+          <input id="cfgTgChatId" type="text" placeholder="Ej: 123456789 o -100..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">
+          Guardar Ajustes
+        </button>
+      </form>
+      <p id="cfgStatus" class="hidden text-xs"></p>
+    </section>
+
+    <!-- Difusión Diaria: WhatsApp y Telegram -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-emerald-400">📲 Versículo Diario por WhatsApp</h2>
+          <p class="text-xs text-slate-400">Agrega números (ej: 50688887777) o JIDs de grupos (@g.us), uno por línea.</p>
+        </div>
+        <textarea id="waJidsInput" rows="3" placeholder="50688887777&#10;120363000000000000@g.us" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnSaveWaJids" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">Guardar Destinos</button>
+          <button id="btnSendWaDaily" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">Enviar Versículo de Hoy</button>
+        </div>
+        <p id="waStatus" class="hidden text-xs"></p>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-bold text-sky-400">📢 Difusión a Suscriptores de Telegram</h2>
+          <p class="text-xs text-slate-400">Envía un mensaje, aviso o devocional a todos los suscriptores activos del bot.</p>
+        </div>
+        <textarea id="tgBroadcastInput" rows="3" placeholder="Escribe el mensaje para tus suscriptores de Telegram..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-sky-500 focus:outline-none"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnSendTgBroadcast" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors">Enviar a Telegram</button>
+        </div>
+        <p id="tgBroadcastStatus" class="hidden text-xs"></p>
+      </div>
+    </section>
+
+    <!-- Agente IA: Actualización Diaria y Editor del Sitio -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">🤖 Agentes de Actualización y Edición</h2>
+          <p class="text-xs text-slate-400">El agente actualiza el versículo/reflexión diario automáticamente y edita el sitio según tus instrucciones.</p>
+        </div>
+        <button id="btnRefreshDaily" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-colors">
+          🔄 Regenerar Devocional de Hoy
+        </button>
+      </div>
+
+      <div id="dailyAgentPreview" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-1">
+        <p class="text-slate-400">Cargando contenido diario del agente...</p>
+      </div>
+
+      <div class="space-y-2">
+        <label for="agentEditPrompt" class="block text-xs text-slate-300 font-semibold">Editar la página con Agente IA (ej: "Cambia el título principal a..." o "Agrega una invitación para el culto del domingo a las 10am")</label>
+        <textarea id="agentEditPrompt" rows="3" placeholder="Escribe qué quieres cambiar o agregar en https://pulsodefe.auraflowtech.lat/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnAgentEdit" type="button" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors">
+            ✨ Aplicar Cambio con Agente
+          </button>
+          <button id="btnAgentRevert" type="button" class="py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+            ↩️ Revertir Último Cambio
+          </button>
+        </div>
+        <p id="agentEditStatus" class="hidden text-xs"></p>
+      </div>
+    </section>
+
+    <!-- Filtros y Listado de Peticiones -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h2 class="text-base font-bold text-white">Peticiones de Oración y Decisiones</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="searchOracion" type="text" placeholder="Buscar por nombre o texto..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none" />
+          <select id="filterTipo" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+            <option value="">Todos los tipos</option>
+            <option value="peticion">Peticiones</option>
+            <option value="salvacion">Decisiones de Fe</option>
+          </select>
+          <select id="filterEstado" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+            <option value="">Todos los estados</option>
+            <option value="recibida">Recibida</option>
+            <option value="orando">Orando</option>
+            <option value="respondida">Respondida</option>
+          </select>
+          <button id="btnRefresh" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Actualizar</button>
+          <button id="btnExportCsv" type="button" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs text-emerald-300 font-semibold">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div id="oracionesList" class="space-y-3"></div>
+    </section>
+
+    <!-- Moderación de Testimonios -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">✨ Testimonios (Moderación)</h2>
+        <button id="btnRefreshTestimonios" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Actualizar</button>
+      </div>
+      <div id="testimoniosList" class="space-y-3"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const backLink = document.getElementById('backToSite');
+      if (backLink) backLink.href = window.location.pathname.startsWith('/evangelista') ? '/evangelista/' : '/';
+
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      let adminPass = sessionStorage.getItem('ev_admin_pass') || '';
+
+      function headers(extra = {}) {
+        return Object.assign({ 'Content-Type': 'application/json', 'x-admin-password': adminPass }, extra);
+      }
+
+      async function tryAutoLogin() {
+        if (!adminPass) return;
+        const r = await fetch(`${apiBase}/admin/oraciones?limit=1`, { headers: headers() });
+        if (r.ok) {
+          showDashboard();
+        } else {
+          sessionStorage.removeItem('ev_admin_pass');
+          adminPass = '';
+        }
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const password = document.getElementById('loginPassword').value;
+        const resp = await fetch(`${apiBase}/admin/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
+        if (resp.ok) {
+          adminPass = password;
+          sessionStorage.setItem('ev_admin_pass', password);
+          showDashboard();
+        } else {
+          loginError.textContent = 'Contraseña incorrecta.';
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', () => {
+        sessionStorage.removeItem('ev_admin_pass');
+        adminPass = '';
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      });
+
+      async function showDashboard() {
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        await Promise.all([loadConfig(), loadOraciones(), loadDailyAgent(), loadVisitasRadar()]);
+      }
+
+      async function loadVisitasRadar() {
+        const pBox = document.getElementById('visitasPersonasBox');
+        const eBox = document.getElementById('visitasEventosBox');
+        const chk = document.getElementById('chkNotifyVisits');
+        if (!pBox) return;
+        try {
+          const resp = await fetch(`${apiBase}/admin/visitas?limit=80`, { headers: headers() });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          if (chk) chk.checked = Boolean(data.notifyNewVisits);
+
+          const visitantes = Array.isArray(data.visitantes) ? data.visitantes : [];
+          if (visitantes.length === 0) {
+            pBox.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Aún no hay visitas registradas.</p>';
+          } else {
+            pBox.innerHTML = '';
+            for (const v of visitantes) {
+              const row = document.createElement('div');
+              row.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs';
+              const displayName = v.nombre ? v.nombre : `Visitante #${String(v.visitor_hash || '').slice(0, 6)}`;
+              const isNamed = Boolean(v.nombre);
+              const lastTime = v.ultima_vez ? new Date(v.ultima_vez).toLocaleString('es-CR') : '';
+              const loc = v.ubicacion || 'Ubicación pendiente';
+              const isp = v.isp ? ` · ${v.isp}` : '';
+              const dev = v.dispositivo || '📱 Dispositivo Web';
+              const nav = v.navegador ? ` · ${v.navegador}` : '';
+              const src = v.fuente || 'Directo';
+              const acc = v.ultima_accion || v.ultima_ruta || '/';
+
+              row.innerHTML = `
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sm ${isNamed ? 'text-emerald-400' : 'text-white'}">${escapeHtml(displayName)}</span>
+                    <button type="button" class="btn-name-visitor px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300 border border-slate-700">✏️ ${isNamed ? 'Editar nombre' : 'Poner nombre'}</button>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">${escapeHtml(src)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">${v.total_vistas || 1} vista(s)</span>
+                  </div>
+                  <p class="text-slate-300">${escapeHtml(dev)}${escapeHtml(nav)} — <span class="text-sky-300">📍 ${escapeHtml(loc)}${escapeHtml(isp)}</span></p>
+                  <p class="text-slate-400">Última actividad: <span class="text-amber-200 font-medium">${escapeHtml(acc)}</span> <span class="text-slate-500">(IP: ${escapeHtml(v.ip || '—')})</span></p>
+                </div>
+                <div class="text-right text-[11px] text-slate-400 shrink-0">
+                  <p class="text-slate-300 font-medium">${escapeHtml(lastTime)}</p>
+                  <p class="text-slate-500">ID: ${escapeHtml(String(v.visitor_hash || '').slice(0, 8))}</p>
+                </div>
+              `;
+              row.querySelector('.btn-name-visitor').addEventListener('click', async () => {
+                const nuevo = prompt('Escribe un nombre o etiqueta para identificar a esta persona cada vez que entre (ej: Hermano Juan, Maykol, Mi iPhone):', v.nombre || '');
+                if (nuevo === null) return;
+                await fetch(`${apiBase}/admin/visitas/nombre`, {
+                  method: 'POST',
+                  headers: headers(),
+                  body: JSON.stringify({ visitorHash: v.visitor_hash, nombre: nuevo.trim() })
+                });
+                loadVisitasRadar();
+              });
+              pBox.appendChild(row);
+            }
+          }
+
+          const eventos = Array.isArray(data.eventos) ? data.eventos : [];
+          if (eBox) {
+            if (eventos.length === 0) {
+              eBox.innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Sin eventos recientes.</p>';
+            } else {
+              eBox.innerHTML = eventos.map((ev) => {
+                const who = ev.nombre ? ev.nombre : `Visitante #${String(ev.visitor_hash || '').slice(0, 6)}`;
+                const ts = ev.created_at ? new Date(ev.created_at).toLocaleString('es-CR') : '';
+                return `
+                  <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-bold ${ev.nombre ? 'text-emerald-400' : 'text-white'}">${escapeHtml(who)}</span>
+                      <span class="text-amber-300 font-medium">${escapeHtml(ev.accion || ev.ruta)}</span>
+                      <span class="text-slate-400">(${escapeHtml(ev.dispositivo || 'Web')} · ${escapeHtml(ev.ubicacion || ev.ip || '—')})</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500">${escapeHtml(ts)}</span>
+                  </div>
+                `;
+              }).join('');
+            }
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById('btnCopyTrackLink').addEventListener('click', async () => {
+        const nameVal = (document.getElementById('trackLinkName').value || '').trim();
+        const url = nameVal
+          ? `https://pulsodefe.auraflowtech.lat/?v=${encodeURIComponent(nameVal)}`
+          : 'https://pulsodefe.auraflowtech.lat/';
+        try {
+          await navigator.clipboard.writeText(url);
+          const btn = document.getElementById('btnCopyTrackLink');
+          btn.textContent = '✅ ¡Copiado!';
+          setTimeout(() => { btn.textContent = '📋 Copiar Link'; }, 2200);
+        } catch (_) {
+          prompt('Copia este enlace:', url);
+        }
+      });
+
+      document.getElementById('btnRefreshVisitas').addEventListener('click', () => {
+        loadVisitasRadar();
+        loadOraciones();
+      });
+
+      document.getElementById('chkNotifyVisits').addEventListener('change', async (e) => {
+        await fetch(`${apiBase}/admin/visitas/notify-toggle`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ active: e.target.checked })
+        });
+      });
+
+      document.getElementById('tabVisitasPersonas').addEventListener('click', () => {
+        document.getElementById('visitasPersonasBox').classList.remove('hidden');
+        document.getElementById('visitasEventosBox').classList.add('hidden');
+        document.getElementById('tabVisitasPersonas').className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold transition-colors';
+        document.getElementById('tabVisitasEventos').className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors';
+      });
+
+      document.getElementById('tabVisitasEventos').addEventListener('click', () => {
+        document.getElementById('visitasPersonasBox').classList.add('hidden');
+        document.getElementById('visitasEventosBox').classList.remove('hidden');
+        document.getElementById('tabVisitasEventos').className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold transition-colors';
+        document.getElementById('tabVisitasPersonas').className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors';
+      });
+
+      setInterval(() => {
+        if (adminPass && !dashboardView.classList.contains('hidden')) {
+          loadVisitasRadar();
+        }
+      }, 15000);
+
+      async function loadDailyAgent() {
+        const box = document.getElementById('dailyAgentPreview');
+        try {
+          const resp = await fetch(`${apiBase}/daily-agent`);
+          const data = await resp.json();
+          if (data.ok && data.daily) {
+            box.innerHTML = `
+              <p class="text-amber-400 font-bold">📅 ${data.daily.date} — ${data.daily.cita}</p>
+              <p class="italic text-white">"${data.daily.versiculo}"</p>
+              <p class="text-slate-400">${data.daily.reflexion || ''}</p>
+            `;
+          } else {
+            box.innerHTML = '<p class="text-slate-500">Aún no se ha generado el devocional de hoy.</p>';
+          }
+        } catch {
+          box.innerHTML = '<p class="text-rose-400">Error al consultar el agente diario.</p>';
+        }
+      }
+
+      document.getElementById('btnRefreshDaily').addEventListener('click', async () => {
+        const status = document.getElementById('agentEditStatus');
+        status.classList.remove('hidden');
+        status.className = 'text-xs text-sky-400';
+        status.textContent = 'Generando nuevo versículo y reflexión con el Agente IA...';
+        const resp = await fetch(`${apiBase}/admin/daily-agent/refresh`, { method: 'POST', headers: headers() });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          status.className = 'text-xs text-emerald-400';
+          status.textContent = '✅ Contenido diario regenerado y publicado.';
+          await loadDailyAgent();
+        } else {
+          status.className = 'text-xs text-rose-400';
+          status.textContent = data.error || 'Error al regenerar.';
+        }
+      });
+
+      document.getElementById('btnAgentEdit').addEventListener('click', async () => {
+        const promptEl = document.getElementById('agentEditPrompt');
+        const status = document.getElementById('agentEditStatus');
+        const instruction = promptEl.value.trim();
+        if (!instruction) return;
+        status.classList.remove('hidden');
+        status.className = 'text-xs text-sky-400';
+        status.textContent = '🤖 El Agente IA está editando el sitio...';
+        const resp = await fetch(`${apiBase}/admin/agent-edit`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ instruction })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok) {
+          promptEl.value = '';
+          status.className = 'text-xs text-emerald-400';
+          status.textContent = `✅ ${data.summary} (${data.appliedCount} cambio(s) aplicado(s)).`;
+        } else {
+          status.className = 'text-xs text-rose-400';
+          status.textContent = data.error || 'No se pudo aplicar el cambio.';
+        }
+      });
+
+      document.getElementById('btnAgentRevert').addEventListener('click', async () => {
+        const status = document.getElementById('agentEditStatus');
+        const resp = await fetch(`${apiBase}/admin/agent-revert`, { method: 'POST', headers: headers() });
+        const data = await resp.json();
+        status.classList.remove('hidden');
+        if (resp.ok && data.ok) {
+          status.className = 'text-xs text-amber-300';
+          status.textContent = `↩️ ${data.summary}`;
+        } else {
+          status.className = 'text-xs text-rose-400';
+          status.textContent = data.error || 'No se pudo revertir.';
+        }
+      });
+
+      async function loadConfig() {
+        const resp = await fetch(`${apiBase}/admin/config`, { headers: headers() });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        document.getElementById('cfgWhatsapp').value = data.whatsappNumber || '';
+        document.getElementById('cfgTgChatId').value = data.telegramChatId || '';
+        const tokenStatus = document.getElementById('cfgTokenStatus');
+        tokenStatus.textContent = data.hasTelegramToken ? 'configurado' : 'no configurado';
+        tokenStatus.className = data.hasTelegramToken ? 'text-emerald-400' : 'text-slate-500';
+      }
+
+      document.getElementById('configForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cfgStatus = document.getElementById('cfgStatus');
+        const payload = {
+          whatsappNumber: document.getElementById('cfgWhatsapp').value,
+          telegramChatId: document.getElementById('cfgTgChatId').value
+        };
+        const token = document.getElementById('cfgTgToken').value.trim();
+        if (token) payload.telegramBotToken = token;
+
+        const resp = await fetch(`${apiBase}/admin/config`, {
+          method: 'PUT',
+          headers: headers(),
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        cfgStatus.classList.remove('hidden');
+        if (resp.ok) {
+          document.getElementById('cfgTgToken').value = '';
+          cfgStatus.textContent = 'Configuración guardada correctamente.';
+          cfgStatus.className = 'text-xs text-emerald-400';
+          await loadConfig();
+        } else {
+          cfgStatus.textContent = data.error || 'Error al guardar.';
+          cfgStatus.className = 'text-xs text-rose-400';
+        }
+      });
+
+      document.getElementById('btnTestTelegram').addEventListener('click', async () => {
+        const cfgStatus = document.getElementById('cfgStatus');
+        cfgStatus.classList.remove('hidden');
+        cfgStatus.textContent = 'Enviando mensaje de prueba a Telegram...';
+        cfgStatus.className = 'text-xs text-sky-400';
+        const resp = await fetch(`${apiBase}/admin/test-telegram`, { method: 'POST', headers: headers() });
+        const data = await resp.json();
+        if (resp.ok) {
+          cfgStatus.textContent = 'Mensaje de prueba enviado con éxito a tu Telegram.';
+          cfgStatus.className = 'text-xs text-emerald-400';
+        } else {
+          cfgStatus.textContent = data.error || 'No se pudo enviar.';
+          cfgStatus.className = 'text-xs text-rose-400';
+        }
+      });
+
+      async function loadOraciones() {
+        const tipo = document.getElementById('filterTipo').value;
+        const estado = document.getElementById('filterEstado').value;
+        const qs = new URLSearchParams({ limit: '150' });
+        if (tipo) qs.set('tipo', tipo);
+        if (estado) qs.set('estado', estado);
+
+        const resp = await fetch(`${apiBase}/admin/oraciones?${qs}`, { headers: headers() });
+        if (!resp.ok) return;
+        const data = await resp.json();
+
+        document.getElementById('statTotal').textContent = data.total ?? 0;
+        document.getElementById('statHoy').textContent = data.hoy ?? 0;
+        document.getElementById('statPeticiones').textContent = data.peticiones ?? 0;
+        document.getElementById('statSalvaciones').textContent = data.salvaciones ?? 0;
+        document.getElementById('statPendientes').textContent = data.pendientes ?? 0;
+        document.getElementById('statVisitasHoy').textContent = data.visitasHoy ?? 0;
+        document.getElementById('statVisitasUnicas').textContent = data.visitasUnicas ?? 0;
+        document.getElementById('statVisitasTotales').textContent = data.visitasTotales ?? 0;
+
+        const fuentesEl = document.getElementById('fuentesVisitasList');
+        if (fuentesEl) {
+          const fuentes = Array.isArray(data.fuentesVisitas) ? data.fuentesVisitas : [];
+          fuentesEl.innerHTML = '';
+          if (fuentes.length === 0) {
+            fuentesEl.innerHTML = '<span class="text-slate-500">Sin datos de origen aún.</span>';
+          } else {
+            for (const f of fuentes) {
+              const badge = document.createElement('div');
+              badge.className = 'px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2';
+              const nameSpan = document.createElement('span');
+              nameSpan.className = 'font-semibold text-amber-300';
+              nameSpan.textContent = f.fuente;
+              const countSpan = document.createElement('span');
+              countSpan.className = 'text-slate-400';
+              countSpan.textContent = `${f.personas} pers. (${f.vistas} vistas)`;
+              badge.appendChild(nameSpan);
+              badge.appendChild(countSpan);
+              fuentesEl.appendChild(badge);
+            }
+          }
+        }
+
+        const list = document.getElementById('oracionesList');
+        list.innerHTML = '';
+        if (!data.oraciones || data.oraciones.length === 0) {
+          list.innerHTML = '<p class="text-slate-500 text-sm text-center py-6">No hay registros con los filtros actuales.</p>';
+          return;
+        }
+
+        for (const item of data.oraciones) {
+          const card = document.createElement('div');
+          card.className = 'bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5';
+          const fecha = new Date(item.created_at).toLocaleString('es-ES');
+          const badgeTipo =
+            item.tipo === 'salvacion'
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Decisión de Fe</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Petición</span>';
+          const badgePublica = item.publica
+            ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-500/30">Muro Público (🙏 ${item.amen_count})</span>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm text-white"></span>
+                <span class="text-xs text-slate-400"></span>
+                ${badgeTipo}
+                ${badgePublica}
+              </div>
+              <span class="text-xs text-slate-500">${fecha}</span>
+            </div>
+            <p class="text-sm text-slate-200 whitespace-pre-wrap"></p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2">
+                <select class="estado-select bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200">
+                  <option value="recibida" ${item.estado === 'recibida' ? 'selected' : ''}>Recibida</option>
+                  <option value="orando" ${item.estado === 'orando' ? 'selected' : ''}>Orando</option>
+                  <option value="respondida" ${item.estado === 'respondida' ? 'selected' : ''}>Respondida</option>
+                </select>
+                <button type="button" class="toggle-publica px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">
+                  ${item.publica ? 'Ocultar del muro' : 'Publicar en muro'}
+                </button>
+              </div>
+              <button type="button" class="btn-delete px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs">Eliminar</button>
+            </div>
+          `;
+          const spans = card.querySelectorAll('span');
+          spans[0].textContent = item.nombre;
+          spans[1].textContent = `${item.motivo}${item.ciudad ? ' · ' + item.ciudad : ''}`;
+          card.querySelector('p').textContent = item.mensaje;
+
+          card.querySelector('.estado-select').addEventListener('change', async (e) => {
+            await fetch(`${apiBase}/admin/oracion/${item.id}`, {
+              method: 'PATCH',
+              headers: headers(),
+              body: JSON.stringify({ estado: e.target.value })
+            });
+            loadOraciones();
+          });
+
+          card.querySelector('.toggle-publica').addEventListener('click', async () => {
+            await fetch(`${apiBase}/admin/oracion/${item.id}`, {
+              method: 'PATCH',
+              headers: headers(),
+              body: JSON.stringify({ publica: !item.publica })
+            });
+            loadOraciones();
+          });
+
+          card.querySelector('.btn-delete').addEventListener('click', async () => {
+            if (!confirm('¿Eliminar este registro?')) return;
+            await fetch(`${apiBase}/admin/oracion/${item.id}`, { method: 'DELETE', headers: headers() });
+            loadOraciones();
+          });
+
+          list.appendChild(card);
+        }
+      }
+
+      async function loadTestimonios() {
+        const list = document.getElementById('testimoniosList');
+        const resp = await fetch(`${apiBase}/admin/testimonios`, { headers: headers() });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        list.innerHTML = '';
+        if (!data.testimonios || !data.testimonios.length) {
+          list.innerHTML = '<p class="text-slate-400 text-sm">Aún no hay testimonios enviados.</p>';
+          return;
+        }
+        for (const t of data.testimonios) {
+          const card = document.createElement('div');
+          card.className = 'bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-white font-semibold text-sm">${escapeHtml(t.nombre)}</span>
+                <span class="text-xs text-amber-400 ml-2">${escapeHtml(t.titulo || '')}</span>
+              </div>
+              <span class="text-xs px-2 py-0.5 rounded-full ${t.aprobado ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${t.aprobado ? 'Publicado' : 'Pendiente'}</span>
+            </div>
+            <p class="text-sm text-slate-300 whitespace-pre-wrap">${escapeHtml(t.mensaje)}</p>
+            <div class="flex gap-2 pt-1">
+              <button class="btn-toggle-test text-xs px-3 py-1 rounded-lg ${t.aprobado ? 'bg-slate-800 text-slate-300' : 'bg-emerald-600 text-white font-semibold'}">${t.aprobado ? 'Ocultar' : 'Aprobar y Publicar'}</button>
+              <button class="btn-del-test text-xs px-3 py-1 rounded-lg bg-rose-500/15 text-rose-300 hover:bg-rose-500/25">Eliminar</button>
+            </div>
+          `;
+          card.querySelector('.btn-toggle-test').addEventListener('click', async () => {
+            await fetch(`${apiBase}/admin/testimonios/${t.id}`, {
+              method: 'PATCH',
+              headers: headers(),
+              body: JSON.stringify({ aprobado: !t.aprobado })
+            });
+            loadTestimonios();
+          });
+          card.querySelector('.btn-del-test').addEventListener('click', async () => {
+            if (!confirm('¿Eliminar este testimonio?')) return;
+            await fetch(`${apiBase}/admin/testimonios/${t.id}`, { method: 'DELETE', headers: headers() });
+            loadTestimonios();
+          });
+          list.appendChild(card);
+        }
+      }
+
+      document.getElementById('filterTipo').addEventListener('change', loadOraciones);
+      document.getElementById('filterEstado').addEventListener('change', loadOraciones);
+      document.getElementById('searchOracion').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#oracionesList > div').forEach((card) => {
+          card.style.display = !q || card.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+
+      async function loadSystemStatus() {
+        try {
+          const [sysRes, cfgRes] = await Promise.all([
+            fetch(`${apiBase}/admin/system-status`, { headers: headers() }),
+            fetch(`${apiBase}/config`)
+          ]);
+          const sys = await sysRes.json();
+          const cfg = await cfgRes.json();
+          if (sys.ok) {
+            document.getElementById('sysTgSubs').textContent = sys.telegramSubscribers ?? 0;
+            const wa = document.getElementById('sysWaStatus');
+            wa.textContent = sys.wabotOnline ? '🟢 Conectado' : '🔴 Sin conexión';
+            const ai = document.getElementById('sysAiStatus');
+            ai.textContent = sys.aiEnabled ? '🟢 Activa' : '⚪ Desactivada';
+            const hrs = Math.floor((sys.uptimeSeconds || 0) / 3600);
+            const mins = Math.floor(((sys.uptimeSeconds || 0) % 3600) / 60);
+            document.getElementById('sysUptime').textContent = `${hrs}h ${mins}m`;
+          }
+          if (cfg.ok) {
+            document.getElementById('bannerActiveChk').checked = Boolean(cfg.bannerActive);
+            document.getElementById('bannerTextInput').value = cfg.bannerText || '';
+            document.getElementById('liveActiveChk').checked = Boolean(cfg.liveActive);
+            document.getElementById('liveTitleInput').value = cfg.liveTitle || '';
+            document.getElementById('liveUrlInput').value = cfg.liveUrl || '';
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById('btnRefreshStatus').addEventListener('click', loadSystemStatus);
+      document.getElementById('btnSaveBanner').addEventListener('click', async () => {
+        const st = document.getElementById('bannerStatus');
+        const active = document.getElementById('bannerActiveChk').checked;
+        const text = document.getElementById('bannerTextInput').value.trim();
+        const r = await fetch(`${apiBase}/admin/banner`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ active, text })
+        });
+        const d = await r.json();
+        st.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+        if (d.ok) {
+          st.classList.add('text-emerald-400');
+          st.textContent = active ? 'Aviso activado en portada.' : 'Aviso desactivado.';
+        } else {
+          st.classList.add('text-rose-400');
+          st.textContent = d.error || 'Error guardando aviso.';
+        }
+      });
+
+      document.getElementById('btnSaveLive').addEventListener('click', async () => {
+        const st = document.getElementById('liveStatus');
+        const active = document.getElementById('liveActiveChk').checked;
+        const title = document.getElementById('liveTitleInput').value.trim();
+        const url = document.getElementById('liveUrlInput').value.trim();
+        const r = await fetch(`${apiBase}/admin/live-stream`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ active, title, url })
+        });
+        const d = await r.json();
+        st.classList.remove('hidden', 'text-emerald-400', 'text-rose-400');
+        if (d.ok) {
+          st.classList.add('text-emerald-400');
+          st.textContent = active ? 'Transmisión activada en portada.' : 'Transmisión desactivada.';
+        } else {
+          st.classList.add('text-rose-400');
+          st.textContent = d.error || 'Error guardando transmisión.';
+        }
+      });
+      document.getElementById('btnRefresh').addEventListener('click', () => { loadOraciones(); loadTestimonios(); });
+      document.getElementById('btnRefreshTestimonios').addEventListener('click', loadTestimonios);
+
+      // WhatsApp grupos + difusión
+      async function loadWaGrupos() {
+        try {
+          const r = await fetch(`${apiBase}/admin/whatsapp-grupos`, { headers: headers() });
+          const d = await r.json();
+          if (d.ok && Array.isArray(d.jids)) {
+            document.getElementById('waJidsInput').value = d.jids.join('\n');
+          }
+        } catch (_) {}
+      }
+
+      document.getElementById('btnSaveWaJids').addEventListener('click', async () => {
+        const st = document.getElementById('waStatus');
+        const raw = document.getElementById('waJidsInput').value;
+        const r = await fetch(`${apiBase}/admin/whatsapp-grupos`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ jids: raw })
+        });
+        const d = await r.json();
+        st.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        if (d.ok) {
+          document.getElementById('waJidsInput').value = (d.jids || []).join('\n');
+          st.classList.add('text-emerald-400');
+          st.textContent = `Guardados ${(d.jids || []).length} destino(s).`;
+        } else {
+          st.classList.add('text-rose-400');
+          st.textContent = d.error || 'Error guardando destinos.';
+        }
+      });
+
+      document.getElementById('btnSendWaDaily').addEventListener('click', async () => {
+        const st = document.getElementById('waStatus');
+        st.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        st.classList.add('text-slate-300');
+        st.textContent = 'Enviando versículo del día...';
+        const r = await fetch(`${apiBase}/admin/whatsapp-send-daily`, { method: 'POST', headers: headers() });
+        const d = await r.json();
+        st.classList.remove('text-slate-300');
+        if (d.ok) {
+          st.classList.add('text-emerald-400');
+          st.textContent = `Enviado: ${d.sent}/${d.total} (fallidos: ${d.failed}).`;
+        } else {
+          st.classList.add('text-rose-400');
+          st.textContent = d.error || 'No se pudo enviar.';
+        }
+      });
+
+      document.getElementById('btnSendTgBroadcast').addEventListener('click', async () => {
+        const st = document.getElementById('tgBroadcastStatus');
+        const text = document.getElementById('tgBroadcastInput').value.trim();
+        if (!text) return;
+        st.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        st.classList.add('text-slate-300');
+        st.textContent = 'Enviando difusión a Telegram...';
+        const r = await fetch(`${apiBase}/admin/telegram-broadcast`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({ text })
+        });
+        const d = await r.json();
+        st.classList.remove('text-slate-300');
+        if (d.ok) {
+          st.classList.add('text-emerald-400');
+          st.textContent = `Difusión completada: ${d.sent}/${d.total} enviados.`;
+          document.getElementById('tgBroadcastInput').value = '';
+        } else {
+          st.classList.add('text-rose-400');
+          st.textContent = d.error || 'Error enviando difusión.';
+        }
+      });
+
+      document.getElementById('btnExportCsv').addEventListener('click', async () => {
+        const r = await fetch(`${apiBase}/admin/oraciones`, { headers: headers() });
+        const d = await r.json();
+        if (!d.ok || !Array.isArray(d.items)) return;
+        const rows = [['ID', 'Fecha', 'Nombre', 'Ciudad', 'Tipo', 'Estado', 'Mensaje']];
+        d.items.forEach((o) => {
+          rows.push([
+            o.id,
+            o.created_at || '',
+            `"${String(o.nombre || '').replace(/"/g, '""')}"`,
+            `"${String(o.ciudad || '').replace(/"/g, '""')}"`,
+            o.tipo || '',
+            o.estado || '',
+            `"${String(o.mensaje || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`
+          ]);
+        });
+        const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'peticiones-pulso-de-fe.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      });
+
+      tryAutoLogin().then(() => { if (adminPass) { loadTestimonios(); loadWaGrupos(); loadSystemStatus(); } });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "sitio-evangelizacion",
+  "version": "1.0.0",
+  "description": "Un sitio web moderno, accesible y cálido diseñado para compartir el Evangelio de Jesucristo, ofrecer consuelo a través de las promesas de la Biblia, guiar la oración de fe y recibir peticiones de oración de las personas.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
