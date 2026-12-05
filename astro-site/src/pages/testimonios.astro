@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title={'Testimonios de Fe y Milagros — Pulso de Fe | Evangelista Santiago Delgado'}
+  description={'Historias reales de personas transformadas por el amor y poder de Dios. Comparte tu testimonio.'}
+  
+>
+  <Fragment slot="head">
+    <style is:inline>
+body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Cinzel', serif; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+</style>
+  </Fragment>
+<main class="flex-1 py-8 sm:py-12">
+<section id="testimonios" class="py-24 bg-slate-950 border-t border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Vidas Transformadas</h2>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">Lo que Dios ha hecho</h3>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Comparte cómo Dios ha obrado en tu vida o lee lo que Él está haciendo en otros corazones.
+        </p>
+      </div>
+
+      <div id="testimoniosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <p class="col-span-full text-center text-slate-400 text-sm py-4">Cargando testimonios...</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto rounded-3xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4">
+        <h4 class="font-serif text-xl font-bold text-white">¿Dios respondió tu oración? Comparte tu testimonio</h4>
+        <form id="testimonioForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="testNombre" type="text" placeholder="Tu nombre (ej. Marcos G.)" required class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+            <input id="testTitulo" type="text" placeholder="Título breve (ej. Paz y sanidad)" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-base sm:text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none">
+          </div>
+          <textarea id="testMensaje" rows="3" placeholder="Cuéntanos brevemente lo que Dios hizo por ti..." required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"></textarea>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">
+            Enviar Testimonio
+          </button>
+          <p id="testStatus" class="hidden text-xs"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer Global -->
+<script is:inline>
+    (() => {
+      const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const grid = document.getElementById('testimoniosGrid');
+      const form = document.getElementById('testimonioForm');
+      const status = document.getElementById('testStatus');
+
+      function showStatus(message, isError = false) {
+        status.textContent = message;
+        status.className = `text-xs ${isError ? 'text-rose-400' : 'text-emerald-400'}`;
+      }
+
+      async function loadTestimonials() {
+        try {
+          const response = await fetch(`${apiBase}/testimonios`);
+          const data = await response.json();
+          if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudieron cargar los testimonios.');
+          grid.replaceChildren();
+          if (!data.testimonios.length) {
+            const empty = document.createElement('p');
+            empty.className = 'col-span-full text-center text-slate-400 text-sm py-4';
+            empty.textContent = 'Pronto compartiremos nuevos testimonios.';
+            grid.append(empty);
+            return;
+          }
+          for (const testimony of data.testimonios) {
+            const card = document.createElement('article');
+            card.className = 'rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3';
+            const title = document.createElement('h4');
+            title.className = 'font-serif text-lg font-bold text-amber-300';
+            title.textContent = testimony.titulo || 'Un testimonio de fe';
+            const message = document.createElement('p');
+            message.className = 'text-sm leading-relaxed text-slate-300 whitespace-pre-line';
+            message.textContent = testimony.mensaje;
+            const author = document.createElement('p');
+            author.className = 'text-xs text-slate-500';
+            author.textContent = [testimony.nombre, testimony.ciudad].filter(Boolean).join(' · ');
+            card.append(title, message, author);
+            grid.append(card);
+          }
+        } catch (error) {
+          grid.textContent = error.message || 'No se pudieron cargar los testimonios.';
+          grid.className = 'grid grid-cols-1 md:grid-cols-3 gap-6 text-center text-rose-400 text-sm';
+        }
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button[type="submit"]');
+        button.disabled = true;
+        button.textContent = 'Enviando…';
+        status.classList.remove('hidden');
+        try {
+          const response = await fetch(`${apiBase}/testimonios`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              nombre: document.getElementById('testNombre').value,
+              titulo: document.getElementById('testTitulo').value,
+              mensaje: document.getElementById('testMensaje').value
+            })
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) throw new Error(data.error || 'No se pudo enviar el testimonio.');
+          form.reset();
+          showStatus('Gracias por compartirlo. Tu testimonio quedó pendiente de revisión.');
+        } catch (error) {
+          showStatus(error.message || 'No se pudo enviar el testimonio. Inténtalo de nuevo.', true);
+        } finally {
+          button.disabled = false;
+          button.textContent = 'Enviar Testimonio';
+        }
+      });
+
+      loadTestimonials();
+    })();
+  </script>
+  
+<!-- AuraFlow Source Code Protection -->
+<script is:inline id="aura-source-guard">
+(function(){
+  document.addEventListener('contextmenu',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    e.preventDefault();
+  },{capture:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key?e.key.toUpperCase():'';
+    var c=e.ctrlKey||e.metaKey;
+    if(e.keyCode===123||k==='F12'||(c&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(c&&(k==='U'||k==='S'))){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
+  <script is:inline defer src="/daily-content.js"></script>
+</Base>

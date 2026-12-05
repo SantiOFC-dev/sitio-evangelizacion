@@ -1,0 +1,535 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title={'Promesas Bíblicas — Pulso de Fe | Evangelista Santiago Delgado'}
+  description={'Botiquín espiritual con más de 30 promesas categorizadas por tema con buscador y generador de imágenes.'}
+  
+>
+  <Fragment slot="head">
+    <style is:inline>
+body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Cinzel', serif; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+</style>
+  </Fragment>
+<main class="flex-1 py-8 sm:py-12">
+<section id="promesas" class="py-24 bg-slate-950 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Botiquín para el Alma</h2>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">¿Qué necesita tu corazón hoy?</h3>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Dios tiene una palabra específica para cada momento de tu vida. Selecciona cómo te sientes y recibe una promesa bíblica viva.
+        </p>
+
+        <!-- Filtros interactivos -->
+        <div class="flex flex-wrap justify-center gap-2 pt-6" id="categoryFilters">
+          <button data-cat="all" class="cat-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-md">
+            Todos
+          </button>
+          <button data-cat="ansiedad" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Ansiedad o Estrés
+          </button>
+          <button data-cat="tristeza" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Tristeza o Soledad
+          </button>
+          <button data-cat="perdon" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Culpa y Perdón
+          </button>
+          <button data-cat="fuerza" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Cansancio y Fortaleza
+          </button>
+          <button data-cat="direccion" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Guía y Futuro
+          </button>
+          <button data-cat="miedo" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Temor y Protección
+          </button>
+          <button data-cat="provision" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Provisión y Trabajo
+          </button>
+          <button data-cat="sanidad" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Sanidad y Salud
+          </button>
+          <button data-cat="familia" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Familia y Hogar
+          </button>
+          <button data-cat="sabiduria" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Sabiduría y Decisiones
+          </button>
+          <button data-cat="gratitud" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Gratitud y Gozo
+          </button>
+          <button data-cat="tentacion" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Lucha y Victoria
+          </button>
+          <button data-cat="matrimonio" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Amor y Matrimonio
+          </button>
+        </div>
+
+        <div class="max-w-md mx-auto pt-4">
+          <input type="text" id="promesaSearchInput" oninput="renderPromesas(window._currentPromesaCat || 'all')" placeholder="🔍 Buscar palabra o libro (ej: paz, miedo, Salmos)..." class="w-full bg-slate-900 border border-slate-700 rounded-full px-5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+      </div>
+
+      <!-- Cuadrícula de tarjetas de promesas -->
+      <div id="promesasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente con JavaScript -->
+      </div>
+    </div>
+  </section>
+<script is:inline>
+const promesasData = [
+      {
+        categoria: 'ansiedad',
+        cita: 'Filipenses 4:6-7',
+        texto: 'Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.',
+        etiqueta: 'Paz Mental'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: 'Isaías 41:10',
+        texto: 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+        etiqueta: 'Protección'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Salmo 34:18',
+        texto: 'Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.',
+        etiqueta: 'Consuelo'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Mateo 28:20',
+        texto: 'Y he aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.',
+        etiqueta: 'Nunca Solo'
+      },
+      {
+        categoria: 'perdon',
+        cita: '1 Juan 1:9',
+        texto: 'Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
+        etiqueta: 'Perdón Completo'
+      },
+      {
+        categoria: 'perdon',
+        cita: 'Romanos 8:1',
+        texto: 'Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu.',
+        etiqueta: 'Libertad de Culpa'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Mateo 11:28',
+        texto: 'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.',
+        etiqueta: 'Descanso'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Isaías 40:29',
+        texto: 'Él da esfuerzo al cansado, y multiplica las fuerzas al que no tiene ningunas.',
+        etiqueta: 'Nuevas Fuerzas'
+      },
+      {
+        categoria: 'direccion',
+        cita: 'Jeremías 29:11',
+        texto: 'Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.',
+        etiqueta: 'Futuro y Esperanza'
+      },
+      {
+        categoria: 'direccion',
+        cita: 'Proverbios 3:5-6',
+        texto: 'Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.',
+        etiqueta: 'Dirección Clara'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: '1 Pedro 5:7',
+        texto: 'Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.',
+        etiqueta: 'Cuidado de Dios'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Salmos 34:18',
+        texto: 'Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.',
+        etiqueta: 'Consuelo Cercano'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Filipenses 4:13',
+        texto: 'Todo lo puedo en Cristo que me fortalece.',
+        etiqueta: 'Fuerza Sobrenatural'
+      },
+      {
+        categoria: 'miedo',
+        cita: 'Isaías 41:10',
+        texto: 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+        etiqueta: 'Valentía y Compañía'
+      },
+      {
+        categoria: 'miedo',
+        cita: 'Salmos 91:1-2',
+        texto: 'El que habita al abrigo del Altísimo morará bajo la sombra del Omnipotente. Diré yo a Jehová: Esperanza mía, y castillo mío; mi Dios, en quien confiaré.',
+        etiqueta: 'Refugio Seguro'
+      },
+      {
+        categoria: 'miedo',
+        cita: '2 Timoteo 1:7',
+        texto: 'Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.',
+        etiqueta: 'Poder y Dominio Propio'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Filipenses 4:19',
+        texto: 'Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.',
+        etiqueta: 'Provisión Fiel'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Salmos 23:1',
+        texto: 'Jehová es mi pastor; nada me faltará.',
+        etiqueta: 'Abundancia y Cuidado'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Mateo 6:33',
+        texto: 'Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.',
+        etiqueta: 'Prioridades Bendecidas'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Jeremías 30:17',
+        texto: 'Mas yo haré venir sanidad para ti, y sanaré tus heridas, dice Jehová.',
+        etiqueta: 'Restauración'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Salmos 103:2-3',
+        texto: 'Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios. Él es quien perdona todas tus iniquidades, el que sana todas tus dolencias.',
+        etiqueta: 'Sanidad Integral'
+      },
+      {
+        categoria: 'familia',
+        cita: 'Josué 24:15',
+        texto: 'Pero yo y mi casa serviremos a Jehová.',
+        etiqueta: 'Hogar Bendecido'
+      },
+      {
+        categoria: 'familia',
+        cita: 'Hechos 16:31',
+        texto: 'Cree en el Señor Jesucristo, y serás salvo, tú y tu casa.',
+        etiqueta: 'Promesa Familiar'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Santiago 1:5',
+        texto: 'Y si alguno de vosotros tiene falta de sabiduría, pídala a Dios, el cual da a todos abundantemente y sin reproche, y le será dada.',
+        etiqueta: 'Sabiduría de lo Alto'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Salmos 119:105',
+        texto: 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.',
+        etiqueta: 'Luz en el Camino'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Salmos 32:8',
+        texto: 'Te haré entender, y te enseñaré el camino en que debes andar; sobre ti fijaré mis ojos.',
+        etiqueta: 'Consejo Seguro'
+      },
+      {
+        categoria: 'gratitud',
+        cita: '1 Tesalonicenses 5:18',
+        texto: 'Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.',
+        etiqueta: 'Corazón Agradecido'
+      },
+      {
+        categoria: 'gratitud',
+        cita: 'Nehemías 8:10',
+        texto: 'No os entristezcáis, porque el gozo de Jehová es vuestra fuerza.',
+        etiqueta: 'Gozo Renovador'
+      },
+      {
+        categoria: 'gratitud',
+        cita: 'Salmos 118:24',
+        texto: 'Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.',
+        etiqueta: 'Alegría Hoy'
+      },
+      {
+        categoria: 'tentacion',
+        cita: '1 Corintios 10:13',
+        texto: 'No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida.',
+        etiqueta: 'Salida Segura'
+      },
+      {
+        categoria: 'tentacion',
+        cita: 'Santiago 4:7',
+        texto: 'Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros.',
+        etiqueta: 'Autoridad Espiritual'
+      },
+      {
+        categoria: 'tentacion',
+        cita: 'Romanos 8:37',
+        texto: 'Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó.',
+        etiqueta: 'Más que Vencedores'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: 'Eclesiastés 4:9-10',
+        texto: 'Mejores son dos que uno; porque tienen mejor paga de su trabajo. Porque si cayeren, el uno levantará a su compañero.',
+        etiqueta: 'Unidad y Apoyo'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: '1 Corintios 13:4-7',
+        texto: 'El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece... todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.',
+        etiqueta: 'Amor Verdadero'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: 'Colosenses 3:14',
+        texto: 'Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.',
+        etiqueta: 'Vínculo Perfecto'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: 'Juan 14:27',
+        texto: 'La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.',
+        etiqueta: 'Paz de Cristo'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Apocalipsis 21:4',
+        texto: 'Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor.',
+        etiqueta: 'Esperanza Eterna'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Éxodo 15:26',
+        texto: 'Porque yo soy Jehová tu sanador.',
+        etiqueta: 'Dios Sanador'
+      }
+    ];
+
+    // Renderizar Promesas Bíblicas
+    const promesasGrid = document.getElementById('promesasGrid');
+    function renderPromesas(filtro = 'all') {
+      window._currentPromesaCat = filtro;
+      promesasGrid.innerHTML = '';
+      const q = (document.getElementById('promesaSearchInput')?.value || '').toLowerCase().trim();
+      let filtradas = filtro === 'all' ? promesasData : promesasData.filter(p => p.categoria === filtro);
+      if (q) {
+        filtradas = filtradas.filter(p =>
+          p.texto.toLowerCase().includes(q) ||
+          p.cita.toLowerCase().includes(q) ||
+          p.etiqueta.toLowerCase().includes(q)
+        );
+      }
+      if (filtradas.length === 0) {
+        promesasGrid.innerHTML = '<p class="col-span-full text-center text-slate-400 text-sm py-8">No se encontraron promesas con esa búsqueda.</p>';
+        return;
+      }
+
+      filtradas.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/90 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between card-hover';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                ${p.etiqueta}
+              </span>
+              <button onclick="copiarVersiculo('${p.cita} - ${p.texto.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-amber-400 transition-colors p-1" title="Copiar versículo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+            </div>
+            <p class="font-serif italic text-slate-200 text-sm sm:text-base leading-relaxed mb-4">
+              «${p.texto}»
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs gap-2">
+            <span class="font-bold text-amber-400 tracking-wide">${p.cita}</span>
+            <div class="flex items-center gap-2.5">
+              <button type="button" class="btn-fav-promesa text-slate-400 hover:text-amber-300 flex items-center gap-1 font-medium transition-colors" title="Guardar en mis favoritos">
+                <span>⭐</span>
+              </button>
+              <button type="button" class="btn-imagen-promesa text-slate-400 hover:text-amber-400 flex items-center gap-1 font-medium transition-colors" title="Descargar imagen para estado">
+                <span>Imagen</span>
+              </button>
+              <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('✨ «' + p.texto + '» (' + p.cita + ')\n\nMás promesas en Pulso de Fe: https://pulsodefe.org/promesas?utm_source=whatsapp&utm_campaign=promesas')}" target="_blank" class="text-slate-400 hover:text-emerald-400 flex items-center gap-1 font-medium transition-colors">
+                <span>Compartir</span>
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+        const favBtn = card.querySelector('.btn-fav-promesa');
+        if (favBtn) {
+          const isFav = window.isPwaFavorite && window.isPwaFavorite(p.cita);
+          if (isFav) favBtn.classList.add('text-amber-300');
+          favBtn.addEventListener('click', () => {
+            if (window.togglePwaFavorite) {
+              const added = window.togglePwaFavorite({ ref: p.cita, text: p.texto, category: p.etiqueta });
+              if (added) favBtn.classList.add('text-amber-300');
+              else favBtn.classList.remove('text-amber-300');
+            }
+          });
+        }
+        const imgBtn = card.querySelector('.btn-imagen-promesa');
+        if (imgBtn) {
+          imgBtn.addEventListener('click', () => generarTarjetaVersiculo(p.texto, p.cita, p.etiqueta));
+        }
+        promesasGrid.appendChild(card);
+      });
+    }
+
+    // Filtrar promesas por botón
+    const filterButtons = document.querySelectorAll('#categoryFilters .cat-pill');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-amber-500', 'text-slate-950');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        btn.classList.add('bg-amber-500', 'text-slate-950');
+        renderPromesas(btn.getAttribute('data-cat'));
+      });
+    });
+
+    renderPromesas();
+
+    // Copiar versículo al portapapeles
+    function copiarVersiculo(texto) {
+      navigator.clipboard.writeText(texto).then(() => {
+        alert('¡Versículo copiado al portapapeles!');
+      }).catch(() => {
+        prompt('Copia este versículo:', texto);
+      });
+    }
+
+
+    const apiBase = window.location.pathname.startsWith("/evangelista") ? "/evangelista/api" : "/api";
+    fetch(apiBase + "/config")
+      .then((r) => r.json())
+      .then((cfg) => {
+        if (cfg && cfg.bannerActive && cfg.bannerText) {
+          const b = document.getElementById("liveSiteBanner");
+          const bt = document.getElementById("liveSiteBannerText");
+          if (b && bt) {
+            bt.textContent = cfg.bannerText;
+            b.classList.remove("hidden");
+          }
+        }
+      })
+      .catch(() => {});
+
+    // Generador de Tarjetas Bíblicas PNG (1080x1920 para Estados de WhatsApp / Instagram)
+    function generarTarjetaVersiculo(texto, cita, subtitulo = 'VERSÍCULO DEL DÍA') {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const ctx = c.getContext('2d');
+
+      // Fondo degradado profundo
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bg.addColorStop(0, '#020617');
+      bg.addColorStop(0.5, '#0f172a');
+      bg.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Halo de luz cálida superior
+      const glow = ctx.createRadialGradient(540, 520, 40, 540, 520, 620);
+      glow.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+      glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Marco dorado sutil
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(72, 72, 936, 1776);
+
+      // Etiqueta superior
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(subtitulo).toUpperCase(), 540, 260);
+
+      // Línea divisoria
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(420, 300);
+      ctx.lineTo(660, 300);
+      ctx.stroke();
+
+      // Texto del versículo con ajuste de líneas
+      const limpio = '«' + String(texto).replace(/^[«"]|[»"]$/g, '').trim() + '»';
+      ctx.fillStyle = '#f8fafc';
+      const fontSize = limpio.length > 210 ? 40 : (limpio.length > 130 ? 46 : 54);
+      ctx.font = `italic 600 ${fontSize}px Georgia, serif`;
+      const maxW = 760;
+      const lineH = Math.round(fontSize * 1.48);
+      const words = limpio.split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+
+      const blockH = lines.length * lineH;
+      let y = Math.max(460, Math.round(920 - blockH / 2));
+      for (const l of lines) {
+        ctx.fillText(l, 540, y);
+        y += lineH;
+      }
+
+      // Cita bíblica
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 38px Inter, system-ui, sans-serif';
+      ctx.fillText('— ' + cita + ' —', 540, y + 80);
+
+      // Pie de marca
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 28px Inter, system-ui, sans-serif';
+      ctx.fillText('PULSO DE FE · EVANGELISTA SANTIAGO DELGADO', 540, 1690);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 24px Inter, system-ui, sans-serif';
+      const shareHost = window.location.host + (window.location.pathname.startsWith('/evangelista') ? '/evangelista' : '');
+      ctx.fillText(shareHost, 540, 1740);
+
+      c.toBlob(async blob => {
+        if (!blob) return;
+        const filename = 'hay-esperanza-' + String(cita).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: cita, text: limpio });
+            return;
+          } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }, 'image/png');
+    }
+  </script>
+  </main>
+  <script is:inline src="/card-generator.js"></script>
+  <script is:inline defer src="/daily-content.js"></script>
+</Base>

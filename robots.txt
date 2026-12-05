@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /panel
+Disallow: /panel/
+Disallow: /offline.html
+Disallow: /offline
+
+Sitemap: https://pulsodefe.org/sitemap.xml

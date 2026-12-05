@@ -1,0 +1,472 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title={'Devocionales Diarios — Pulso de Fe | Evangelista Santiago Delgado'}
+  description={'Reflexiones bíblicas edificantes para fortalecer tu fe día a día con opción de compartir en WhatsApp.'}
+  
+>
+  <Fragment slot="head">
+    <style is:inline>
+body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Cinzel', serif; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+</style>
+  </Fragment>
+<main class="flex-1 py-8 sm:py-12">
+    <!-- DEVOCIONAL DESTACADO DEL DÍA (CON REPRODUCTOR DE AUDIO NARRADO Y GENERADOR VISUAL) -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+      <div class="bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 rounded-3xl border border-amber-500/40 p-6 sm:p-10 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="absolute -top-32 -right-32 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+          <div class="inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Devocional de Hoy</span>
+          </div>
+          <span class="text-xs text-slate-400 font-medium">Pulso de Fe · Evangelista Santiago Delgado</span>
+        </div>
+
+        <div class="space-y-4">
+          <h2 id="featuredTitle" class="font-serif text-2xl sm:text-4xl font-bold text-white tracking-wide">
+            Anclados en Su Paz en Medio de la Tormenta
+          </h2>
+          
+          <blockquote class="bg-slate-950/70 border-l-4 border-amber-500 rounded-r-2xl p-4 sm:p-5 space-y-1">
+            <p id="featuredVerse" class="font-serif text-base sm:text-xl text-amber-200 italic leading-relaxed">
+              «La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.»
+            </p>
+            <footer id="featuredRef" class="text-xs uppercase tracking-wider text-amber-400 font-bold pt-1">
+              — Juan 14:27 (Reina-Valera 1960) —
+            </footer>
+          </blockquote>
+
+          <div class="space-y-2">
+            <h4 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Reflexión Pastoral</h4>
+            <p id="featuredText" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              En medio de las dificultades cotidianas y las presiones que intentan robarte el sueño, es fácil olvidar quién camina a tu lado. La paz que Cristo ofrece no es la ausencia de problemas, sino la seguridad inquebrantable de Su presencia en medio de ellos. Hoy puedes soltar la carga de querer resolverlo todo con tus propias fuerzas y descansar en los brazos del Dios todopoderoso.
+            </p>
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 space-y-1.5">
+            <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+              🙏 Oración para Declarar Hoy
+            </span>
+            <p id="featuredPrayer" class="text-amber-100 text-xs sm:text-sm italic leading-relaxed">
+              «Señor Jesús, hoy decido no afanarme ni permitir que el temor domine mi mente. Recibo Tu paz perfecta y confío plenamente en que Tu gracia cuida de mi familia y mi futuro. Amén.»
+            </p>
+          </div>
+        </div>
+
+        <!-- REPRODUCTOR DE AUDIO NARRADO (FEATURE 4) -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-3">
+              <button id="featuredPlayBtn" type="button" class="w-12 h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 flex items-center justify-center font-bold shadow-lg shadow-amber-500/20 transition-transform active:scale-95 cursor-pointer" aria-label="Reproducir devocional narrado">
+                <span id="featuredPlayIcon" class="text-xl">▶️</span>
+              </button>
+              <div>
+                <p class="text-xs font-bold text-white flex items-center gap-2">
+                  <span>Devocional en Audio</span>
+                  <span id="audioWave" class="hidden items-end gap-0.5 h-3">
+                    <span class="w-1 bg-amber-400 rounded-full animate-bounce h-2"></span>
+                    <span class="w-1 bg-amber-400 rounded-full animate-bounce h-3 delay-100"></span>
+                    <span class="w-1 bg-amber-400 rounded-full animate-bounce h-2 delay-200"></span>
+                  </span>
+                </p>
+                <p id="featuredAudioStatus" class="text-[11px] text-slate-400">Voz pastoral con fondo de paz</p>
+              </div>
+            </div>
+
+            <!-- Selector de Velocidad -->
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-slate-400 font-medium">Velocidad:</span>
+              <div class="inline-flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 text-[11px]">
+                <button class="audio-speed-btn px-2 py-1 rounded text-slate-400 font-semibold" data-speed="0.85">0.9x</button>
+                <button class="audio-speed-btn px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold" data-speed="1.0">1.0x</button>
+                <button class="audio-speed-btn px-2 py-1 rounded text-slate-400 font-semibold" data-speed="1.2">1.2x</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de Progreso de Lectura -->
+          <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+            <div id="featuredAudioProgress" class="bg-amber-400 h-full w-0 transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <!-- ACCIONES (FEATURE 2: GENERADOR DE IMAGEN + COMPARTIR) -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button id="featuredGenCardBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer">
+            <span>🎨 Crear Imagen para Estado / Post</span>
+          </button>
+
+          <a id="featuredShareWhatsApp" href="https://api.whatsapp.com/send?text=📖%20*PULSO%20DE%20FE%20—%20Devocional%20de%20Hoy*%0A✨%20Anclados%20en%20Su%20Paz%0A📜%20Juan%2014:27%20(RVR1960)%0A%0A🕊️%20Léelo%20y%20escúchalo%20aquí:%20https://pulsodefe.org/devocionales" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center gap-2">
+            <span>📲 Compartir WhatsApp</span>
+          </a>
+
+          <a href="/oracion" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 text-xs font-semibold transition-all sm:ml-auto">
+            🙏 Pedir Oración Pastoral
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVO Y COLECCIÓN DE DEVOCIONALES -->
+    <section id="devocionales" class="py-12 bg-slate-900 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div class="space-y-2 max-w-2xl">
+            <h3 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Colección de Fe</h3>
+            <h4 class="font-serif text-2xl sm:text-3xl font-bold text-white">Reflexiones que Edifican el Alma</h4>
+            <p class="text-slate-400 text-xs sm:text-sm">
+              Selecciona cualquier reflexión para leerla completa, escuchar su audio narrado o generar una imagen para tus redes.
+            </p>
+          </div>
+        </div>
+
+        <div id="devocionalesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Renderizado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL DE LECTURA COMPLETA Y AUDIO DE CUALQUIER DEVOCIONAL -->
+    <div id="modalDevocional" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+      <div class="bg-slate-900 border border-slate-700/80 rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl relative space-y-6">
+        <button onclick="closeDevotional()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors" aria-label="Cerrar modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+
+        <div id="devocionalContent" class="space-y-5">
+          <!-- Rellenado por JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script is:inline src="/audio-devocional.js"></script>
+  <script is:inline src="/card-generator.js"></script>
+
+  <script is:inline>
+    const DEVOCIONALES = [
+      {
+        id: 0,
+        tag: 'Paz Interior',
+        tagColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+        title: 'Paz en Medio de la Tormenta',
+        passage: 'Juan 14:27',
+        verse: '«La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.»',
+        text: 'Cuando las olas de los problemas parecen hundir tu barca, recuerda quién está a bordo contigo. La paz de Dios no depende de que desaparezca la tormenta de inmediato, sino de descansar en Su presencia soberana. Hoy puedes entregarle tus noches de desvelo y tus angustias; Él tiene el control.',
+        prayer: 'Señor Jesús, hoy echo toda mi ansiedad sobre Ti. Llena mi mente con Tu paz que sobrepasa todo entendimiento humano. Amén.',
+        img: '/img/paz-aguas.jpg',
+        readTime: '2 min'
+      },
+      {
+        id: 1,
+        tag: 'Gracia y Libertad',
+        tagColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+        title: 'El Peso que Ya No Tienes que Cargar',
+        passage: 'Mateo 11:28-29',
+        verse: '«Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas.»',
+        text: 'Muchas personas viven agotadas por la culpa del pasado y la autoexigencia. Jesús no vino a señalar tus errores ni a imponerte cargas religiosas insoportables, sino a ofrecerte un intercambio divino: Su perdón por tus caídas y Su descanso por tu cansancio.',
+        prayer: 'Padre Celestial, renuncio a cargar culpas que ya perdonaste en la cruz. Hoy abrazo Tu gracia y camino en santa libertad. Amén.',
+        img: '/img/libertad-amanecer.jpg',
+        readTime: '3 min'
+      },
+      {
+        id: 2,
+        tag: 'Propósito y Futuro',
+        tagColor: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+        title: '¿Para Qué Estoy en Este Mundo?',
+        passage: 'Jeremías 29:11',
+        verse: '«Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.»',
+        text: 'El éxito material y los aplausos pasajeros nunca llenan el vacío más profundo del corazón humano. Fuiste creado por amor y con un diseño eterno. Aun cuando las circunstancias parezcan confusas, los planes de Dios para tu vida siguen en marcha con propósito y bendición.',
+        prayer: 'Señor Dios, alinea mis deseos con Tu perfecta voluntad. Enséñame a caminar en el propósito que diseñaste para mí antes de nacer. Amén.',
+        img: '/img/senda-proposito.jpg',
+        readTime: '2 min'
+      },
+      {
+        id: 3,
+        tag: 'Fortaleza Espiritual',
+        tagColor: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+        title: 'Poder en Medio de tu Debilidad',
+        passage: '2 Corintios 12:9',
+        verse: '«Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo.»',
+        text: 'No necesitas fingir que eres fuerte todo el tiempo. Cuando tus fuerzas humanas tocan fondo, es el momento donde la fuerza de Dios se manifiesta con mayor gloria. Su gracia no solo te acompaña, sino que te levanta victorioso.',
+        prayer: 'Amado Jesús, cuando me sienta débil, recuérdame que Tu poder habita en mí. Declaro que en Ti soy más que vencedor. Amén.',
+        img: '/img/paz-aguas.jpg',
+        readTime: '2 min'
+      },
+      {
+        id: 4,
+        tag: 'Fe y Provisión',
+        tagColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+        title: 'Dios Suplirá Todo lo que Falta',
+        passage: 'Filipenses 4:19',
+        verse: '«Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.»',
+        text: 'El temor a la escasez financiera o emocional paraliza a muchos. Pero tu provisión no depende de la economía de este mundo, sino de las inagotables riquezas celestiales. Confía en el Pastor que nunca deja sin sustento a Sus ovejas.',
+        prayer: 'Padre Bueno, pongo mi hogar, mis proyectos y mi sustento en Tus manos proveedoras. Gracias por cuidar de mí cada día. Amén.',
+        img: '/img/libertad-amanecer.jpg',
+        readTime: '2 min'
+      },
+      {
+        id: 5,
+        tag: 'Renovación Diaria',
+        tagColor: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+        title: 'Nuevas Son Sus Misericordias Hoy',
+        passage: 'Lamentaciones 3:22-23',
+        verse: '«Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.»',
+        text: 'Cada amanecer es un regalo de reinicio divino. No importa cuán difícil haya sido el día de ayer, hoy las compasiones de Dios se han renovado para darte una nueva oportunidad de gozo, fe y esperanza.',
+        prayer: 'Gracias Dios porque hoy empieza un día nuevo bajo Tu favor. Tu fidelidad es mi escudo y mi fortaleza para avanzar. Amén.',
+        img: '/img/senda-proposito.jpg',
+        readTime: '2 min'
+      }
+    ];
+
+    // Renderizar grilla de devocionales
+    const gridEl = document.getElementById('devocionalesGrid');
+    if (gridEl) {
+      gridEl.innerHTML = DEVOCIONALES.map((dev, idx) => `
+        <article class="bg-slate-950/80 rounded-2xl border border-slate-800 overflow-hidden hover:border-amber-500/40 transition-all flex flex-col justify-between group">
+          <div class="relative h-44 w-full overflow-hidden">
+            <img loading="lazy" decoding="async" src="${dev.img}" alt="${dev.title}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${dev.tagColor} border">
+                ${dev.tag}
+              </span>
+              <h4 class="font-serif text-lg font-bold text-white group-hover:text-amber-400 transition-colors cursor-pointer" onclick="openDevotional(${idx})">
+                ${dev.title}
+              </h4>
+              <p class="text-slate-400 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                ${dev.text}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <span class="text-slate-500">⏱️ ${dev.readTime}</span>
+              <div class="flex items-center gap-2">
+                <button onclick="playDevotionalDirect(${idx})" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+                  <span>🎧 Escuchar</span>
+                </button>
+                <span class="text-slate-700">·</span>
+                <button onclick="openDevotional(${idx})" class="text-slate-300 hover:text-white font-semibold">
+                  Leer &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Lógica del Devocional Destacado (Audio Player)
+    const featuredDev = DEVOCIONALES[0];
+    const featuredPlayBtn = document.getElementById('featuredPlayBtn');
+    const featuredPlayIcon = document.getElementById('featuredPlayIcon');
+    const featuredAudioStatus = document.getElementById('featuredAudioStatus');
+    const audioWave = document.getElementById('audioWave');
+    const featuredAudioProgress = document.getElementById('featuredAudioProgress');
+
+    if (featuredPlayBtn && window.PulsoAudioPlayer) {
+      featuredPlayBtn.addEventListener('click', () => {
+        if (window.PulsoAudioPlayer.isPlaying) {
+          window.PulsoAudioPlayer.pause();
+        } else if (window.PulsoAudioPlayer.isPaused) {
+          window.PulsoAudioPlayer.resume();
+        } else {
+          window.PulsoAudioPlayer.play(featuredDev);
+        }
+      });
+
+      window.PulsoAudioPlayer.onStateChange((state, data) => {
+        if (state === 'playing') {
+          featuredPlayIcon.textContent = '⏸️';
+          featuredAudioStatus.textContent = 'Reproduciendo con música de fondo...';
+          audioWave.classList.remove('hidden');
+          audioWave.classList.add('flex');
+        } else if (state === 'paused') {
+          featuredPlayIcon.textContent = '▶️';
+          featuredAudioStatus.textContent = 'En pausa (clic para reanudar)';
+          audioWave.classList.add('hidden');
+          audioWave.classList.remove('flex');
+        } else if (state === 'stopped' || state === 'ended') {
+          featuredPlayIcon.textContent = '▶️';
+          featuredAudioStatus.textContent = 'Voz pastoral con fondo de paz';
+          audioWave.classList.add('hidden');
+          audioWave.classList.remove('flex');
+          featuredAudioProgress.style.width = '0%';
+        } else if (state === 'progress' && data && data.percent !== undefined) {
+          featuredAudioProgress.style.width = data.percent + '%';
+        }
+      });
+
+      // Botones de velocidad
+      document.querySelectorAll('.audio-speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.audio-speed-btn').forEach(b => {
+            b.className = 'audio-speed-btn px-2 py-1 rounded text-slate-400 font-semibold';
+          });
+          btn.className = 'audio-speed-btn px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold';
+          window.PulsoAudioPlayer.setRate(parseFloat(btn.dataset.speed));
+        });
+      });
+    }
+
+    // Botón crear imagen del destacado (Feature 2)
+    const featuredGenCardBtn = document.getElementById('featuredGenCardBtn');
+    if (featuredGenCardBtn) {
+      featuredGenCardBtn.addEventListener('click', () => {
+        if (window.PulsoCardGenerator) {
+          window.PulsoCardGenerator.open({
+            text: featuredDev.verse,
+            ref: featuredDev.passage,
+            category: 'DEVOCIONAL DEL DÍA'
+          });
+        }
+      });
+    }
+
+    // Modal individual de devocional
+    function openDevotional(index) {
+      const dev = DEVOCIONALES[index] || DEVOCIONALES[0];
+      const modal = document.getElementById('modalDevocional');
+      const content = document.getElementById('devocionalContent');
+      if (!modal || !content) return;
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${dev.tagColor} border">
+            ${dev.tag}
+          </span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${dev.title}</h3>
+
+          <blockquote class="bg-slate-950/60 border-l-4 border-amber-500 rounded-r-xl p-4 space-y-1">
+            <p class="font-serif text-base sm:text-lg text-amber-200 italic leading-relaxed">${dev.verse}</p>
+            <footer class="text-xs uppercase tracking-wider text-amber-400 font-semibold">— ${dev.passage} —</footer>
+          </blockquote>
+
+          <div class="space-y-2">
+            <h5 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Reflexión</h5>
+            <p class="text-slate-300 text-sm leading-relaxed">${dev.text}</p>
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3.5 space-y-1">
+            <span class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">🙏 Oración</span>
+            <p class="text-amber-100 text-xs italic">${dev.prayer}</p>
+          </div>
+
+          <!-- Barra de Audio en Modal -->
+          <div class="bg-slate-950 rounded-xl p-3 border border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+            <button onclick="playDevotionalDirect(${index})" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5">
+              <span>🎧 Escuchar Devocional</span>
+            </button>
+            <button onclick="stopDevotionalAudio()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+              ⏹️ Detener Audio
+            </button>
+          </div>
+
+          <!-- Acciones -->
+          <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-2.5 items-center">
+            <button onclick="openCardForDevotional(${index})" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5">
+              <span>🎨 Crear Imagen</span>
+            </button>
+            <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('✨ *' + dev.title + '*\n\n' + dev.verse + '\n\n📖 ' + dev.passage + '\n\n🕊️ https://pulsodefe.org/devocionales')}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5">
+              <span>📲 Compartir WhatsApp</span>
+            </a>
+            <button onclick="closeDevotional()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold sm:ml-auto">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeDevotional() {
+      const modal = document.getElementById('modalDevocional');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function playDevotionalDirect(index) {
+      const dev = DEVOCIONALES[index];
+      if (dev && window.PulsoAudioPlayer) {
+        window.PulsoAudioPlayer.play(dev);
+      }
+    }
+
+    function stopDevotionalAudio() {
+      if (window.PulsoAudioPlayer) {
+        window.PulsoAudioPlayer.stop();
+      }
+    }
+
+    function openCardForDevotional(index) {
+      const dev = DEVOCIONALES[index];
+      if (dev && window.PulsoCardGenerator) {
+        window.PulsoCardGenerator.open({
+          text: dev.verse,
+          ref: dev.passage,
+          category: dev.tag.toUpperCase()
+        });
+      }
+    }
+  </script>
+
+  </main>
+
+  <!-- Footer Global -->
+  <footer class="bg-slate-950 py-12 border-t border-slate-800/80 text-slate-400 text-xs text-center space-y-4">
+    <div class="max-w-6xl mx-auto px-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-center gap-5 text-slate-300">
+        <a href="/" class="hover:text-amber-400 font-semibold">← Inicio</a>
+        <a href="/evangelio" class="hover:text-amber-400">El Evangelio</a>
+        <a href="/promesas" class="hover:text-amber-400">Promesas Bíblicas</a>
+        <a href="/devocionales" class="hover:text-amber-400">Devocionales</a>
+        <a href="/congregarse" class="text-amber-400 font-semibold hover:underline">Dónde Congregarse</a>
+        <a href="/plan-de-fe" class="hover:text-amber-400">Plan 7 Días</a>
+        <a href="/oracion" class="hover:text-amber-400">Muro de Oración</a>
+        <a href="/biblia" class="hover:text-amber-400">Biblia Online</a>
+        <a href="/alabanza" class="hover:text-amber-400">Alabanza y Paz</a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400 pt-2">
+        <a href="https://www.youtube.com/@PulsodeFe-ofc" target="_blank" class="hover:text-rose-400 font-semibold">▶️ YouTube @PulsodeFe-ofc</a>
+        <span>·</span>
+        <a href="https://www.tiktok.com/@pulso.de.fe" target="_blank" class="hover:text-pink-400 font-semibold">🎵 TikTok @pulso.de.fe</a>
+        <span>·</span>
+        <a href="https://t.me/Evangelista_Santi_bot" target="_blank" class="hover:text-sky-400 font-semibold">✈️ Telegram Bot</a>
+      </div>
+
+      <p class="text-slate-500 pt-2">
+        © 2026 Pulso de Fe · Evangelista Santiago Delgado · Costa Rica 🇨🇷
+      </p>
+    </div>
+  </footer>
+
+  
+<!-- AuraFlow Source Code Protection -->
+<script is:inline id="aura-source-guard">
+(function(){
+  document.addEventListener('contextmenu',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    e.preventDefault();
+  },{capture:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key?e.key.toUpperCase():'';
+    var c=e.ctrlKey||e.metaKey;
+    if(e.keyCode===123||k==='F12'||(c&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(c&&(k==='U'||k==='S'))){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
+  <script is:inline defer src="/daily-content.js"></script>
+</Base>

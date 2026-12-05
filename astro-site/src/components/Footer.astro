@@ -1,0 +1,72 @@
+---
+import { nav } from '../lib/nav';
+---
+<footer class="border-t border-slate-800 bg-slate-950 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid gap-8 md:grid-cols-3 text-sm text-slate-400">
+    <div class="space-y-3">
+      <div class="flex items-center gap-2.5">
+        <img src="/img/icon-pulsodefe.jpg" alt="Pulso de Fe" width="36" height="36" class="w-9 h-9 rounded-xl object-cover border border-amber-500/30" loading="lazy" />
+        <div>
+          <p class="font-serif text-lg font-bold text-white leading-tight">Pulso de Fe</p>
+          <p class="text-[11px] text-amber-400 uppercase tracking-wider">Evangelista Santiago Delgado</p>
+        </div>
+      </div>
+      <p class="leading-relaxed max-w-sm">Un lugar para encontrar esperanza, oración, formación bíblica y la Palabra de Dios en Pérez Zeledón y para todo el mundo.</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a id="footerWaShare" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=Te%20comparto%20Pulso%20de%20Fe%2C%20un%20espacio%20de%20esperanza%2C%20oraci%C3%B3n%20y%20academias%20b%C3%ADblicas%20gratis%3A%20https%3A%2F%2Fpulsodefe.org" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-colors">
+          💬 Compartir en WhatsApp
+        </a>
+        <button id="footerCopyLink" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors">
+          🔗 Copiar enlace
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-white mb-3">Secciones</p>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-2">
+        {nav.map((n) => <li><a href={n.href} class="hover:text-amber-400 transition-colors">{n.label}</a></li>)}
+        <li><a href="/congregarse" class="hover:text-amber-400 transition-colors">Congregarse</a></li>
+        <li><a href="/testimonios" class="hover:text-amber-400 transition-colors">Testimonios</a></li>
+        <li><a href="/plan-de-fe" class="hover:text-amber-400 transition-colors">Plan 7 Días</a></li>
+        <li><a href="/privacidad" class="hover:text-amber-400 transition-colors">Privacidad</a></li>
+      </ul>
+    </div>
+
+    <div class="space-y-3">
+      <p class="text-xs font-bold uppercase tracking-wider text-white">Comunidad y Contacto</p>
+      <ul class="space-y-2">
+        <li><a href="https://t.me/Evangelista_Santi_bot" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">🤖 Bot de Telegram (@Evangelista_Santi_bot)</a></li>
+        <li><a href="https://www.youtube.com/@PulsodeFe-ofc" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">▶️ YouTube (@PulsodeFe-ofc)</a></li>
+        <li><a href="https://www.tiktok.com/@pulso.de.fe" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">🎵 TikTok (@pulso.de.fe)</a></li>
+        <li><a href="https://wa.me/50689418680" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors">📱 WhatsApp Pastoral (+506 8941-8680)</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('footerCopyLink');
+    if (btn) {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = '✓ ¡Enlace copiado!';
+        } catch {
+          btn.textContent = 'Copia la barra de dirección';
+        }
+        setTimeout(() => { btn.textContent = '🔗 Copiar enlace'; }, 2000);
+      });
+    }
+    const wa = document.getElementById('footerWaShare');
+    if (wa) {
+      const shareUrl = new URL(window.location.href);
+      if (!shareUrl.searchParams.has('utm_campaign')) {
+        shareUrl.searchParams.set('utm_source', 'whatsapp');
+        shareUrl.searchParams.set('utm_campaign', 'share');
+      }
+      wa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('✨ Te comparto Pulso de Fe: ' + document.title + '\n' + shareUrl.toString());
+    }
+  })();
+</script>

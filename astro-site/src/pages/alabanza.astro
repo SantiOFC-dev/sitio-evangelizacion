@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title={'Alabanza y Música Cristiana de Adoración | Pulso de Fe — Evangelista Santiago Delgado'}
+  description={'Alabanza y Paz en Pulso de Fe (pulsodefe.org y YouTube @PulsodeFe-ofc): música cristiana de adoración, videos completos y ambientes instrumentales de oración.'}
+  
+>
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-8">
+
+  <div class="max-w-4xl mx-auto px-4 pt-6">
+    <form id="musicSearchForm" class="flex gap-2 w-full">
+      <input id="musicSearchInput" type="search" placeholder="Buscar alabanzas, adoración o artistas cristianos…" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none" />
+      <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors">Buscar</button>
+    </form>
+  </div>
+
+    <!-- Reproductor principal tipo YouTube -->
+    <section id="playerSection" class="hidden rounded-3xl bg-slate-900/90 border border-slate-800 overflow-hidden shadow-2xl">
+      <div class="aspect-video w-full bg-black">
+        <iframe id="ytPlayer" class="w-full h-full" src="" title="Reproductor de Alabanza" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-800">
+        <div>
+          <h2 id="npTitle" class="font-bold text-white text-base sm:text-lg"></h2>
+          <p id="npChannel" class="text-xs text-amber-400 mt-0.5"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chips rápidos + Resultados -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="quickChips" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="musicResults" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <p class="text-xs text-slate-400 col-span-full">Cargando alabanzas...</p>
+      </div>
+    </section>
+
+    <!-- Reproductor instrumental continuo propio -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span id="statusBadge" class="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-full mb-1">
+            Instrumental continuo de oración
+          </span>
+          <h3 id="trackTitle" class="font-serif text-lg sm:text-xl font-bold text-white">Paz en el Hogar</h3>
+          <p id="trackDesc" class="text-xs text-slate-400">Acordes suaves continuos para orar o leer la Biblia sin interrupciones.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="playBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all flex items-center gap-2">
+            <span id="playIcon">▶</span> <span id="playText">Reproducir</span>
+          </button>
+          <select id="timerSelect" aria-label="Temporizador" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-300 focus:border-amber-500 focus:outline-none">
+            <option value="0">Sin límite</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+          </select>
+          <input id="volumeSlider" type="range" min="0" max="100" value="65" class="w-24 accent-amber-400 cursor-pointer" aria-label="Volumen">
+        </div>
+      </div>
+      <p id="timerInfo" class="text-xs text-amber-300/80 mt-2 hidden"></p>
+      <div id="tracksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"></div>
+    </section>
+
+    <!-- Enlaces de Comunidad y Oración -->
+</main>
+
+  <script is:inline>
+    (function () {
+      const isSubpath = window.location.pathname.startsWith('/evangelista');
+      const apiBase = isSubpath ? '/evangelista/api' : '/api';
+      const _back = document.getElementById('backToSite'); if (_back) _back.href = isSubpath ? '/evangelista/' : '/';
+      const _bib = document.getElementById('bibliaLink'); if (_bib) _bib.href = isSubpath ? '/evangelista/biblia' : '/biblia';
+
+      // --- 1. Navegador tipo YouTube de Música Cristiana ---
+      const CHIPS = ['Adoración Cristiana', 'Miel San Marcos', 'Barak', 'Marcos Witt', 'Christine D\'Clario', 'Montesanto', 'Un Corazón', 'Jesús Adrián Romero'];
+      const quickChips = document.getElementById('quickChips');
+      const musicSearchForm = document.getElementById('musicSearchForm');
+      const musicSearchInput = document.getElementById('musicSearchInput');
+      const musicResults = document.getElementById('musicResults');
+      const playerSection = document.getElementById('playerSection');
+      const ytPlayer = document.getElementById('ytPlayer');
+      const npTitle = document.getElementById('npTitle');
+      const npChannel = document.getElementById('npChannel');
+
+      CHIPS.forEach((chip) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = chip;
+        btn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 hover:bg-amber-500/15 border border-slate-800 hover:border-amber-500/40 text-slate-300 hover:text-amber-300 transition-colors';
+        btn.addEventListener('click', () => {
+          musicSearchInput.value = chip;
+          searchVideos(chip);
+        });
+        quickChips.appendChild(btn);
+      });
+
+      function openVideo(v, autoScroll = true) {
+        stopPlayback();
+        playerSection.classList.remove('hidden');
+        ytPlayer.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0`;
+        npTitle.textContent = v.title;
+        npChannel.textContent = v.channel || 'Música Cristiana';
+        if (autoScroll) {
+          playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      async function searchVideos(query, autoLoadFirst = false) {
+        musicResults.innerHTML = '<p class="text-xs text-slate-400 col-span-full">Buscando alabanzas...</p>';
+        try {
+          const resp = await fetch(`${apiBase}/musica?q=${encodeURIComponent(query || 'adoracion cristiana')}`);
+          const data = await resp.json();
+          if (!data.ok || !Array.isArray(data.videos) || !data.videos.length) {
+            musicResults.innerHTML = '<p class="text-xs text-slate-400 col-span-full">No se encontraron videos cristianos para esa búsqueda.</p>';
+            return;
+          }
+          musicResults.innerHTML = '';
+          data.videos.forEach((v, idx) => {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'text-left rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-amber-500/40 overflow-hidden transition-all group flex flex-col';
+            card.innerHTML = `
+              <div class="relative aspect-video w-full bg-slate-950 overflow-hidden">
+                <img src="${v.thumbnail}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                ${v.duration ? `<span class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${v.duration}</span>` : ''}
+              </div>
+              <div class="p-3 flex-1 flex flex-col justify-between">
+                <p class="text-xs sm:text-sm font-bold text-white line-clamp-2 group-hover:text-amber-400 transition-colors">${v.title}</p>
+                <p class="text-[11px] text-slate-400 mt-1.5 truncate">${v.channel}</p>
+              </div>
+            `;
+            card.addEventListener('click', () => openVideo(v, true));
+            musicResults.appendChild(card);
+            if (autoLoadFirst && idx === 0) {
+              playerSection.classList.remove('hidden');
+              ytPlayer.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0`;
+              npTitle.textContent = v.title;
+              npChannel.textContent = v.channel || 'Música Cristiana';
+            }
+          });
+        } catch (err) {
+          musicResults.innerHTML = '<p class="text-xs text-rose-400 col-span-full">Error al buscar alabanzas. Intenta de nuevo.</p>';
+        }
+      }
+
+      musicSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchVideos(musicSearchInput.value.trim(), false);
+      });
+
+      // --- 2. Reproductor instrumental continuo ---
+      const TRACKS = [
+        { id: 'paz', title: 'Paz en el Hogar', desc: 'Acordes serenos en Do mayor.', chords: [[261.63,329.63,392.00,493.88],[220.00,261.63,329.63,392.00],[174.61,220.00,261.63,349.23],[196.00,246.94,293.66,392.00]], tempoMs: 5200 },
+        { id: 'oracion', title: 'Momento de Oración', desc: 'Armonía profunda en Re mayor.', chords: [[293.66,369.99,440.00,554.37],[246.94,293.66,369.99,440.00],[196.00,246.94,293.66,392.00],[220.00,277.18,329.63,440.00]], tempoMs: 5800 },
+        { id: 'presencia', title: 'Presencia y Quietud', desc: 'Progresión suave de adoración.', chords: [[174.61,220.00,261.63,329.63],[196.00,246.94,293.66,349.23],[220.00,261.63,329.63,392.00],[164.81,196.00,246.94,329.63]], tempoMs: 6200 },
+        { id: 'descanso', title: 'Descanso Nocturno', desc: 'Frecuencias dulces en Fa mayor.', chords: [[174.61,220.00,261.63,349.23],[146.83,174.61,220.00,261.63],[116.54,146.83,174.61,233.08],[130.81,164.81,196.00,261.63]], tempoMs: 6800 }
+      ];
+
+      let currentTrack = TRACKS[0];
+      let audioCtx = null, masterGain = null, isPlaying = false, chordIdx = 0, loopTimer = null, sleepTimer = null, sleepCountdown = null, sleepEndTime = 0;
+
+      const playBtn = document.getElementById('playBtn');
+      const playIcon = document.getElementById('playIcon');
+      const playText = document.getElementById('playText');
+      const statusBadge = document.getElementById('statusBadge');
+      const trackTitle = document.getElementById('trackTitle');
+      const trackDesc = document.getElementById('trackDesc');
+      const tracksGrid = document.getElementById('tracksGrid');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const timerSelect = document.getElementById('timerSelect');
+      const timerInfo = document.getElementById('timerInfo');
+
+      function renderTracks() {
+        tracksGrid.innerHTML = '';
+        TRACKS.forEach(t => {
+          const active = t.id === currentTrack.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `text-left p-3.5 rounded-xl border transition-all ${active ? 'bg-amber-500/10 border-amber-500/50' : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'}`;
+          btn.innerHTML = `<div class="flex items-center justify-between gap-2"><h4 class="font-bold text-white text-xs sm:text-sm">${t.title}</h4><span class="text-[10px] font-semibold ${active ? 'text-amber-400' : 'text-slate-500'}">${active && isPlaying ? 'Sonando' : active ? 'Activo' : 'Elegir'}</span></div><p class="text-[11px] text-slate-400 mt-1">${t.desc}</p>`;
+          btn.addEventListener('click', () => {
+            currentTrack = t;
+            trackTitle.textContent = t.title;
+            trackDesc.textContent = t.desc;
+            chordIdx = 0;
+            if (isPlaying) { clearInterval(loopTimer); playChord(); loopTimer = setInterval(playChord, currentTrack.tempoMs); }
+            renderTracks();
+          });
+          tracksGrid.appendChild(btn);
+        });
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (Number(volumeSlider.value) / 100) * 0.25;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playChord() {
+        if (!isPlaying || !audioCtx || !masterGain) return;
+        const freqs = currentTrack.chords[chordIdx % currentTrack.chords.length];
+        chordIdx++;
+        const now = audioCtx.currentTime;
+        const dur = currentTrack.tempoMs / 1000 + 1.4;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(idx === 0 ? 500 : 900, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(idx === 0 ? 0.32 : 0.16, now + 1.6);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(filter); filter.connect(g); g.connect(masterGain);
+          osc.start(now); osc.stop(now + dur + 0.1);
+        });
+      }
+
+      function startPlayback() {
+        ensureAudio();
+        isPlaying = true; chordIdx = 0; playChord();
+        clearInterval(loopTimer); loopTimer = setInterval(playChord, currentTrack.tempoMs);
+        playIcon.textContent = '⏸'; playText.textContent = 'Pausar'; statusBadge.textContent = 'Reproduciendo';
+        renderTracks();
+      }
+
+      function stopPlayback() {
+        isPlaying = false; clearInterval(loopTimer); clearTimeout(sleepTimer); clearInterval(sleepCountdown);
+        timerInfo.classList.add('hidden'); timerSelect.value = '0';
+        playIcon.textContent = '▶'; playText.textContent = 'Reproducir'; statusBadge.textContent = 'Instrumental continuo de oración';
+        renderTracks();
+      }
+
+      playBtn.addEventListener('click', () => { if (isPlaying) stopPlayback(); else startPlayback(); });
+      volumeSlider.addEventListener('input', () => { if (masterGain && audioCtx) masterGain.gain.setTargetAtTime((Number(volumeSlider.value) / 100) * 0.25, audioCtx.currentTime, 0.05); });
+      timerSelect.addEventListener('change', () => {
+        clearTimeout(sleepTimer); clearInterval(sleepCountdown);
+        const mins = Number(timerSelect.value);
+        if (!mins) { timerInfo.classList.add('hidden'); return; }
+        if (!isPlaying) startPlayback();
+        sleepEndTime = Date.now() + mins * 60000;
+        timerInfo.classList.remove('hidden');
+        const updateTimer = () => { timerInfo.textContent = `Se apagará automáticamente en ${Math.max(0, Math.ceil((sleepEndTime - Date.now()) / 60000))} min`; };
+        updateTimer(); sleepCountdown = setInterval(updateTimer, 15000); sleepTimer = setTimeout(stopPlayback, mins * 60000);
+      });
+
+      renderTracks();
+      searchVideos('adoracion cristiana', true);
+    })();
+  </script>
+  
+<!-- AuraFlow Source Code Protection -->
+<script is:inline id="aura-source-guard">
+(function(){
+  document.addEventListener('contextmenu',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    e.preventDefault();
+  },{capture:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key?e.key.toUpperCase():'';
+    var c=e.ctrlKey||e.metaKey;
+    if(e.keyCode===123||k==='F12'||(c&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(c&&(k==='U'||k==='S'))){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
+  <script is:inline defer src="/daily-content.js"></script>
+</Base>

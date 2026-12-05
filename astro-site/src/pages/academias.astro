@@ -1,0 +1,705 @@
+---
+import Base from '../layouts/Base.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: 'Academia Bíblica Online — Pulso de Fe',
+  url: 'https://pulsodefe.org/academias',
+  description: 'Cursos gratuitos de discipulado cristiano, estudio bíblico y vida de oración a tu propio ritmo, con evaluaciones y certificado digital.',
+};
+---
+<Base
+  title="Academias Online — Pulso de Fe | Formación Bíblica Gratuita"
+  description="Cursos gratuitos de discipulado, cómo estudiar la Biblia y vida de oración. Estudia a tu propio ritmo con lecciones prácticas, evaluaciones y certificado digital."
+  image="/img/biblia-oracion.jpg"
+  jsonLd={jsonLd}
+>
+  <section class="relative overflow-hidden border-b border-slate-800/80">
+    <img src="/img/biblia-oracion.jpg" alt="" width="1376" height="768" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover opacity-25" />
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-slate-950/80 to-slate-950"></div>
+    <div class="relative max-w-6xl mx-auto px-4 py-14 sm:py-20 text-center space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">🎓 Formación Bíblica 100% Gratuita</span>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">Academias Online Pulso de Fe</h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Crece en el conocimiento de la Palabra de Dios a tu propio ritmo. Lecciones claras, evaluaciones interactivas y certificado al finalizar cada curso.
+      </p>
+      <div class="pt-2 flex flex-wrap justify-center gap-3">
+        <form id="recoverForm" class="flex flex-wrap items-center justify-center gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-2">
+          <input id="recoverCode" type="text" placeholder="Código de estudiante (ej. PDF-4A9B)" maxlength="16" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 uppercase w-56 focus:border-amber-500 focus:outline-none" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors">Recuperar progreso</button>
+        </form>
+      </div>
+      <p id="recoverMsg" class="text-xs text-slate-400 min-h-4"></p>
+    </div>
+  </section>
+
+  <!-- VISTA CATÁLOGO -->
+  <section id="catalogView" class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar por nivel">
+        <button data-level="Todos" type="button" class="level-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">Todos</button>
+        <button data-level="Inicial" type="button" class="level-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-500/40">Inicial</button>
+        <button data-level="Intermedio" type="button" class="level-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-500/40">Intermedio</button>
+        <button data-level="Avanzado" type="button" class="level-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-500/40">Avanzado</button>
+      </div>
+      <input id="searchCourse" type="search" placeholder="Buscar curso o tema…" class="w-full sm:w-64 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-500 focus:outline-none" />
+    </div>
+
+    <div id="coursesGrid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="col-span-full text-center py-12 text-slate-400 text-sm">Cargando cursos disponibles…</div>
+    </div>
+  </section>
+
+  <!-- VISTA AULA VIRTUAL -->
+  <section id="classroomView" class="hidden max-w-6xl mx-auto px-4 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-900/80 border border-slate-800 rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <button id="backToCatalog" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">← Catálogo</button>
+        <div>
+          <p id="courseLevelBadge" class="text-[11px] font-bold uppercase tracking-wider text-amber-400"></p>
+          <h2 id="courseTitle" class="font-serif text-xl sm:text-2xl font-bold text-white"></h2>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="text-right">
+          <p id="progressLabel" class="text-xs font-semibold text-slate-300">0 de 0 lecciones (0%)</p>
+          <div class="w-44 h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+            <div id="progressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="certBtn" type="button" disabled class="px-4 py-2 rounded-xl bg-emerald-600/30 text-emerald-300/60 border border-emerald-500/20 text-xs font-bold cursor-not-allowed">
+          🎓 Certificado
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner de registro / código de estudiante -->
+    <div id="enrollBanner" class="rounded-2xl bg-gradient-to-r from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-amber-300">Guarda tu avance y obtén tu certificado</p>
+        <p class="text-xs text-slate-300">Ingresa tu nombre para activar tu aula y generar tu código personal de progreso.</p>
+      </div>
+      <form id="enrollForm" class="flex flex-wrap items-center gap-2">
+        <input id="enrollName" type="text" required placeholder="Tu nombre completo" maxlength="80" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 w-48 focus:border-amber-500 focus:outline-none" />
+        <input id="enrollContact" type="text" placeholder="WhatsApp o correo (opcional)" maxlength="120" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 w-48 focus:border-amber-500 focus:outline-none" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold">Inscribirme</button>
+      </form>
+    </div>
+
+    <div id="studentBadge" class="hidden rounded-2xl bg-slate-900/70 border border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-slate-300">
+        <span class="text-emerald-400">●</span>
+        <span>Estudiante: <strong id="studentNameLabel" class="text-white"></strong></span>
+        <span class="text-slate-500">·</span>
+        <span>Código de acceso: <code id="studentCodeLabel" class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold"></code></span>
+      </div>
+      <button id="switchStudentBtn" type="button" class="text-slate-400 hover:text-amber-400 underline">Cambiar estudiante</button>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-12 items-start">
+      <!-- Sidebar de lecciones -->
+      <aside class="lg:col-span-4 rounded-2xl bg-slate-900/80 border border-slate-800 p-4 space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Contenido del curso</h3>
+        <div id="lessonsList" class="space-y-2"></div>
+      </aside>
+
+      <!-- Área de estudio -->
+      <article class="lg:col-span-8 rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+          <div>
+            <span id="lessonNumber" class="text-xs font-bold uppercase tracking-wider text-amber-400"></span>
+            <h3 id="lessonTitle" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1"></h3>
+          </div>
+          <span id="lessonDuration" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold"></span>
+        </div>
+
+        <div id="lessonVideoWrap" class="hidden rounded-2xl overflow-hidden border border-slate-800 bg-black aspect-video"></div>
+
+        <div id="lessonVerseWrap" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 sm:p-5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Versículo clave</p>
+          <p id="lessonVerse" class="font-serif italic text-base sm:text-lg text-amber-100 mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <div id="lessonContent" class="text-slate-200 text-base leading-relaxed space-y-4"></div>
+
+        <!-- Quiz de la lección -->
+        <div id="quizWrap" class="hidden rounded-2xl bg-slate-950/70 border border-slate-800 p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif text-lg font-bold text-white">Comprueba lo aprendido</h4>
+            <span class="text-xs text-slate-400">Evaluación rápida</span>
+          </div>
+          <div id="quizQuestions" class="space-y-4"></div>
+          <div id="quizFeedback" class="text-sm font-semibold hidden"></div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button id="prevLessonBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40">← Anterior</button>
+            <button id="nextLessonBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 disabled:opacity-40">Siguiente →</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="shareLessonWaBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-colors">💬 Compartir</button>
+            <button id="copyLessonLinkBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors">🔗 Copiar enlace</button>
+            <button id="completeLessonBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
+              ✓ Completar lección
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MODAL CERTIFICADO -->
+  <div id="certModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-3xl max-w-3xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-white">🎓 Certificado de Finalización</h3>
+        <button id="closeCertModal" type="button" class="px-3 py-1 rounded-lg bg-slate-800 text-slate-300 hover:text-white text-sm">Cerrar ✕</button>
+      </div>
+      <canvas id="certCanvas" width="1200" height="820" class="w-full rounded-2xl border border-slate-700 bg-slate-950"></canvas>
+      <div class="flex justify-end gap-3">
+        <button id="downloadCertBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold">⬇️ Descargar Certificado (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const api = location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const STORAGE_KEY = 'pulsodefe_academias_v1';
+
+      let allCourses = [];
+      let activeLevel = 'Todos';
+      let currentCourse = null;
+      let currentLessons = [];
+      let currentLessonIdx = 0;
+      let state = loadLocalState();
+
+      function loadLocalState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};
+        } catch {
+          return {};
+        }
+      }
+      function saveLocalState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+      function getCourseProgress(slug) {
+        return state[slug] || { nombre: '', codigo: '', completedIds: [] };
+      }
+      function setCourseProgress(slug, patch) {
+        state[slug] = { ...getCourseProgress(slug), ...patch };
+        saveLocalState();
+      }
+
+      const catalogView = document.getElementById('catalogView');
+      const classroomView = document.getElementById('classroomView');
+      const coursesGrid = document.getElementById('coursesGrid');
+      const searchInput = document.getElementById('searchCourse');
+      const recoverForm = document.getElementById('recoverForm');
+      const recoverCode = document.getElementById('recoverCode');
+      const recoverMsg = document.getElementById('recoverMsg');
+
+      async function loadCourses() {
+        try {
+          const r = await fetch(api + '/academias/cursos');
+          const d = await r.json();
+          if (!d.ok) throw new Error(d.error || 'Error');
+          allCourses = d.cursos || [];
+          renderCatalog();
+
+          const params = new URLSearchParams(location.search);
+          const slug = params.get('curso');
+          if (slug) openCourse(slug);
+        } catch (err) {
+          coursesGrid.innerHTML = '<div class="col-span-full text-center py-12 text-rose-400 text-sm">No se pudieron cargar los cursos en este momento.</div>';
+        }
+      }
+
+      function renderCatalog() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const filtered = allCourses.filter((c) => {
+          const matchLevel = activeLevel === 'Todos' || c.nivel.toLowerCase() === activeLevel.toLowerCase();
+          const matchQ = !q || (c.titulo + ' ' + c.subtitulo + ' ' + c.descripcion).toLowerCase().includes(q);
+          return matchLevel && matchQ;
+        });
+
+        coursesGrid.innerHTML = '';
+        if (!filtered.length) {
+          coursesGrid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-400 text-sm">No hay cursos que coincidan con tu búsqueda.</div>';
+          return;
+        }
+
+        for (const c of filtered) {
+          const prog = getCourseProgress(c.slug);
+          const total = Number(c.total_lecciones || 0);
+          const done = Math.min(total, (prog.completedIds || []).length);
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          const card = document.createElement('article');
+          card.className = 'rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 overflow-hidden flex flex-col transition-colors';
+          card.innerHTML = `
+            <div class="h-44 overflow-hidden relative bg-slate-950">
+              <img src="${esc(c.imagen || '/img/biblia-pulsodefe.jpg')}" alt="${esc(c.titulo)}" class="w-full h-full object-cover opacity-85" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 text-amber-300 border border-amber-500/30">${esc(c.nivel)}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <p class="text-xs text-slate-400">${esc(c.duracion_estimada)} · ${total} lecciones</p>
+                <h2 class="font-serif text-xl font-bold text-white mt-1">${esc(c.titulo)}</h2>
+                <p class="text-slate-400 text-sm mt-2 leading-relaxed line-clamp-3">${esc(c.descripcion || c.subtitulo)}</p>
+              </div>
+              <div class="space-y-3">
+                ${done > 0 ? `
+                  <div>
+                    <div class="flex justify-between text-[11px] text-amber-300 font-semibold mb-1">
+                      <span>Tu progreso</span><span>${pct}%</span>
+                    </div>
+                    <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-amber-500" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                ` : ''}
+                <div class="flex gap-2">
+                  <button type="button" data-open="${esc(c.slug)}" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors">
+                    ${done > 0 ? 'Continuar →' : 'Entrar al aula →'}
+                  </button>
+                  <a href="https://api.whatsapp.com/send?text=${encodeURIComponent('🎓 Te invito a este curso bíblico gratuito en Pulso de Fe: ' + c.titulo + ' — ' + location.origin + '/academias?curso=' + c.slug)}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center" title="Compartir curso por WhatsApp">📤</a>
+                </div>
+              </div>
+            </div>
+          `;
+          card.querySelector('[data-open]').addEventListener('click', () => openCourse(c.slug));
+          coursesGrid.appendChild(card);
+        }
+      }
+
+      document.querySelectorAll('.level-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLevel = btn.getAttribute('data-level') || 'Todos';
+          document.querySelectorAll('.level-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'level-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950'
+              : 'level-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-500/40';
+          });
+          renderCatalog();
+        });
+      });
+      searchInput.addEventListener('input', renderCatalog);
+
+      recoverForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = (recoverCode.value || '').trim().toUpperCase();
+        if (!code) return;
+        recoverMsg.textContent = 'Buscando tu código…';
+        try {
+          const r = await fetch(api + '/academias/progreso?codigo=' + encodeURIComponent(code));
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || 'No encontrado');
+          const ins = d.inscripcion;
+          const completedIds = (d.progreso || []).map((p) => Number(p.leccion_id));
+          setCourseProgress(ins.curso_slug, {
+            nombre: ins.nombre,
+            codigo: ins.codigo_acceso,
+            completedIds
+          });
+          recoverMsg.className = 'text-xs text-emerald-400 min-h-4';
+          recoverMsg.textContent = `¡Hola ${ins.nombre}! Progreso restaurado en "${ins.curso_titulo}".`;
+          renderCatalog();
+          openCourse(ins.curso_slug);
+        } catch (err) {
+          recoverMsg.className = 'text-xs text-rose-400 min-h-4';
+          recoverMsg.textContent = err.message || 'Código no encontrado.';
+        }
+      });
+
+      async function openCourse(slug) {
+        try {
+          const r = await fetch(api + '/academias/cursos/' + encodeURIComponent(slug));
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || 'No se pudo cargar');
+          currentCourse = d.curso;
+          currentLessons = d.lecciones || [];
+          currentLessonIdx = 0;
+
+          const prog = getCourseProgress(currentCourse.slug);
+          const firstIncomplete = currentLessons.findIndex((l) => !(prog.completedIds || []).includes(l.id));
+          if (firstIncomplete >= 0) currentLessonIdx = firstIncomplete;
+
+          catalogView.classList.add('hidden');
+          classroomView.classList.remove('hidden');
+          history.replaceState(null, '', '?curso=' + encodeURIComponent(slug));
+
+          document.getElementById('courseLevelBadge').textContent = `${currentCourse.nivel} · ${currentCourse.duracion_estimada}`;
+          document.getElementById('courseTitle').textContent = currentCourse.titulo;
+
+          updateStudentBanner();
+          renderLessonsSidebar();
+          renderLesson();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          alert('No se pudo abrir el curso: ' + err.message);
+        }
+      }
+
+      document.getElementById('backToCatalog').addEventListener('click', () => {
+        classroomView.classList.add('hidden');
+        catalogView.classList.remove('hidden');
+        history.replaceState(null, '', location.pathname);
+        renderCatalog();
+      });
+
+      function updateStudentBanner() {
+        const prog = getCourseProgress(currentCourse.slug);
+        const banner = document.getElementById('enrollBanner');
+        const badge = document.getElementById('studentBadge');
+        if (prog.codigo && prog.nombre) {
+          banner.classList.add('hidden');
+          badge.classList.remove('hidden');
+          document.getElementById('studentNameLabel').textContent = prog.nombre;
+          document.getElementById('studentCodeLabel').textContent = prog.codigo;
+        } else {
+          banner.classList.remove('hidden');
+          badge.classList.add('hidden');
+        }
+        updateProgressUI();
+      }
+
+      document.getElementById('switchStudentBtn').addEventListener('click', () => {
+        setCourseProgress(currentCourse.slug, { nombre: '', codigo: '' });
+        updateStudentBanner();
+      });
+
+      document.getElementById('enrollForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nombre = document.getElementById('enrollName').value.trim();
+        const contacto = document.getElementById('enrollContact').value.trim();
+        if (!nombre) return;
+        try {
+          const r = await fetch(api + '/academias/inscribirse', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ curso_slug: currentCourse.slug, nombre, contacto })
+          });
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || 'Error');
+          const localIds = getCourseProgress(currentCourse.slug).completedIds || [];
+          const serverIds = (d.progreso || []).map((p) => Number(p.leccion_id));
+          const merged = Array.from(new Set([...localIds, ...serverIds]));
+          setCourseProgress(currentCourse.slug, {
+            nombre: d.inscripcion.nombre,
+            codigo: d.inscripcion.codigo_acceso,
+            completedIds: merged
+          });
+          for (const lid of localIds) {
+            if (!serverIds.includes(lid)) {
+              fetch(api + '/academias/progreso', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ codigo: d.inscripcion.codigo_acceso, leccion_id: lid, nota_quiz: 100 })
+              }).catch(() => {});
+            }
+          }
+          updateStudentBanner();
+          renderLessonsSidebar();
+        } catch (err) {
+          alert(err.message || 'No se pudo completar la inscripción.');
+        }
+      });
+
+      function updateProgressUI() {
+        const prog = getCourseProgress(currentCourse.slug);
+        const total = currentLessons.length;
+        const done = currentLessons.filter((l) => (prog.completedIds || []).includes(l.id)).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('progressLabel').textContent = `${done} de ${total} lecciones (${pct}%)`;
+        document.getElementById('progressBar').style.width = pct + '%';
+
+        const certBtn = document.getElementById('certBtn');
+        if (total > 0 && done === total) {
+          certBtn.disabled = false;
+          certBtn.className = 'px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors';
+          certBtn.textContent = '🎓 Descargar Certificado';
+        } else {
+          certBtn.disabled = true;
+          certBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600/20 text-emerald-300/60 border border-emerald-500/20 text-xs font-bold cursor-not-allowed';
+          certBtn.textContent = `🎓 Certificado (${pct}%)`;
+        }
+      }
+
+      function renderLessonsSidebar() {
+        const list = document.getElementById('lessonsList');
+        const prog = getCourseProgress(currentCourse.slug);
+        list.innerHTML = '';
+        currentLessons.forEach((l, idx) => {
+          const done = (prog.completedIds || []).includes(l.id);
+          const active = idx === currentLessonIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-3 rounded-xl border transition-colors flex items-start gap-3 ${
+            active
+              ? 'bg-amber-500/15 border-amber-500/50 text-white'
+              : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 text-slate-300'
+          }`;
+          btn.innerHTML = `
+            <span class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+              done ? 'bg-emerald-500 text-slate-950' : active ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-400'
+            }">${done ? '✓' : l.numero}</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-semibold leading-snug">${esc(l.titulo)}</span>
+              <span class="block text-[11px] text-slate-400 mt-0.5">${l.duracion_min || 10} min</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            currentLessonIdx = idx;
+            renderLessonsSidebar();
+            renderLesson();
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function renderLesson() {
+        const l = currentLessons[currentLessonIdx];
+        if (!l) return;
+        const prog = getCourseProgress(currentCourse.slug);
+        const isDone = (prog.completedIds || []).includes(l.id);
+
+        document.getElementById('lessonNumber').textContent = `Lección ${l.numero} de ${currentLessons.length}`;
+        document.getElementById('lessonTitle').textContent = l.titulo;
+        document.getElementById('lessonDuration').textContent = `⏱️ ${l.duracion_min || 10} min`;
+
+        const videoWrap = document.getElementById('lessonVideoWrap');
+        const vUrl = (l.video_url || '').trim();
+        if (vUrl) {
+          const ytMatch = vUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+          if (ytMatch) {
+            videoWrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}" class="w-full h-full" allowfullscreen title="${esc(l.titulo)}"></iframe>`;
+          } else {
+            videoWrap.innerHTML = `<video src="${esc(vUrl)}" controls class="w-full h-full"></video>`;
+          }
+          videoWrap.classList.remove('hidden');
+        } else {
+          videoWrap.innerHTML = '';
+          videoWrap.classList.add('hidden');
+        }
+
+        const verseWrap = document.getElementById('lessonVerseWrap');
+        if (l.versiculo_clave) {
+          document.getElementById('lessonVerse').textContent = l.versiculo_clave;
+          verseWrap.classList.remove('hidden');
+        } else {
+          verseWrap.classList.add('hidden');
+        }
+
+        const contentEl = document.getElementById('lessonContent');
+        contentEl.innerHTML = '';
+        String(l.contenido || '').split(/\n\n+/).forEach((para) => {
+          const p = document.createElement('p');
+          p.textContent = para.trim();
+          contentEl.appendChild(p);
+        });
+
+        const quizWrap = document.getElementById('quizWrap');
+        const quizQuestions = document.getElementById('quizQuestions');
+        const quizFeedback = document.getElementById('quizFeedback');
+        quizFeedback.classList.add('hidden');
+        const quiz = Array.isArray(l.quiz) ? l.quiz : [];
+        if (quiz.length) {
+          quizWrap.classList.remove('hidden');
+          quizQuestions.innerHTML = '';
+          quiz.forEach((q, qi) => {
+            const box = document.createElement('div');
+            box.className = 'space-y-2';
+            const title = document.createElement('p');
+            title.className = 'text-sm font-semibold text-slate-200';
+            title.textContent = `${qi + 1}. ${q.pregunta}`;
+            box.appendChild(title);
+            (q.opciones || []).forEach((opt, oi) => {
+              const lbl = document.createElement('label');
+              lbl.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 cursor-pointer text-xs sm:text-sm text-slate-300';
+              lbl.innerHTML = `<input type="radio" name="q_${qi}" value="${oi}" class="accent-amber-500" /> <span>${esc(opt)}</span>`;
+              box.appendChild(lbl);
+            });
+            quizQuestions.appendChild(box);
+          });
+        } else {
+          quizWrap.classList.add('hidden');
+        }
+
+        const completeBtn = document.getElementById('completeLessonBtn');
+        completeBtn.textContent = isDone ? '✓ Lección completada (repasar quiz)' : quiz.length ? '✓ Verificar y completar lección' : '✓ Completar lección';
+        document.getElementById('prevLessonBtn').disabled = currentLessonIdx === 0;
+        document.getElementById('nextLessonBtn').disabled = currentLessonIdx >= currentLessons.length - 1;
+      }
+
+      document.getElementById('prevLessonBtn').addEventListener('click', () => {
+        if (currentLessonIdx > 0) {
+          currentLessonIdx--;
+          renderLessonsSidebar();
+          renderLesson();
+        }
+      });
+      document.getElementById('nextLessonBtn').addEventListener('click', () => {
+        if (currentLessonIdx < currentLessons.length - 1) {
+          currentLessonIdx++;
+          renderLessonsSidebar();
+          renderLesson();
+        }
+      });
+
+      document.getElementById('completeLessonBtn').addEventListener('click', async () => {
+        const l = currentLessons[currentLessonIdx];
+        if (!l) return;
+        const quiz = Array.isArray(l.quiz) ? l.quiz : [];
+        let nota = 100;
+
+        if (quiz.length) {
+          let correct = 0;
+          let unanswered = 0;
+          quiz.forEach((q, qi) => {
+            const sel = document.querySelector(`input[name="q_${qi}"]:checked`);
+            if (!sel) unanswered++;
+            else if (Number(sel.value) === Number(q.correcta)) correct++;
+          });
+          const fb = document.getElementById('quizFeedback');
+          fb.classList.remove('hidden');
+          if (unanswered > 0) {
+            fb.className = 'text-sm font-semibold text-amber-400';
+            fb.textContent = 'Responde todas las preguntas para completar la lección.';
+            return;
+          }
+          nota = Math.round((correct / quiz.length) * 100);
+          if (correct < quiz.length) {
+            fb.className = 'text-sm font-semibold text-rose-400';
+            fb.textContent = `Obtuviste ${correct} de ${quiz.length} (${nota}%). Revisa las respuestas e intenta de nuevo para aprobar al 100%.`;
+            return;
+          }
+          fb.className = 'text-sm font-semibold text-emerald-400';
+          fb.textContent = `¡Excelente! ${correct} de ${quiz.length} respuestas correctas (100%).`;
+        }
+
+        const prog = getCourseProgress(currentCourse.slug);
+        const completedIds = Array.from(new Set([...(prog.completedIds || []), l.id]));
+        setCourseProgress(currentCourse.slug, { completedIds });
+
+        if (prog.codigo) {
+          try {
+            await fetch(api + '/academias/progreso', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ codigo: prog.codigo, leccion_id: l.id, nota_quiz: nota })
+            });
+          } catch {}
+        }
+
+        updateProgressUI();
+        renderLessonsSidebar();
+        document.getElementById('completeLessonBtn').textContent = '✓ ¡Lección completada!';
+      });
+
+      // Certificado Digital
+      const certModal = document.getElementById('certModal');
+      document.getElementById('certBtn').addEventListener('click', () => {
+        const prog = getCourseProgress(currentCourse.slug);
+        const studentName = prog.nombre || prompt('Escribe tu nombre completo para imprimirlo en el certificado:') || 'Estudiante de Pulso de Fe';
+        if (!prog.nombre) setCourseProgress(currentCourse.slug, { nombre: studentName });
+        drawCertificate(studentName, currentCourse.titulo);
+        certModal.classList.remove('hidden');
+      });
+      document.getElementById('closeCertModal').addEventListener('click', () => certModal.classList.add('hidden'));
+      document.getElementById('downloadCertBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('certCanvas');
+        const link = document.createElement('a');
+        link.download = `certificado-${currentCourse.slug}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      function drawCertificate(studentName, courseTitle) {
+        const canvas = document.getElementById('certCanvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height;
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(32, 32, w - 64, h - 64);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.strokeRect(48, 48, w - 96, h - 96);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText('ACADEMIA BÍBLICA ONLINE · PULSO DE FE', w / 2, 130);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 58px Georgia, serif';
+        ctx.fillText('Certificado de Finalización', w / 2, 220);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('Se otorga el presente reconocimiento a:', w / 2, 310);
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = 'italic bold 56px Georgia, serif';
+        ctx.fillText(studentName, w / 2, 395);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '24px sans-serif';
+        ctx.fillText('Por haber completado satisfactoriamente el curso:', w / 2, 475);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 36px Georgia, serif';
+        ctx.fillText(courseTitle, w / 2, 540);
+
+        const fecha = new Date().toLocaleDateString('es-CR', { year: 'numeric', month: 'long', day: 'numeric' });
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px sans-serif';
+        ctx.fillText(`Emitido el ${fecha} · pulsodefe.org`, w / 2, 650);
+
+        ctx.strokeStyle = '#475569';
+        ctx.beginPath();
+        ctx.moveTo(w / 2 - 160, 715);
+        ctx.lineTo(w / 2 + 160, 715);
+        ctx.stroke();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('Evangelista Santiago Delgado', w / 2, 745);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      document.getElementById('shareLessonWaBtn').addEventListener('click', () => {
+        if (!currentCourse) return;
+        const l = currentLessons[currentLessonIdx];
+        const verse = l && l.versiculo_clave ? '\n\n📖 ' + l.versiculo_clave : '';
+        const text = `🎓 Estoy estudiando "${currentCourse.titulo}" en Pulso de Fe${l ? ' — Lección ' + l.numero + ': ' + l.titulo : ''}${verse}\n\nEntra gratis aquí: ${location.href}`;
+        window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      });
+
+      document.getElementById('copyLessonLinkBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('copyLessonLinkBtn');
+        try {
+          await navigator.clipboard.writeText(location.href);
+          btn.textContent = '✓ ¡Copiado!';
+        } catch {
+          btn.textContent = 'Copia la URL';
+        }
+        setTimeout(() => { btn.textContent = '🔗 Copiar enlace'; }, 2000);
+      });
+
+      loadCourses();
+    })();
+  </script>
+</Base>

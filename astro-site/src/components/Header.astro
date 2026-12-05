@@ -1,0 +1,113 @@
+---
+import { nav } from '../lib/nav';
+---
+<header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/90 border-b border-slate-800/80 transition-all px-4 sm:px-8 py-3">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-2.5 text-white font-serif font-bold text-lg group shrink-0">
+      <img loading="lazy" decoding="async" src="/img/icon-pulsodefe.jpg" alt="Logo Pulso de Fe" width="40" height="40" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover border border-amber-500/30 group-hover:scale-105 transition-transform" />
+      <div class="leading-tight">
+        <span class="block text-white font-bold text-base sm:text-lg">Pulso de Fe</span>
+        <span class="text-[10px] text-amber-400 font-sans uppercase tracking-wider block">Evangelista Santiago Delgado</span>
+      </div>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-3 2xl:gap-4 text-xs 2xl:text-sm font-semibold text-slate-300">
+      {nav.map((n) => (
+        <a href={n.href} class="hover:text-amber-400 transition-colors whitespace-nowrap">{n.label}</a>
+      ))}
+      <a href="/congregarse" class="text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap">Congregarse</a>
+    </nav>
+
+    <div class="hidden xl:flex items-center gap-2">
+      <button onclick="window.openPwaSearchModal && window.openPwaSearchModal()" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer" title="Buscar promesas y temas (Ctrl+K)">
+        <span>🔍</span>
+        <span class="hidden 2xl:inline">Buscar</span>
+      </button>
+
+      <button onclick="window.openPwaFavoritesModal && window.openPwaFavoritesModal()" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition-all cursor-pointer" title="Mis promesas favoritas">
+        <span>⭐</span>
+        <span class="hidden 2xl:inline">Favoritos</span>
+      </button>
+
+      <button id="headerShareBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition-all cursor-pointer" title="Compartir esta página">
+        <span>📤</span>
+        <span class="hidden 2xl:inline">Compartir</span>
+      </button>
+
+      <button onclick="window.triggerPwaInstall && window.triggerPwaInstall()" type="button" class="pwa-install-btn hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-all cursor-pointer" title="Instalar Web App">
+        <span>📲</span>
+        <span>App</span>
+      </button>
+
+      <button id="ambientAudioBtn" type="button" class="hidden 2xl:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all cursor-pointer" title="Música ambiental suave">
+        <svg id="audioIconOff" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+        </svg>
+        <span id="audioStatusText">Música de Paz</span>
+      </button>
+      <a href="/oracion" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-md shadow-amber-500/10 whitespace-nowrap">
+        Pedir Oración
+      </a>
+    </div>
+
+    <div class="flex xl:hidden items-center gap-2">
+      <button id="headerShareBtnMobile" type="button" class="p-2 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold" aria-label="Compartir">📤</button>
+      <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden xl:hidden max-w-7xl mx-auto pt-3 pb-4 mt-2 border-t border-slate-800 space-y-3">
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="window.openPwaSearchModal && window.openPwaSearchModal()" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700">🔍 Buscar</button>
+      <button onclick="window.openPwaFavoritesModal && window.openPwaFavoritesModal()" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-amber-300 border border-slate-700">⭐ Favoritos</button>
+    </div>
+    <nav class="grid grid-cols-2 gap-1.5 text-sm font-semibold">
+      <a href="/" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">🏠 Inicio</a>
+      {nav.map((n) => (
+        <a href={n.href} class="px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">{n.label}</a>
+      ))}
+      <a href="/congregarse" class="px-3 py-2 rounded-lg text-amber-400 hover:bg-slate-800">⛪ Congregarse</a>
+      <a href="/testimonios" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">✨ Testimonios</a>
+      <a href="/plan-de-fe" class="px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800">🌱 Plan 7 Días</a>
+    </nav>
+    <div class="flex gap-2">
+      <button onclick="window.triggerPwaInstall && window.triggerPwaInstall()" type="button" class="pwa-install-btn hidden flex-1 items-center justify-center gap-1.5 py-2.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">📲 Instalar App</button>
+      <a href="/oracion" class="flex-1 text-center py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">🙏 Pedir Oración</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const open = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden', open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    }
+    async function shareCurrentPage() {
+      const title = document.title || 'Pulso de Fe';
+      const u = new URL(window.location.href);
+      if (!u.searchParams.has('utm_campaign')) {
+        u.searchParams.set('utm_source', 'share');
+        u.searchParams.set('utm_campaign', 'share');
+      }
+      const url = u.toString();
+      if (navigator.share) {
+        try { await navigator.share({ title, text: title + ' — Pulso de Fe', url }); return; } catch {}
+      }
+      window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent('✨ ' + title + '\n' + url), '_blank', 'noopener');
+    }
+    const s1 = document.getElementById('headerShareBtn');
+    const s2 = document.getElementById('headerShareBtnMobile');
+    if (s1) s1.addEventListener('click', shareCurrentPage);
+    if (s2) s2.addEventListener('click', shareCurrentPage);
+  })();
+</script>

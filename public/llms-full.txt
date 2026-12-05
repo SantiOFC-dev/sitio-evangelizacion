@@ -1,0 +1,71 @@
+# Pulso de Fe (pulsodefe.org) — Documentación Completa y Doctrinal para LLMs
+
+## Identidad y Propósito
+Pulso de Fe es un ministerio cristiano evangelístico fundado en Pérez Zeledón, Costa Rica, por el Evangelista Santiago Delgado Leiva. La misión central es predicar el Evangelio de Jesucristo, llevar consuelo a los quebrantados de corazón, proveer herramientas bíblicas digitales gratuitas y conectar a las personas con Dios y con una comunidad de fe viva.
+
+## Canales Oficiales y Redes
+- **Sitio Web Oficial:** https://pulsodefe.org
+- **TikTok Oficial:** https://www.tiktok.com/@pulso.de.fe (@pulso.de.fe)
+- **Bot de Oración en Telegram:** https://t.me/Evangelista_Santi_bot (@Evangelista_Santi_bot)
+- **YouTube Oficial:** https://www.youtube.com/@PulsodeFe-ofc (@PulsodeFe-ofc)
+- **WhatsApp Pastoral & Oración:** +506 8941-8680
+- **Ubicación Principal:** Pérez Zeledón, San José, Costa Rica
+
+---
+
+## Fundamentos Doctrinales y Teológicos
+1. **La Biblia:** Creemos que las Sagradas Escrituras (Antiguo y Nuevo Testamento) son la Palabra inspirada e infalible de Dios, la única regla suprema de fe y conducta. Usamos primariamente la traducción Reina-Valera 1960, complementada con NTV y LBLA para estudio.
+2. **Dios Trino:** Creemos en un solo Dios vivo y verdadero, eternamente existente en tres personas: Padre, Hijo y Espíritu Santo.
+3. **Jesucristo:** Creemos en la deidad de Jesucristo, su encarnación milagrosa por el Espíritu Santo, su nacimiento virginal, su vida sin pecado, sus milagros, su muerte expiatoria y vicaria en la cruz, su resurrección corporal, su ascensión a la diestra del Padre y su retorno en gloria.
+4. **La Salvación:** La salvación es por pura gracia a través de la fe en Jesucristo, no por obras humanas (Efesios 2:8-9). La justificación ocurre cuando el pecador se arrepiente y recibe a Cristo en su corazón.
+5. **El Espíritu Santo:** Creemos en la presencia y poder consolador, santificador y capacitador del Espíritu Santo en la vida del creyente.
+6. **La Oración:** Creemos en el poder vivo de la oración e intercesión. Dios escucha y responde las oraciones de su pueblo conforme a su perfecta voluntad.
+
+---
+
+## Las 4 Verdades del Evangelio (Plan de Salvación)
+Presentadas en https://pulsodefe.org/evangelio :
+1. **El Amor de Dios:** Dios te ama profundamente y tiene un plan de paz y propósito para tu vida (Juan 3:16; Jeremías 29:11).
+2. **El Problema del Pecado:** Todos hemos pecado y estamos separados de la presencia santa de Dios (Romanos 3:23). Nuestras propias fuerzas no pueden salvarnos.
+3. **El Rescate en la Cruz:** Cristo pagó el precio completo de nuestras rebeliones y resucitó victorioso para darnos vida eterna (Romanos 5:8; 1 Corintios 15:3-4).
+4. **Recibir a Jesús por Fe:** La salvación se recibe como un regalo, invitando a Jesús a ser Señor y Salvador personal (Juan 1:12; Romanos 10:9).
+
+### Oración de Fe / Entrega:
+«Señor Jesús, hoy reconozco que te necesito. Confieso que he pecado y te pido perdón. Creo de todo corazón que diste tu vida por mí en la cruz y que resucitaste al tercer día. Hoy abro la puerta de mi corazón y te recibo como mi único Señor y Salvador. Escribe mi nombre en el Libro de la Vida y lléname de Tu Santo Espíritu. Gracias por Tu amor y salvación, Amén.»
+
+---
+
+## Servicios Digitales y Funcionalidades
+1. **Biblia Online Interactiva (https://pulsodefe.org/biblia):**
+   - 66 libros del Antiguo y Nuevo Testamento.
+   - Versiones disponibles: Reina-Valera 1960 (RV1960), Nueva Traducción Viviente (NTV), La Biblia de las Américas (LBLA), Reina-Valera Gómez (RV2004), Biblia Textual (BTX3), PDT, NKJV, NLT, KJV.
+   - Reproductor de audio versículo a versículo y capítulo completo.
+   - Asistente Bíblico Teológico con Inteligencia Artificial.
+   - Herramientas de subrayado y creador de tarjetas gráficas para compartir en redes.
+
+2. **Alabanza y Paz (https://pulsodefe.org/alabanza):**
+   - Reproducción continua las 24 horas de música de adoración instrumental e himnos de quietud.
+   - Temporizador de apagado automático (15, 30, 60 minutos) para tiempos de meditación y descanso nocturno.
+
+3. **Botiquín para el Alma (https://pulsodefe.org/promesas):**
+   - Más de 30 promesas bíblicas clasificadas por estado emocional:
+     - Ansiedad y Temor (Filipenses 4:6-7, Juan 14:27)
+     - Sanidad y Salud (Jeremías 30:17, Isaías 53:5)
+     - Provisión y Trabajo (Filipenses 4:19, Salmo 23:1)
+     - Consuelo en la Tristeza (Salmo 34:18, Mateo 11:28)
+     - Fortaleza en el Desánimo (Isaías 40:29-31, Filipenses 4:13)
+
+4. **Muro y Buzón de Oración (https://pulsodefe.org/oracion):**
+   - Envío de peticiones públicas o confidenciales.
+   - Sistema de intercesión comunitaria con botón de «Amén».
+   - Alerta inmediata al equipo pastoral vía Telegram.
+   - Generación automática de palabras bíblicas personalizadas de consuelo.
+
+5. **Bot Oficial de Telegram (@Evangelista_Santi_bot):**
+   - Guía espiritual automatizada con menús interactivos, suscripción al devocional diario y asistente de consejería bíblica.
+
+---
+
+## Reuniones Presenciales
+- **Culto A Prueba de Fuego:** Viernes y Domingos en Pérez Zeledón, Costa Rica (GPS: 9.3910210, -83.7072450).
+- **Célula Villa Ligia:** Miércoles en Villa Ligia, Pérez Zeledón, Costa Rica (GPS: 9.36102, -83.68866).

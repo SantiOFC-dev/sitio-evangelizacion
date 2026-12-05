@@ -1,0 +1,3380 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promesas Bíblicas — Pulso de Fe | Evangelista Santiago Delgado</title>
+  <meta name="description" content="Botiquín espiritual con más de 30 promesas categorizadas por tema con buscador y generador de imágenes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pulsodefe.org/promesas">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pulso de Fe">
+  <meta property="og:title" content="Promesas Bíblicas">
+  <meta property="og:description" content="Botiquín espiritual con más de 30 promesas categorizadas por tema con buscador y generador de imágenes.">
+  <meta property="og:url" content="https://pulsodefe.org/promesas">
+  <meta property="og:image" content="https://pulsodefe.org/img/hero-pulsodefe.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-serif { font-family: 'Cinzel', serif; }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+  <!-- Web App / PWA Meta Tags -->
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pulso de Fe">
+  <meta name="application-name" content="Pulso de Fe">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://pulsodefe.org/promesas#webpage",
+        "url": "https://pulsodefe.org/promesas",
+        "name": "Promesas Bíblicas | Pulso de Fe",
+        "isPartOf": { "@id": "https://pulsodefe.org/#website" },
+        "inLanguage": "es-CR"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pulsodefe.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Promesas Bíblicas", "item": "https://pulsodefe.org/promesas" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
+
+  <!-- Franja Destacada / Aviso en Vivo -->
+  <div id="liveSiteBanner" class="hidden bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-slate-950 text-xs sm:text-sm font-bold text-center px-4 py-2.5 shadow-md relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+      <span class="inline-block animate-pulse text-base">📣</span>
+      <span id="liveSiteBannerText"></span>
+    </div>
+  </div>
+
+  <!-- Header Global -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/90 border-b border-slate-800/80 transition-all px-4 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="flex items-center gap-2 text-white font-serif font-bold text-lg group">
+          <img loading="lazy" decoding="async" src="/img/icon-pulsodefe.jpg" alt="Logo Pulso de Fe" class="w-9 h-9 rounded-xl object-cover border border-amber-500/30 group-hover:scale-105 transition-transform" />
+          <div class="leading-tight">
+            <span class="block">Pulso de Fe</span>
+            <span class="text-[10px] text-amber-400 font-sans uppercase tracking-wider block">Evangelista Santiago Delgado</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-xs lg:text-sm font-semibold text-slate-300">
+        <a href="/" class="text-slate-400 hover:text-white transition-colors">← Inicio</a>
+        <a href="/evangelio" class="hover:text-amber-400 transition-colors">El Evangelio</a>
+        <a href="/promesas" class="hover:text-amber-400 transition-colors">Promesas</a>
+        <a href="/devocionales" class="hover:text-amber-400 transition-colors">Devocionales</a>
+        <a href="/congregarse" class="text-amber-400 hover:text-amber-300 transition-colors">Dónde Congregarse</a>
+        <a href="/biblia" class="hover:text-amber-400 transition-colors">Biblia</a>
+        <a href="/alabanza" class="hover:text-amber-400 transition-colors">Alabanza</a>
+        <a href="/oracion" class="hover:text-amber-400 transition-colors">Pedir Oración</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openPwaSearchModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors" title="Buscar promesas (Ctrl+K)">
+          🔍
+        </button>
+        <button onclick="openPwaFavoritesModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 text-amber-300 hover:text-white border border-slate-700 text-xs font-semibold transition-colors" title="Mis promesas favoritas">
+          <span>⭐</span>
+          <span class="hidden sm:inline">Favoritos</span>
+        </button>
+        <button onclick="triggerPwaInstall()" class="pwa-install-btn hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-colors" title="Instalar Web App">
+          <span>📲</span>
+        </button>
+        <a href="/oracion" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-all shadow-md shadow-amber-500/10">
+          Pedir Oración
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-8 sm:py-12">
+<section id="promesas" class="py-24 bg-slate-950 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <h2 class="text-xs uppercase tracking-widest text-amber-400 font-bold">Botiquín para el Alma</h2>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">¿Qué necesita tu corazón hoy?</h3>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Dios tiene una palabra específica para cada momento de tu vida. Selecciona cómo te sientes y recibe una promesa bíblica viva.
+        </p>
+
+        <!-- Filtros interactivos -->
+        <div class="flex flex-wrap justify-center gap-2 pt-6" id="categoryFilters">
+          <button data-cat="all" class="cat-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-md">
+            Todos
+          </button>
+          <button data-cat="ansiedad" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Ansiedad o Estrés
+          </button>
+          <button data-cat="tristeza" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Tristeza o Soledad
+          </button>
+          <button data-cat="perdon" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Culpa y Perdón
+          </button>
+          <button data-cat="fuerza" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Cansancio y Fortaleza
+          </button>
+          <button data-cat="direccion" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Guía y Futuro
+          </button>
+          <button data-cat="miedo" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Temor y Protección
+          </button>
+          <button data-cat="provision" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Provisión y Trabajo
+          </button>
+          <button data-cat="sanidad" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Sanidad y Salud
+          </button>
+          <button data-cat="familia" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Familia y Hogar
+          </button>
+          <button data-cat="sabiduria" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Sabiduría y Decisiones
+          </button>
+          <button data-cat="gratitud" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Gratitud y Gozo
+          </button>
+          <button data-cat="tentacion" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Lucha y Victoria
+          </button>
+          <button data-cat="matrimonio" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-slate-800 hover:bg-slate-700 text-slate-300">
+            Amor y Matrimonio
+          </button>
+        </div>
+
+        <div class="max-w-md mx-auto pt-4">
+          <input type="text" id="promesaSearchInput" oninput="renderPromesas(window._currentPromesaCat || 'all')" placeholder="🔍 Buscar palabra o libro (ej: paz, miedo, Salmos)..." class="w-full bg-slate-900 border border-slate-700 rounded-full px-5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+      </div>
+
+      <!-- Cuadrícula de tarjetas de promesas -->
+      <div id="promesasGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Renderizado dinámicamente con JavaScript -->
+      </div>
+    </div>
+  </section>
+<script>
+const promesasData = [
+      {
+        categoria: 'ansiedad',
+        cita: 'Filipenses 4:6-7',
+        texto: 'Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.',
+        etiqueta: 'Paz Mental'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: 'Isaías 41:10',
+        texto: 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+        etiqueta: 'Protección'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Salmo 34:18',
+        texto: 'Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.',
+        etiqueta: 'Consuelo'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Mateo 28:20',
+        texto: 'Y he aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.',
+        etiqueta: 'Nunca Solo'
+      },
+      {
+        categoria: 'perdon',
+        cita: '1 Juan 1:9',
+        texto: 'Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
+        etiqueta: 'Perdón Completo'
+      },
+      {
+        categoria: 'perdon',
+        cita: 'Romanos 8:1',
+        texto: 'Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu.',
+        etiqueta: 'Libertad de Culpa'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Mateo 11:28',
+        texto: 'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.',
+        etiqueta: 'Descanso'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Isaías 40:29',
+        texto: 'Él da esfuerzo al cansado, y multiplica las fuerzas al que no tiene ningunas.',
+        etiqueta: 'Nuevas Fuerzas'
+      },
+      {
+        categoria: 'direccion',
+        cita: 'Jeremías 29:11',
+        texto: 'Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.',
+        etiqueta: 'Futuro y Esperanza'
+      },
+      {
+        categoria: 'direccion',
+        cita: 'Proverbios 3:5-6',
+        texto: 'Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.',
+        etiqueta: 'Dirección Clara'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: '1 Pedro 5:7',
+        texto: 'Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.',
+        etiqueta: 'Cuidado de Dios'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Salmos 34:18',
+        texto: 'Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.',
+        etiqueta: 'Consuelo Cercano'
+      },
+      {
+        categoria: 'fuerza',
+        cita: 'Filipenses 4:13',
+        texto: 'Todo lo puedo en Cristo que me fortalece.',
+        etiqueta: 'Fuerza Sobrenatural'
+      },
+      {
+        categoria: 'miedo',
+        cita: 'Isaías 41:10',
+        texto: 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+        etiqueta: 'Valentía y Compañía'
+      },
+      {
+        categoria: 'miedo',
+        cita: 'Salmos 91:1-2',
+        texto: 'El que habita al abrigo del Altísimo morará bajo la sombra del Omnipotente. Diré yo a Jehová: Esperanza mía, y castillo mío; mi Dios, en quien confiaré.',
+        etiqueta: 'Refugio Seguro'
+      },
+      {
+        categoria: 'miedo',
+        cita: '2 Timoteo 1:7',
+        texto: 'Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.',
+        etiqueta: 'Poder y Dominio Propio'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Filipenses 4:19',
+        texto: 'Mi Dios, pues, suplirá todo lo que os falta conforme a sus riquezas en gloria en Cristo Jesús.',
+        etiqueta: 'Provisión Fiel'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Salmos 23:1',
+        texto: 'Jehová es mi pastor; nada me faltará.',
+        etiqueta: 'Abundancia y Cuidado'
+      },
+      {
+        categoria: 'provision',
+        cita: 'Mateo 6:33',
+        texto: 'Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.',
+        etiqueta: 'Prioridades Bendecidas'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Jeremías 30:17',
+        texto: 'Mas yo haré venir sanidad para ti, y sanaré tus heridas, dice Jehová.',
+        etiqueta: 'Restauración'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Salmos 103:2-3',
+        texto: 'Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios. Él es quien perdona todas tus iniquidades, el que sana todas tus dolencias.',
+        etiqueta: 'Sanidad Integral'
+      },
+      {
+        categoria: 'familia',
+        cita: 'Josué 24:15',
+        texto: 'Pero yo y mi casa serviremos a Jehová.',
+        etiqueta: 'Hogar Bendecido'
+      },
+      {
+        categoria: 'familia',
+        cita: 'Hechos 16:31',
+        texto: 'Cree en el Señor Jesucristo, y serás salvo, tú y tu casa.',
+        etiqueta: 'Promesa Familiar'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Santiago 1:5',
+        texto: 'Y si alguno de vosotros tiene falta de sabiduría, pídala a Dios, el cual da a todos abundantemente y sin reproche, y le será dada.',
+        etiqueta: 'Sabiduría de lo Alto'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Salmos 119:105',
+        texto: 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.',
+        etiqueta: 'Luz en el Camino'
+      },
+      {
+        categoria: 'sabiduria',
+        cita: 'Salmos 32:8',
+        texto: 'Te haré entender, y te enseñaré el camino en que debes andar; sobre ti fijaré mis ojos.',
+        etiqueta: 'Consejo Seguro'
+      },
+      {
+        categoria: 'gratitud',
+        cita: '1 Tesalonicenses 5:18',
+        texto: 'Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.',
+        etiqueta: 'Corazón Agradecido'
+      },
+      {
+        categoria: 'gratitud',
+        cita: 'Nehemías 8:10',
+        texto: 'No os entristezcáis, porque el gozo de Jehová es vuestra fuerza.',
+        etiqueta: 'Gozo Renovador'
+      },
+      {
+        categoria: 'gratitud',
+        cita: 'Salmos 118:24',
+        texto: 'Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.',
+        etiqueta: 'Alegría Hoy'
+      },
+      {
+        categoria: 'tentacion',
+        cita: '1 Corintios 10:13',
+        texto: 'No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida.',
+        etiqueta: 'Salida Segura'
+      },
+      {
+        categoria: 'tentacion',
+        cita: 'Santiago 4:7',
+        texto: 'Someteos, pues, a Dios; resistid al diablo, y huirá de vosotros.',
+        etiqueta: 'Autoridad Espiritual'
+      },
+      {
+        categoria: 'tentacion',
+        cita: 'Romanos 8:37',
+        texto: 'Antes, en todas estas cosas somos más que vencedores por medio de aquel que nos amó.',
+        etiqueta: 'Más que Vencedores'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: 'Eclesiastés 4:9-10',
+        texto: 'Mejores son dos que uno; porque tienen mejor paga de su trabajo. Porque si cayeren, el uno levantará a su compañero.',
+        etiqueta: 'Unidad y Apoyo'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: '1 Corintios 13:4-7',
+        texto: 'El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece... todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.',
+        etiqueta: 'Amor Verdadero'
+      },
+      {
+        categoria: 'matrimonio',
+        cita: 'Colosenses 3:14',
+        texto: 'Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.',
+        etiqueta: 'Vínculo Perfecto'
+      },
+      {
+        categoria: 'ansiedad',
+        cita: 'Juan 14:27',
+        texto: 'La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.',
+        etiqueta: 'Paz de Cristo'
+      },
+      {
+        categoria: 'tristeza',
+        cita: 'Apocalipsis 21:4',
+        texto: 'Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor.',
+        etiqueta: 'Esperanza Eterna'
+      },
+      {
+        categoria: 'sanidad',
+        cita: 'Éxodo 15:26',
+        texto: 'Porque yo soy Jehová tu sanador.',
+        etiqueta: 'Dios Sanador'
+      }
+    ];
+
+    // Renderizar Promesas Bíblicas
+    const promesasGrid = document.getElementById('promesasGrid');
+    function renderPromesas(filtro = 'all') {
+      window._currentPromesaCat = filtro;
+      promesasGrid.innerHTML = '';
+      const q = (document.getElementById('promesaSearchInput')?.value || '').toLowerCase().trim();
+      let filtradas = filtro === 'all' ? promesasData : promesasData.filter(p => p.categoria === filtro);
+      if (q) {
+        filtradas = filtradas.filter(p =>
+          p.texto.toLowerCase().includes(q) ||
+          p.cita.toLowerCase().includes(q) ||
+          p.etiqueta.toLowerCase().includes(q)
+        );
+      }
+      if (filtradas.length === 0) {
+        promesasGrid.innerHTML = '<p class="col-span-full text-center text-slate-400 text-sm py-8">No se encontraron promesas con esa búsqueda.</p>';
+        return;
+      }
+
+      filtradas.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900/90 rounded-2xl p-6 border border-slate-800 flex flex-col justify-between card-hover';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                ${p.etiqueta}
+              </span>
+              <button onclick="copiarVersiculo('${p.cita} - ${p.texto.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-amber-400 transition-colors p-1" title="Copiar versículo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+            </div>
+            <p class="font-serif italic text-slate-200 text-sm sm:text-base leading-relaxed mb-4">
+              «${p.texto}»
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs gap-2">
+            <span class="font-bold text-amber-400 tracking-wide">${p.cita}</span>
+            <div class="flex items-center gap-2.5">
+              <button type="button" class="btn-fav-promesa text-slate-400 hover:text-amber-300 flex items-center gap-1 font-medium transition-colors" title="Guardar en mis favoritos">
+                <span>⭐</span>
+              </button>
+              <button type="button" class="btn-imagen-promesa text-slate-400 hover:text-amber-400 flex items-center gap-1 font-medium transition-colors" title="Descargar imagen para estado">
+                <span>Imagen</span>
+              </button>
+              <a href="https://wa.me/?text=${encodeURIComponent('«' + p.texto + '» (' + p.cita + ')')}" target="_blank" class="text-slate-400 hover:text-emerald-400 flex items-center gap-1 font-medium transition-colors">
+                <span>Compartir</span>
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+        const favBtn = card.querySelector('.btn-fav-promesa');
+        if (favBtn) {
+          const isFav = window.isPwaFavorite && window.isPwaFavorite(p.cita);
+          if (isFav) favBtn.classList.add('text-amber-300');
+          favBtn.addEventListener('click', () => {
+            if (window.togglePwaFavorite) {
+              const added = window.togglePwaFavorite({ ref: p.cita, text: p.texto, category: p.etiqueta });
+              if (added) favBtn.classList.add('text-amber-300');
+              else favBtn.classList.remove('text-amber-300');
+            }
+          });
+        }
+        const imgBtn = card.querySelector('.btn-imagen-promesa');
+        if (imgBtn) {
+          imgBtn.addEventListener('click', () => generarTarjetaVersiculo(p.texto, p.cita, p.etiqueta));
+        }
+        promesasGrid.appendChild(card);
+      });
+    }
+
+    // Filtrar promesas por botón
+    const filterButtons = document.querySelectorAll('#categoryFilters .cat-pill');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-amber-500', 'text-slate-950');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        });
+        btn.classList.remove('bg-slate-800', 'text-slate-300');
+        btn.classList.add('bg-amber-500', 'text-slate-950');
+        renderPromesas(btn.getAttribute('data-cat'));
+      });
+    });
+
+    renderPromesas();
+
+    // Copiar versículo al portapapeles
+    function copiarVersiculo(texto) {
+      navigator.clipboard.writeText(texto).then(() => {
+        alert('¡Versículo copiado al portapapeles!');
+      }).catch(() => {
+        prompt('Copia este versículo:', texto);
+      });
+    }
+
+    // MODAL DE SALVACIÓN
+    const btnHiceOracion = document.getElementById('btnHiceOracion');
+    const modalCelebracion = document.getElementById('modalCelebracion');
+    const btnCerrarModal = document.getElementById('btnCerrarModal');
+    const btnAceptarModal = document.getElementById('btnAceptarModal');
+
+    const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+
+    btnHiceOracion.addEventListener('click', () => {
+      modalCelebracion.classList.remove('hidden');
+      fetch(`${apiBase}/oracion`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          motivo: 'Oración de Fe',
+          mensaje: 'Decisión de fe realizada en la página',
+          tipo: 'salvacion',
+          canal: 'web'
+        })
+      }).catch(() => {});
+    });
+    btnCerrarModal.addEventListener('click', () => {
+      modalCelebracion.classList.add('hidden');
+    });
+    btnAceptarModal.addEventListener('click', () => {
+      modalCelebracion.classList.add('hidden');
+    });
+
+    // DATOS DE DEVOCIONALES (Rotación automática)
+    const devocionalesData = [
+      {
+        titulo: 'Paz en Medio de la Tormenta',
+        categoria: 'Paz Interior',
+        badgeClass: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+        img: 'img/paz-aguas.jpg',
+        alt: 'Aguas tranquilas al amanecer',
+        resumen: 'Cuando las olas de los problemas parecen hundir tu barca, recuerda quién está a bordo contigo. La paz de Dios no depende de que no haya tormenta, sino de Su presencia.',
+        tiempo: '2 min',
+        versiculo: '«Y levantándose, reprendió al viento, y dijo al mar: Calla, enmudece. Y cesó el viento, y se hizo grande bonanza.» (Marcos 4:39)',
+        texto: `
+          <p>En el relato de Marcos 4, los discípulos se encontraban en medio de una tormenta tan feroz que las olas llenaban la barca. Hombres experimentados en el mar sintieron que perecían. Y mientras tanto, ¿dónde estaba Jesús? Dormía plácidamente en la popa.</p>
+          <p>¿Por qué podía dormir Jesús? Porque Su paz no provenía de las circunstancias externas, sino de la perfecta confianza en el Padre celestial.</p>
+          <p>Muchas veces le pedimos a Dios que calme la tormenta de inmediato, pero su primer milagro suele ser calmar nuestro propio corazón. No estás a la deriva; Jesús está en tu barca. Entrega hoy el control de esa situación que te quita el sueño.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor Jesús, hoy decido soltar el control y el temor. Sé que estás en mi barca y que ninguna tormenta es más grande que tu poder. Lléname de tu paz sobrenatural hoy. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'El Peso que Ya No Tienes que Cargar',
+        categoria: 'Gracia y Perdón',
+        badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+        img: 'img/libertad-amanecer.jpg',
+        alt: 'Rayos de luz rompiendo las nubes al amanecer',
+        resumen: 'Muchas personas viven atadas por la culpa del pasado. Jesús no vino a condenarte ni a recordarte tus caídas, sino a romper las cadenas y darte libertad.',
+        tiempo: '3 min',
+        versiculo: '«Cuanto está lejos el oriente del occidente, hizo alejar de nosotros nuestras rebeliones.» (Salmo 103:12)',
+        texto: `
+          <p>Uno de los mayores dolores del ser humano es la culpa por errores del pasado. El acusador susurra: "Ya arruinaste todo, nunca cambiarás".</p>
+          <p>Pero la voz de Jesús dice: "Consumado es". En la cruz, Él pagó el precio de todas tus faltas. Cuando vienes arrepentido, Él arroja tus pecados a lo más profundo del mar.</p>
+          <p>Hoy puedes soltar esa culpa. Recibe el perdón de Dios y aprende también a perdonarte a ti mismo.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Padre Celestial, gracias por el sacrificio de tu Hijo Jesús. Renuncio a la culpa y a la condena. Recibo tu perdón y tu gracia inmerecida. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: '¿Para Qué Estoy en Este Mundo?',
+        categoria: 'Propósito',
+        badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+        img: 'img/senda-proposito.jpg',
+        alt: 'Sendero iluminado hacia el horizonte al amanecer',
+        resumen: 'El éxito, los bienes o el reconocimiento nunca satisfacen por completo el alma humana. Fuimos diseñados para conectarnos con lo eterno y amar a nuestro prójimo.',
+        tiempo: '2 min',
+        versiculo: '«Porque somos hechura suya, creados en Cristo Jesús para buenas obras, las cuales Dios preparó de antemano para que anduviésemos en ellas.» (Efesios 2:10)',
+        texto: `
+          <p>Cuando la vida se reduce a la rutina diaria, el alma clama por significado. La Biblia nos enseña que fuiste diseñado por un Artista Maestro.</p>
+          <p>No eres producto de la casualidad. Dios desea usar incluso tus cicatrices y momentos difíciles para ser bendición a otros.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor, quiero que mi vida cuente para la eternidad. Guíame a descubrir el propósito por el que me creaste. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'Fuerzas Nuevas Cada Mañana',
+        categoria: 'Fortaleza',
+        badgeClass: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+        img: 'img/libertad-amanecer.jpg',
+        alt: 'Amanecer renovador',
+        resumen: 'Aunque ayer haya sido un día agotador, la misericordia de Dios no se recicla: se estrena nueva cada mañana para sostenerte.',
+        tiempo: '2 min',
+        versiculo: '«Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana.» (Lamentaciones 3:22-23)',
+        texto: `
+          <p>Hay días en los que sientes que las fuerzas físicas y emocionales llegaron al límite. Es justo ahí donde Dios promete renovar tu vigor como las águilas.</p>
+          <p>No tienes que cargar la semana entera hoy; solo camina el paso de este día tomado de Su mano.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor, deposito mi cansancio en Ti. Renueva mis fuerzas, mi mente y mi espíritu en este día. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'Cambia la Ansiedad por Oración',
+        categoria: 'Fe y Confianza',
+        badgeClass: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+        img: 'img/paz-aguas.jpg',
+        alt: 'Aguas calmas',
+        resumen: 'La preocupación gira en círculos sobre lo que no controlas; la oración entrega la carga a quien sí gobierna todo.',
+        tiempo: '2 min',
+        versiculo: '«Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.» (Filipenses 4:6)',
+        texto: `
+          <p>La mente humana tiende a imaginar los peores escenarios. Dios te invita a un intercambio: dale tus preocupaciones y Él guardará tu corazón y tus pensamientos con Su paz.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Padre, entrego hoy cada pensamiento de ansiedad. Confío en que Tú cuidas de mí y de mi familia. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'Dios Abre Caminos en el Desierto',
+        categoria: 'Esperanza',
+        badgeClass: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+        img: 'img/senda-proposito.jpg',
+        alt: 'Camino iluminado',
+        resumen: 'Cuando todas las puertas parecen cerradas, Dios sigue siendo especialista en abrir ríos en la soledad y sendas donde nadie las veía.',
+        tiempo: '2 min',
+        versiculo: '«He aquí que yo hago cosa nueva; pronto saldrá a luz; ¿no la conoceréis? Otra vez abriré camino en el desierto, y ríos en la soledad.» (Isaías 43:19)',
+        texto: `
+          <p>No midas el futuro por los obstáculos actuales. Lo que para el ser humano es un callejón sin salida, para Dios es el escenario perfecto de un nuevo comienzo.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor, abro mis ojos de fe para ver lo nuevo que estás haciendo en mi vida. Confío en Tu tiempo perfecto. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'El Poder de un Corazón Agradecido',
+        categoria: 'Gratitud',
+        badgeClass: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+        img: 'img/libertad-amanecer.jpg',
+        alt: 'Luz de gratitud',
+        resumen: 'La gratitud transforma lo que tienes en suficiente y cambia la atmósfera de tu hogar incluso antes de que llegue la respuesta.',
+        tiempo: '2 min',
+        versiculo: '«Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.» (1 Tesalonicenses 5:18)',
+        texto: `
+          <p>Agradecer en medio del proceso es una señal de fe madura. Hoy detente un minuto y da gracias por la vida, el aire, tu familia y la fidelidad de Dios hasta aquí.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Gracias, Señor, por cada bendición visible e invisible. Enséñame a vivir con un corazón agradecido cada día. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'Sabiduría para Decidir Hoy',
+        categoria: 'Sabiduría',
+        badgeClass: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+        img: 'img/senda-proposito.jpg',
+        alt: 'Dirección y claridad',
+        resumen: 'No tienes que adivinar el camino correcto: Dios promete dar sabiduría abundante a todo aquel que se la pide con fe.',
+        tiempo: '2 min',
+        versiculo: '«Y si alguno de vosotros tiene falta de sabiduría, pídala a Dios, el cual da a todos abundantemente y sin reproche, y le será dada.» (Santiago 1:5)',
+        texto: `
+          <p>Antes de responder un mensaje difícil o tomar una decisión importante, haz una pausa de diez segundos y pídele dirección a Dios. Su sabiduría trae paz y claridad.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor, dame discernimiento y sabiduría en cada decisión que tome hoy. Que mis pasos honren Tu nombre. Amén.»</p>
+          </div>
+        `
+      },
+      {
+        titulo: 'No Desmayes en el Bien',
+        categoria: 'Perseverancia',
+        badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+        img: 'img/paz-aguas.jpg',
+        alt: 'Constancia y paz',
+        resumen: 'Toda semilla buena que siembras en silencio tiene su tiempo de cosecha. Sigue haciendo el bien sin rendirte.',
+        tiempo: '2 min',
+        versiculo: '«No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos.» (Gálatas 6:9)',
+        texto: `
+          <p>A veces parece que tu esfuerzo, tus oraciones o tu bondad pasan desapercibidos, pero Dios ve cada semilla. A su debido tiempo verás el fruto.</p>
+          <div class="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
+            <h5 class="font-bold text-amber-400 mb-1">Oración para hoy:</h5>
+            <p class="italic text-slate-300">«Señor, dame perseverancia para no rendirme cuando el fruto tarda. Sé que Tú recompensas la fidelidad. Amén.»</p>
+          </div>
+        `
+      }
+    ];
+
+    let devotionalPage = 0;
+    let devotionalPaused = false;
+
+    function renderDevotionalsGrid() {
+      const grid = document.getElementById('devocionalesGrid');
+      if (!grid) return;
+      const start = (devotionalPage * 3) % devocionalesData.length;
+      const items = [0, 1, 2].map(offset => {
+        const idx = (start + offset) % devocionalesData.length;
+        return { idx, dev: devocionalesData[idx] };
+      });
+      grid.innerHTML = items.map(({ idx, dev }) => `
+        <article class="bg-slate-950/80 rounded-2xl border border-slate-800 overflow-hidden card-hover flex flex-col justify-between"
+                 onmouseenter="devotionalPaused=true" onmouseleave="devotionalPaused=false">
+          <div class="relative h-44 w-full overflow-hidden">
+            <img loading="lazy" decoding="async" src="${dev.img}" alt="${dev.alt}" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold border ${dev.badgeClass}">
+                ${dev.categoria}
+              </span>
+              <h4 class="font-serif text-xl font-bold text-white hover:text-amber-400 transition-colors cursor-pointer" onclick="openDevotional(${idx})">
+                ${dev.titulo}
+              </h4>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                ${dev.resumen}
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-500">Lectura: ${dev.tiempo}</span>
+              <div class="flex items-center gap-3">
+                <a href="https://wa.me/?text=${encodeURIComponent('✨ *' + dev.titulo + '*\n' + dev.resumen + '\n\n' + dev.versiculo + '\n👉 https://pulsodefe.org/devocionales')}" target="_blank" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                  📲 Compartir
+                </a>
+                <button onclick="openDevotional(${idx})" class="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                  Leer completo &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function rotateDevotionals(force = false) {
+      const modal = document.getElementById('devocionalModal');
+      if (!force && (devotionalPaused || (modal && !modal.classList.contains('hidden')))) return;
+      const grid = document.getElementById('devocionalesGrid');
+      if (!grid) return;
+      grid.style.opacity = '0.25';
+      setTimeout(() => {
+        devotionalPage = (devotionalPage + 1) % Math.ceil(devocionalesData.length / 3);
+        renderDevotionalsGrid();
+        grid.style.opacity = '1';
+      }, 250);
+    }
+
+    renderDevotionalsGrid();
+    setInterval(() => rotateDevotionals(false), 12000);
+
+    const planFeDias = [
+      { dia: 1, titulo: 'El Amor de Dios', cita: 'Juan 3:16', reto: 'Lee Juan 3 y agradece a Dios por su amor incondicional.' },
+      { dia: 2, titulo: 'Perdón y Nueva Vida', cita: '2 Corintios 5:17', reto: 'Entrega a Jesús cualquier culpa pasada y recibe su perdón.' },
+      { dia: 3, titulo: 'Aprender a Orar', cita: 'Mateo 6:6', reto: 'Separa 5 minutos en silencio para hablar con Dios hoy.' },
+      { dia: 4, titulo: 'Escuchar Su Voz', cita: 'Salmos 119:105', reto: 'Lee un capítulo de Salmos o Proverbios antes de dormir.' },
+      { dia: 5, titulo: 'Vencer el Temor', cita: 'Isaías 41:10', reto: 'Declara en voz alta que Dios está contigo hoy.' },
+      { dia: 6, titulo: 'Caminar en Comunidad', cita: 'Hebreos 10:25', reto: 'Conéctate con otros creyentes o pide oración en el muro.' },
+      { dia: 7, titulo: 'Compartir Esperanza', cita: 'Marcos 16:15', reto: 'Envía un versículo de aliento por WhatsApp a un amigo.' }
+    ];
+
+    function togglePlanDia(dia) {
+      const saved = JSON.parse(localStorage.getItem('pulso_plan_7dias') || '{}');
+      saved[dia] = !saved[dia];
+      localStorage.setItem('pulso_plan_7dias', JSON.stringify(saved));
+      renderPlanFe();
+
+    let _prayerInterval = null;
+    let _prayerSecs = 0;
+    let _ambientCtx = null;
+    let _ambientGain = null;
+
+    function startPrayerTimer(mins) {
+      stopPrayerTimer(false);
+      _prayerSecs = mins * 60;
+      const disp = document.getElementById('prayerTimerDisplay');
+      const tick = () => {
+        const m = String(Math.floor(_prayerSecs / 60)).padStart(2, '0');
+        const s = String(_prayerSecs % 60).padStart(2, '0');
+        if (disp) disp.textContent = `${m}:${s}`;
+        if (_prayerSecs <= 0) {
+          stopPrayerTimer();
+          if (disp) disp.textContent = '🙏 Amén';
+          return;
+        }
+        _prayerSecs--;
+      };
+      tick();
+      _prayerInterval = setInterval(tick, 1000);
+    }
+
+    function stopPrayerTimer(resetDisplay = true) {
+      if (_prayerInterval) { clearInterval(_prayerInterval); _prayerInterval = null; }
+      if (resetDisplay) {
+        const disp = document.getElementById('prayerTimerDisplay');
+        if (disp) disp.textContent = '00:00';
+      }
+      if (_ambientCtx) toggleAmbientAudio();
+    }
+
+    function toggleAmbientAudio() {
+      const btn = document.getElementById('btnAmbientAudio');
+      if (_ambientCtx) {
+        try { _ambientCtx.close(); } catch (e) {}
+        _ambientCtx = null;
+        _ambientGain = null;
+        if (btn) btn.textContent = '🎵 Música Paz';
+        return;
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      _ambientCtx = new AudioCtx();
+      _ambientGain = _ambientCtx.createGain();
+      _ambientGain.gain.value = 0.04;
+      _ambientGain.connect(_ambientCtx.destination);
+      [261.63, 329.63, 392.00, 493.88].forEach((freq) => {
+        const osc = _ambientCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(_ambientGain);
+        osc.start();
+      });
+      if (btn) btn.textContent = '🔊 Pausar Música';
+    }
+    }
+
+    function renderPlanFe() {
+      const grid = document.getElementById('planFeGrid');
+      if (!grid) return;
+      const saved = JSON.parse(localStorage.getItem('pulso_plan_7dias') || '{}');
+      const doneCount = planFeDias.filter(d => saved[d.dia]).length;
+      const countEl = document.getElementById('planFeCount');
+      const barEl = document.getElementById('planFeBar');
+      if (countEl) countEl.textContent = `${doneCount} / 7 días`;
+      if (barEl) barEl.style.width = `${Math.round((doneCount / 7) * 100)}%`;
+
+      grid.innerHTML = planFeDias.map(d => {
+        const done = !!saved[d.dia];
+        return `
+          <div onclick="togglePlanDia(${d.dia})" class="cursor-pointer p-4 rounded-2xl border transition-all ${done ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider ${done ? 'text-emerald-400' : 'text-amber-400'}">Día ${d.dia} · ${d.cita}</span>
+              <span class="text-sm">${done ? '✅' : '⬜'}</span>
+            </div>
+            <h4 class="font-bold text-white text-sm mb-1">${d.titulo}</h4>
+            <p class="text-slate-400 text-xs leading-relaxed">${d.reto}</p>
+          </div>
+        `;
+      }).join('');
+    }
+    renderPlanFe();
+
+    let _prayerInterval = null;
+    let _prayerSecs = 0;
+    let _ambientCtx = null;
+    let _ambientGain = null;
+
+    function startPrayerTimer(mins) {
+      stopPrayerTimer(false);
+      _prayerSecs = mins * 60;
+      const disp = document.getElementById('prayerTimerDisplay');
+      const tick = () => {
+        const m = String(Math.floor(_prayerSecs / 60)).padStart(2, '0');
+        const s = String(_prayerSecs % 60).padStart(2, '0');
+        if (disp) disp.textContent = `${m}:${s}`;
+        if (_prayerSecs <= 0) {
+          stopPrayerTimer();
+          if (disp) disp.textContent = '🙏 Amén';
+          return;
+        }
+        _prayerSecs--;
+      };
+      tick();
+      _prayerInterval = setInterval(tick, 1000);
+    }
+
+    function stopPrayerTimer(resetDisplay = true) {
+      if (_prayerInterval) { clearInterval(_prayerInterval); _prayerInterval = null; }
+      if (resetDisplay) {
+        const disp = document.getElementById('prayerTimerDisplay');
+        if (disp) disp.textContent = '00:00';
+      }
+      if (_ambientCtx) toggleAmbientAudio();
+    }
+
+    function toggleAmbientAudio() {
+      const btn = document.getElementById('btnAmbientAudio');
+      if (_ambientCtx) {
+        try { _ambientCtx.close(); } catch (e) {}
+        _ambientCtx = null;
+        _ambientGain = null;
+        if (btn) btn.textContent = '🎵 Música Paz';
+        return;
+      }
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      _ambientCtx = new AudioCtx();
+      _ambientGain = _ambientCtx.createGain();
+      _ambientGain.gain.value = 0.04;
+      _ambientGain.connect(_ambientCtx.destination);
+      [261.63, 329.63, 392.00, 493.88].forEach((freq) => {
+        const osc = _ambientCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(_ambientGain);
+        osc.start();
+      });
+      if (btn) btn.textContent = '🔊 Pausar Música';
+    }
+
+    function usarGpsCiudad() {
+      const btn = document.getElementById('btnGpsCiudad');
+      const input = document.getElementById('ciudad');
+      if (!navigator.geolocation) {
+        alert('Tu navegador no soporta geolocalización GPS.');
+        return;
+      }
+      const prevText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '⏳...';
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const { latitude, longitude } = pos.coords;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=es`);
+            const data = await res.json();
+            const a = data.address || {};
+            const city = a.city || a.town || a.village || a.county || a.state || '';
+            const country = a.country || '';
+            input.value = [city, country].filter(Boolean).join(', ') || `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+          } catch (e) {
+            input.value = `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = prevText;
+          }
+        },
+        () => {
+          btn.disabled = false;
+          btn.innerHTML = prevText;
+          alert('No se pudo obtener tu ubicación. Verifica los permisos de GPS.');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    let _isSpeaking = false;
+    function toggleSpeakModal() {
+      if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no soporta lectura en voz alta.');
+        return;
+      }
+      const btn = document.getElementById('btnSpeakModal');
+      if (window.speechSynthesis.speaking || _isSpeaking) {
+        window.speechSynthesis.cancel();
+        _isSpeaking = false;
+        if (btn) btn.textContent = '🔊 Escuchar';
+        return;
+      }
+      const text = document.getElementById('devocionalContent')?.innerText || '';
+      if (!text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'es-CR';
+      utter.rate = 0.96;
+      utter.onend = () => {
+        _isSpeaking = false;
+        const b = document.getElementById('btnSpeakModal');
+        if (b) b.textContent = '🔊 Escuchar';
+      };
+      _isSpeaking = true;
+      if (btn) btn.textContent = '⏹️ Detener audio';
+      window.speechSynthesis.speak(utter);
+    }
+
+    function openDevotional(index) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      _isSpeaking = false;
+      const dev = devocionalesData[index];
+      const container = document.getElementById('devocionalContent');
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pr-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            ${dev.categoria}
+          </span>
+          <button type="button" id="btnSpeakModal" onclick="toggleSpeakModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">
+            🔊 Escuchar
+          </button>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${dev.titulo}</h3>
+        <blockquote class="italic text-amber-300 text-sm font-serif border-l-2 border-amber-500 pl-4 py-1">
+          ${dev.versiculo}
+        </blockquote>
+        <div class="text-slate-300 text-sm sm:text-base leading-relaxed space-y-4">
+          ${dev.texto}
+        </div>
+      `;
+      document.getElementById('modalDevocional').classList.remove('hidden');
+    }
+
+    function openRandomWord() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      _isSpeaking = false;
+      const p = promesasData[Math.floor(Math.random() * promesasData.length)];
+      const container = document.getElementById('devocionalContent');
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pr-8">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            🕊️ Palabra para Hoy · ${p.etiqueta}
+          </span>
+          <button type="button" id="btnSpeakModal" onclick="toggleSpeakModal()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 cursor-pointer">
+            🔊 Escuchar
+          </button>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">${p.cita}</h3>
+        <blockquote class="italic text-amber-200 text-lg font-serif border-l-2 border-amber-500 pl-4 py-2 leading-relaxed">
+          «${p.texto}»
+        </blockquote>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://wa.me/?text=${encodeURIComponent('🕊️ *Palabra para Hoy*\n«' + p.texto + '» (' + p.cita + ')\n\n👉 https://pulsodefe.org/promesas')}" target="_blank" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            📲 Compartir por WhatsApp
+          </a>
+          <button type="button" onclick="openRandomWord()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer">
+            ↻ Otra Palabra
+          </button>
+        </div>
+      `;
+      document.getElementById('modalDevocional').classList.remove('hidden');
+    }
+
+    function closeDevotional() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      _isSpeaking = false;
+      document.getElementById('modalDevocional').classList.add('hidden');
+    }
+
+    // FORMULARIO DE ORACIÓN Y WHATSAPP
+    const prayerForm = document.getElementById('prayerForm');
+    const btnSendWhatsApp = document.getElementById('btnSendWhatsApp');
+    const prayerSuccessMsg = document.getElementById('prayerSuccessMsg');
+
+    function buildMessage() {
+      const nombre = document.getElementById('nombre').value.trim() || 'Un hermano/a en la fe';
+      const ciudad = document.getElementById('ciudad').value.trim() || 'No especificada';
+      const motivo = document.getElementById('motivo').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      return `*Petición de Oración - Pulso de Fe*\n\n` +
+             `*Nombre:* ${nombre}\n` +
+             `*Ubicación:* ${ciudad}\n` +
+             `*Motivo:* ${motivo}\n\n` +
+             `*Mensaje:* ${mensaje}`;
+    }
+
+    let ministryWhatsapp = '';
+    fetch(`${apiBase}/config`)
+      .then((r) => r.json())
+      .then((cfg) => {
+        if (cfg && cfg.whatsappNumber) {
+          ministryWhatsapp = cfg.whatsappNumber;
+        }
+        if (cfg && cfg.bannerActive && cfg.bannerText) {
+          const b = document.getElementById('liveSiteBanner');
+          const bt = document.getElementById('liveSiteBannerText');
+          if (b && bt) {
+            bt.textContent = cfg.bannerText;
+            b.classList.remove('hidden');
+          }
+        }
+        if (cfg && cfg.liveActive && cfg.liveUrl) {
+          const sec = document.getElementById('liveStreamSection');
+          const titleEl = document.getElementById('liveStreamTitle');
+          const linkEl = document.getElementById('liveStreamLink');
+          const embedBox = document.getElementById('liveStreamEmbedBox');
+          const iframeEl = document.getElementById('liveStreamIframe');
+          if (sec && titleEl && linkEl) {
+            titleEl.textContent = cfg.liveTitle || 'Transmisión en Vivo — Pulso de Fe';
+            linkEl.href = cfg.liveUrl;
+            const ytMatch = cfg.liveUrl.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (ytMatch && embedBox && iframeEl) {
+              iframeEl.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytMatch[1])}?rel=0`;
+              embedBox.classList.remove('hidden');
+            }
+            sec.classList.remove('hidden');
+          }
+        }
+      })
+      .catch(() => {});
+
+    function whatsappUrl(text) {
+      const encoded = encodeURIComponent(text);
+      return ministryWhatsapp ? `https://wa.me/${ministryWhatsapp}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    async function guardarOracion(canal) {
+      const nombre = document.getElementById('nombre').value.trim() || 'Un hermano/a en la fe';
+      const ciudad = document.getElementById('ciudad').value.trim();
+      const motivo = document.getElementById('motivo').value;
+      const mensaje = document.getElementById('mensaje').value.trim();
+      const publicaEl = document.getElementById('oracionPublica');
+      const publica = Boolean(publicaEl && publicaEl.checked);
+      if (!mensaje) return false;
+      try {
+        const resp = await fetch(`${apiBase}/oracion`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, ciudad, motivo, mensaje, tipo: 'peticion', canal, publica })
+        });
+        const data = await resp.json().catch(() => null);
+        const alientoBox = document.getElementById('prayerAiAliento');
+        if (alientoBox && data && data.aliento) {
+          alientoBox.textContent = data.aliento;
+          alientoBox.classList.remove('hidden');
+        }
+        if (publica && typeof cargarMuroOracion === 'function') {
+          cargarMuroOracion();
+        }
+      } catch (err) {
+        // Silencioso para no bloquear la experiencia si está offline
+      }
+      return true;
+    }
+
+    btnSendWhatsApp.addEventListener('click', async () => {
+      const mensaje = document.getElementById('mensaje').value.trim();
+      if (!mensaje) {
+        alert('Por favor escribe tu motivo de oración antes de enviar.');
+        document.getElementById('mensaje').focus();
+        return;
+      }
+      await guardarOracion('whatsapp');
+      window.open(whatsappUrl(buildMessage()), '_blank');
+      prayerSuccessMsg.classList.remove('hidden');
+    });
+
+    prayerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await guardarOracion('web');
+      prayerSuccessMsg.classList.remove('hidden');
+      prayerForm.reset();
+      prayerSuccessMsg.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Generador de Tarjetas Bíblicas PNG (1080x1920 para Estados de WhatsApp / Instagram)
+    function generarTarjetaVersiculo(texto, cita, subtitulo = 'VERSÍCULO DEL DÍA') {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const ctx = c.getContext('2d');
+
+      // Fondo degradado profundo
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bg.addColorStop(0, '#020617');
+      bg.addColorStop(0.5, '#0f172a');
+      bg.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Halo de luz cálida superior
+      const glow = ctx.createRadialGradient(540, 520, 40, 540, 520, 620);
+      glow.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+      glow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Marco dorado sutil
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(72, 72, 936, 1776);
+
+      // Etiqueta superior
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(subtitulo).toUpperCase(), 540, 260);
+
+      // Línea divisoria
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(420, 300);
+      ctx.lineTo(660, 300);
+      ctx.stroke();
+
+      // Texto del versículo con ajuste de líneas
+      const limpio = '«' + String(texto).replace(/^[«"]|[»"]$/g, '').trim() + '»';
+      ctx.fillStyle = '#f8fafc';
+      const fontSize = limpio.length > 210 ? 40 : (limpio.length > 130 ? 46 : 54);
+      ctx.font = `italic 600 ${fontSize}px Georgia, serif`;
+      const maxW = 760;
+      const lineH = Math.round(fontSize * 1.48);
+      const words = limpio.split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+
+      const blockH = lines.length * lineH;
+      let y = Math.max(460, Math.round(920 - blockH / 2));
+      for (const l of lines) {
+        ctx.fillText(l, 540, y);
+        y += lineH;
+      }
+
+      // Cita bíblica
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 38px Inter, system-ui, sans-serif';
+      ctx.fillText('— ' + cita + ' —', 540, y + 80);
+
+      // Pie de marca
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 28px Inter, system-ui, sans-serif';
+      ctx.fillText('PULSO DE FE · EVANGELISTA SANTIAGO DELGADO', 540, 1690);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 24px Inter, system-ui, sans-serif';
+      const shareHost = window.location.host + (window.location.pathname.startsWith('/evangelista') ? '/evangelista' : '');
+      ctx.fillText(shareHost, 540, 1740);
+
+      c.toBlob(async blob => {
+        if (!blob) return;
+        const filename = 'hay-esperanza-' + String(cita).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: cita, text: limpio });
+            return;
+          } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }, 'image/png');
+    }
+
+    const btnDownloadCard = document.getElementById('btnDownloadCard');
+    if (btnDownloadCard) {
+      btnDownloadCard.addEventListener('click', () => {
+        const texto = document.getElementById('dailyVerseText').textContent;
+        const cita = document.getElementById('dailyVerseRef').textContent;
+        generarTarjetaVersiculo(texto, cita, 'VERSÍCULO DEL DÍA');
+      });
+    }
+
+    // Compartir página nativamente
+    function compartirPagina() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Pulso de Fe | Conoce a Jesús',
+          text: 'Descubre el mensaje de esperanza, promesas bíblicas y el amor de Dios.',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('¡Enlace copiado al portapapeles para compartir!');
+        });
+      }
+    }
+
+    // GENERADOR DE MÚSICA AMBIENTAL SUAVE CON WEB AUDIO API
+    // (Crea acordes suaves y meditativos en tonos de Re Mayor y Sol sin necesidad de archivos externos)
+    let audioCtx = null;
+    let isPlaying = false;
+    let intervalId = null;
+
+    const ambientBtn = document.getElementById('ambientAudioBtn');
+    const audioStatusText = document.getElementById('audioStatusText');
+
+    function playChord() {
+      if (!audioCtx || !isPlaying) return;
+      const chordFrequencies = [
+        [293.66, 369.99, 440.00, 587.33], // D Mayor armónico
+        [220.00, 277.18, 329.63, 440.00], // A Mayor
+        [196.00, 246.94, 293.66, 392.00], // G Mayor
+        [164.81, 246.94, 329.63, 392.00]  // E menor
+      ];
+      const randomChord = chordFrequencies[Math.floor(Math.random() * chordFrequencies.length)];
+
+      randomChord.forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        // Ataque y decaimiento suave (pad celestial)
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.025, now + 2.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 8);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 8.5);
+      });
+    }
+
+    ambientBtn.addEventListener('click', () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (!isPlaying) {
+        isPlaying = true;
+        audioStatusText.textContent = 'Música activa ♫';
+        ambientBtn.classList.add('bg-amber-500/20', 'border-amber-500/40', 'text-amber-300');
+        playChord();
+        intervalId = setInterval(playChord, 6500);
+      } else {
+        isPlaying = false;
+        clearInterval(intervalId);
+        audioStatusText.textContent = 'Música de Paz';
+        ambientBtn.classList.remove('bg-amber-500/20', 'border-amber-500/40', 'text-amber-300');
+      }
+    });
+
+    // VERSÍCULO DEL DÍA (actualización diaria automática + selector de versión bíblica)
+    const versiculosDiarios = [
+      {
+        cita: 'Salmos 23:1-2',
+        versiones: {
+          RVR1960: 'Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará.',
+          NVI: 'El Señor es mi pastor, nada me falta; en verdes pastos me hace descansar. Junto a tranquilas aguas me conduce.',
+          TLA: 'Tú, mi Dios, eres mi pastor; contigo nada me falta. Me haces descansar en verdes prados y me llevas a arroyos de aguas tranquilas.'
+        },
+        reflexion: 'Hoy puedes descansar sabiendo que Dios cuida cada detalle de tu camino. No caminas a la deriva: tienes un Pastor que te guía con amor.'
+      },
+      {
+        cita: 'Filipenses 4:13',
+        versiones: {
+          RVR1960: 'Todo lo puedo en Cristo que me fortalece.',
+          NVI: 'Todo lo puedo en Cristo que me fortalece.',
+          TLA: 'Cristo me da fuerzas para enfrentarme a toda clase de situaciones.'
+        },
+        reflexion: 'Tus fuerzas humanas tienen un límite, pero la gracia de Cristo en ti es inagotable. Enfrenta este día apoyado en Su poder y no en el tuyo.'
+      },
+      {
+        cita: 'Jeremías 29:11',
+        versiones: {
+          RVR1960: 'Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.',
+          NVI: 'Porque yo sé muy bien los planes que tengo para ustedes —afirma el Señor—, planes de bienestar y no de calamidad, a fin de darles un futuro y una esperanza.',
+          TLA: 'Yo sé los planes que tengo para ustedes, planes para su bienestar y no para su mal, a fin de darles un futuro lleno de esperanza. Yo, el Señor, lo afirmo.'
+        },
+        reflexion: 'Aun cuando no entiendas el presente, Dios ya está tejiendo un futuro lleno de propósito y paz para tu vida.'
+      },
+      {
+        cita: 'Josué 1:9',
+        versiones: {
+          RVR1960: 'Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.',
+          NVI: 'Ya te lo he ordenado: ¡Sé fuerte y valiente! ¡No tengas miedo ni te desanimes! Porque el Señor tu Dios te acompañará dondequiera que vayas.',
+          TLA: 'Yo te pido que seas fuerte y valiente, que no te desanimes ni tengas miedo, porque yo soy tu Dios, y te ayudaré por dondequiera que vayas.'
+        },
+        reflexion: 'La valentía del creyente no nace de la ausencia de problemas, sino de la certeza de que Dios camina a su lado en todo momento.'
+      },
+      {
+        cita: 'Mateo 11:28',
+        versiones: {
+          RVR1960: 'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.',
+          NVI: 'Vengan a mí todos ustedes que están cansados y agobiados, y yo les daré descanso.',
+          TLA: 'Si ustedes están cansados de tanto trabajar y llevan una carga muy pesada, vengan a mí y yo los haré descansar.'
+        },
+        reflexion: 'No tienes que seguir cargando solo el peso de tus preocupaciones. Jesús te invita hoy a entregarle tus cargas y recibir Su descanso.'
+      },
+      {
+        cita: 'Romanos 5:8',
+        versiones: {
+          RVR1960: 'Mas Dios muestra su amor para con nosotros, en que siendo aún pecadores, Cristo murió por nosotros.',
+          NVI: 'Pero Dios demuestra su amor por nosotros en esto: en que cuando todavía éramos pecadores, Cristo murió por nosotros.',
+          TLA: 'Pero Dios nos demostró su gran amor al enviar a Jesucristo a morir por nosotros, a pesar de que todavía éramos pecadores.'
+        },
+        reflexion: 'El amor de Dios no espera a que seas perfecto para abrazarte; Él te amó primero y pagó el precio completo por tu salvación.'
+      },
+      {
+        cita: 'Proverbios 3:5-6',
+        versiones: {
+          RVR1960: 'Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.',
+          NVI: 'Confía en el Señor de todo corazón, y no en tu propia inteligencia. Reconócelo en todos tus caminos, y él allanará tus sendas.',
+          TLA: 'Confía de todo corazón en el Señor y no en tu propia inteligencia. Ten presente al Señor en todo lo que hagas, y él te llevará por el camino recto.'
+        },
+        reflexion: 'Entregar el control a Dios es el paso más sabio que puedes dar hoy. Cuando lo pones en primer lugar, Él aclara cada decisión.'
+      },
+      {
+        cita: 'Filipenses 4:6',
+        versiones: {
+          RVR1960: 'Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.',
+          NVI: 'No se inquieten por nada; más bien, en toda ocasión, con oración y ruego, presenten sus peticiones a Dios y denle gracias.',
+          TLA: 'No se preocupen por nada. Más bien, oren y pídanle a Dios todo lo que necesiten, y sean agradecidos.'
+        },
+        reflexion: 'Cambia hoy la ansiedad por oración y gratitud. Hablar con tu Padre Celestial abre la puerta a una paz que supera todo entendimiento.'
+      },
+      {
+        cita: 'Salmos 27:1',
+        versiones: {
+          RVR1960: 'Jehová es mi luz y mi salvación; ¿de quién temeré? Jehová es la fortaleza de mi vida; ¿de quién he de atemorizarme?',
+          NVI: 'El Señor es mi luz y mi salvación; ¿a quién temeré? El Señor es el baluarte de mi vida; ¿quién podrá amedrentarme?',
+          TLA: 'Tú, Señor, eres mi luz y mi salvación, ¿a quién habré de temerle? Tú eres quien protege mi vida, ¡nadie me infunde temor!'
+        },
+        reflexion: 'Ninguna oscuridad puede prevalecer cuando la luz de Dios alumbra tu corazón. Camina hoy con confianza y sin temor.'
+      },
+      {
+        cita: 'Isaías 40:31',
+        versiones: {
+          RVR1960: 'Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.',
+          NVI: 'Pero los que confían en el Señor renovarán sus fuerzas; volarán como las águilas: correrán y no se fatigarán, caminarán y no se cansarán.',
+          TLA: 'Pero los que confían en el Señor siempre tendrán nuevas fuerzas. Podrán volar como las águilas, podrán caminar sin cansarse y correr sin fatigarse.'
+        },
+        reflexion: 'Esperar en Dios no es perder el tiempo, es renovar el alma. Si te sientes agotado, detente un momento en Su presencia.'
+      },
+      {
+        cita: 'Juan 14:27',
+        versiones: {
+          RVR1960: 'La paz os dejo, mi paz os doy; yo no os la doy como el mundo la da. No se turbe vuestro corazón, ni tenga miedo.',
+          NVI: 'La paz les dejo; mi paz les doy. Yo no se la doy a ustedes como la da el mundo. No se angustien ni se acobarden.',
+          TLA: 'Les doy la paz. Pero no una paz como la que se desea en el mundo, sino mi propia paz. Así que no se preocupen ni tengan miedo.'
+        },
+        reflexion: 'La paz del mundo depende de que todo salga bien; la paz de Jesús permanece firme incluso en medio de la tormenta.'
+      },
+      {
+        cita: 'Romanos 8:28',
+        versiones: {
+          RVR1960: 'Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados.',
+          NVI: 'Ahora bien, sabemos que Dios dispone todas las cosas para el bien de quienes lo aman, los que han sido llamados de acuerdo con su propósito.',
+          TLA: 'Sabemos que Dios va preparando todo para el bien de los que lo aman, es decir, de los que él ha llamado de acuerdo con su plan.'
+        },
+        reflexion: 'Dios tiene el poder de transformar incluso las situaciones más difíciles en escalones para tu crecimiento y bendición.'
+      },
+      {
+        cita: '1 Pedro 5:7',
+        versiones: {
+          RVR1960: 'Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.',
+          NVI: 'Depositen en él toda ansiedad, porque él cuida de ustedes.',
+          TLA: 'Pongan todas sus preocupaciones y ansiedades en las manos de Dios, porque él cuida de ustedes.'
+        },
+        reflexion: 'No fuiste diseñado para vivir bajo el peso constante de la angustia. Suelta hoy tus temores en las manos de quien más te ama.'
+      },
+      {
+        cita: 'Lamentaciones 3:22-23',
+        versiones: {
+          RVR1960: 'Por la misericordia de Jehová no hemos sido consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.',
+          NVI: 'El gran amor del Señor nunca se acaba, y su compasión jamás se agota. Cada mañana se renuevan sus bondades; ¡muy grande es su fidelidad!',
+          TLA: 'El amor del Señor no tiene fin, ni se han agotado sus bondades. Cada mañana se renuevan; ¡qué grande es su fidelidad!'
+        },
+        reflexion: 'Cada amanecer es una prueba viva de que Dios te da una nueva oportunidad. Su fidelidad no se agota nunca.'
+      },
+      {
+        cita: 'Salmos 119:105',
+        versiones: {
+          RVR1960: 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.',
+          NVI: 'Tu palabra es una lámpara a mis pies; es una luz en mi sendero.',
+          TLA: 'Tu palabra es como una lámpara que alumbra mi camino.'
+        },
+        reflexion: 'La Biblia no es un libro antiguo sin vida, sino la guía clara que ilumina el siguiente paso que debes dar hoy.'
+      },
+      {
+        cita: 'Juan 3:16',
+        versiones: {
+          RVR1960: 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.',
+          NVI: 'Porque tanto amó Dios al mundo, que dio a su Hijo unigénito, para que todo el que cree en él no se pierda, sino que tenga vida eterna.',
+          TLA: 'Dios amó tanto a la gente de este mundo, que me entregó a mí, que soy su único Hijo, para que todo el que crea en mí no muera, sino que tenga vida eterna.'
+        },
+        reflexion: 'Este es el corazón del Evangelio: un amor tan grande que dio lo más valioso para regalarte vida eterna y reconciliación.'
+      },
+      {
+        cita: 'Isaías 41:10',
+        versiones: {
+          RVR1960: 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+          NVI: 'Así que no temas, porque yo estoy contigo; no te angusties, porque yo soy tu Dios. Te fortaleceré y te ayudaré; te sostendré con mi diestra victoriosa.',
+          TLA: 'No tengas miedo, pues yo estoy contigo; no temas, pues yo soy tu Dios. Yo te doy fuerzas, yo te ayudo, yo te sostengo con mi mano victoriosa.'
+        },
+        reflexion: 'Cuando sientas que te faltan las fuerzas, recuerda esta promesa triple: Dios está contigo, te fortalece y te sostiene.'
+      },
+      {
+        cita: 'Mateo 6:33',
+        versiones: {
+          RVR1960: 'Buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.',
+          NVI: 'Más bien, busquen primeramente el reino de Dios y su justicia, y todas estas cosas les serán añadidas.',
+          TLA: 'Por lo tanto, pongan toda su atención en el reino de los cielos y en hacer lo que es justo ante Dios, y recibirán también todas estas cosas.'
+        },
+        reflexion: 'Cuando pones tu relación con Dios por encima de tus preocupaciones materiales, Él se encarga de proveer lo que necesitas.'
+      },
+      {
+        cita: '2 Corintios 5:17',
+        versiones: {
+          RVR1960: 'De modo que si alguno está en Cristo, nueva criatura es; las cosas viejas pasaron; he aquí todas son hechas nuevas.',
+          NVI: 'Por lo tanto, si alguno está en Cristo, es una nueva creación. ¡Lo viejo ha pasado, ha llegado ya lo nuevo!',
+          TLA: 'Ahora que estamos unidos a Cristo, somos una nueva creación. Dios ya no tiene en cuenta nuestra antigua manera de vivir, sino que nos ha hecho comenzar una vida nueva.'
+        },
+        reflexion: 'Tu pasado no define tu futuro en Jesús. En Él recibes un corazón nuevo, perdón completo y una historia redimida.'
+      },
+      {
+        cita: 'Salmos 46:1',
+        versiones: {
+          RVR1960: 'Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.',
+          NVI: 'Dios es nuestro amparo y nuestra fortaleza, nuestra ayuda segura en momentos de angustia.',
+          TLA: 'Dios es nuestro refugio y nuestra fuerza; siempre está dispuesto a ayudarnos en los momentos difíciles.'
+        },
+        reflexion: 'No importa cuán repentina sea la dificultad, Dios nunca llega tarde. Él es refugio seguro en cualquier momento de necesidad.'
+      },
+      {
+        cita: 'Jeremías 33:3',
+        versiones: {
+          RVR1960: 'Clama a mí, y yo te responderé, y te enseñaré cosas grandes y ocultas que tú no conoces.',
+          NVI: 'Clama a mí y te responderé, y te daré a conocer cosas grandes y ocultas que tú no sabes.',
+          TLA: 'Si me llamas, te responderé, y te mostraré cosas grandes y maravillosas que tú no conoces.'
+        },
+        reflexion: 'La oración te conecta con la sabiduría infinita de Dios. Háblale con sinceridad hoy y prepárate para ver Su respuesta.'
+      },
+      {
+        cita: 'Salmos 37:5',
+        versiones: {
+          RVR1960: 'Encomienda a Jehová tu camino, y confía en él; y él hará.',
+          NVI: 'Encomienda al Señor tu camino; confía en él, y él actuará.',
+          TLA: 'Pon tu vida en las manos del Señor; confía en él, y él vendrá en tu ayuda.'
+        },
+        reflexion: 'Descansa haciendo tu parte con integridad y deja en las manos de Dios los resultados que no puedes controlar.'
+      },
+      {
+        cita: 'Efesios 2:8-9',
+        versiones: {
+          RVR1960: 'Porque por gracia sois salvos por medio de la fe; y esto no de vosotros, pues es don de Dios; no por obras, para que nadie se gloríe.',
+          NVI: 'Porque por gracia ustedes han sido salvados mediante la fe; esto no procede de ustedes, sino que es el regalo de Dios, no por obras, para que nadie se jacte.',
+          TLA: 'Ustedes han sido salvados porque aceptaron el amor de Dios. Ninguno de ustedes se ganó la salvación, sino que Dios se la regaló.'
+        },
+        reflexion: 'La salvación no se compra ni se gana con méritos propios; es un regalo inmerecido que se recibe con fe y gratitud.'
+      },
+      {
+        cita: 'Juan 10:10',
+        versiones: {
+          RVR1960: 'El ladrón no viene sino para hurtar y matar y destruir; yo he venido para que tengan vida, y para que la tengan en abundancia.',
+          NVI: 'El ladrón no viene más que a robar, matar y destruir; yo he venido para que tengan vida, y la tengan en abundancia.',
+          TLA: 'El ladrón viene sólo para robar, matar y destruir; pero yo he venido para que todos ustedes tengan vida, y para que la vivan plenamente.'
+        },
+        reflexion: 'Jesús no vino a quitarte la alegría, sino a devolverte el verdadero sentido de vivir con plenitud, paz y propósito.'
+      },
+      {
+        cita: 'Salmos 34:18',
+        versiones: {
+          RVR1960: 'Cercano está Jehová a los quebrantados de corazón; y salva a los contritos de espíritu.',
+          NVI: 'El Señor está cerca de los quebrantados de corazón, y salva a los de espíritu abatido.',
+          TLA: 'El Señor siempre está cerca para salvar a los que no tienen ánimo ni esperanza.'
+        },
+        reflexion: 'Si hoy atraviesas dolor o tristeza, no estás lejos de Dios; al contrario, Su presencia está más cerca que nunca para consolarte.'
+      },
+      {
+        cita: '1 Juan 1:9',
+        versiones: {
+          RVR1960: 'Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
+          NVI: 'Si confesamos nuestros pecados, Dios, que es fiel y justo, nos los perdonará y nos limpiará de toda maldad.',
+          TLA: 'Pero si reconocemos ante Dios que hemos pecado, podemos estar seguros de que él, que es justo, nos perdonará y nos limpiará de toda maldad.'
+        },
+        reflexion: 'No escondas tus errores por vergüenza. Acércate a Dios con sinceridad y experimenta la libertad de Su perdón.'
+      },
+      {
+        cita: 'Mateo 18:20',
+        versiones: {
+          RVR1960: 'Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos.',
+          NVI: 'Porque donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos.',
+          TLA: 'Porque donde dos o tres se reúnen porque son míos, allí estoy yo con ellos.'
+        },
+        reflexion: 'La fe también se fortalece en comunidad. Comparte hoy una palabra de aliento o una oración con alguien cercano.'
+      },
+      {
+        cita: '1 Tesalonicenses 5:16-18',
+        versiones: {
+          RVR1960: 'Estad siempre gozosos. Orad sin cesar. Dad gracias en todo, porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.',
+          NVI: 'Estén siempre alegres, oren sin cesar, den gracias a Dios en toda situación, porque esta es su voluntad para ustedes en Cristo Jesús.',
+          TLA: 'Estén siempre contentos. Oren en todo momento. Den gracias a Dios en cualquier situación, porque esto es lo que Dios espera de ustedes como seguidores de Cristo Jesús.'
+        },
+        reflexion: 'Un corazón agradecido transforma la manera en que ves el día. Encuentra hoy motivos para darle gracias a Dios.'
+      },
+      {
+        cita: 'Números 6:24-25',
+        versiones: {
+          RVR1960: 'Jehová te bendiga, y te guarde; Jehová haga resplandecer su rostro sobre ti, y tenga de ti misericordia.',
+          NVI: 'El Señor te bendiga y te guarde; el Señor te mire con agrado y te extienda su amor.',
+          TLA: 'Que el Señor te bendiga y te proteja; que el Señor te mire con agrado y te muestre su bondad.'
+        },
+        reflexion: 'Recibe hoy la bendición y el cuidado de Dios sobre tu vida y tu familia. Su favor te acompaña en cada paso.'
+      },
+      {
+        cita: 'Juan 14:6',
+        versiones: {
+          RVR1960: 'Jesús le dijo: Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.',
+          NVI: '—Yo soy el camino, la verdad y la vida —le contestó Jesús—. Nadie llega al Padre sino por mí.',
+          TLA: 'Jesús le dijo: —Yo soy el camino, la verdad y la vida. Sin mí, nadie puede llegar a Dios el Padre.'
+        },
+        reflexion: 'En un mundo lleno de dudas, Jesús es la respuesta clara y el puente directo hacia el corazón del Padre.'
+      },
+      {
+        cita: 'Apocalipsis 3:20',
+        versiones: {
+          RVR1960: 'He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo.',
+          NVI: 'Mira que estoy a la puerta y llamo. Si alguno oye mi voz y abre la puerta, entraré, y cenaré con él, y él conmigo.',
+          TLA: 'Mira, yo estoy llamando a la puerta. Si alguien oye mi voz y abre la puerta, entraré en su casa y cenaremos juntos.'
+        },
+        reflexion: 'Jesús respeta tu libertad y toca suavemente la puerta de tu corazón. Hoy es un buen día para abrirle y caminar con Él.'
+      },
+      {
+        cita: 'Salmos 91:1-2',
+        versiones: {
+          RVR1960: 'El que habita al abrigo del Altísimo morará bajo la sombra del Omnipotente. Diré yo a Jehová: Esperanza mía, y castillo mío; mi Dios, en quien confiaré.',
+          NVI: 'El que habita al abrigo del Altísimo se acoge a la sombra del Todopoderoso. Yo le digo al Señor: «Tú eres mi refugio, mi fortaleza, el Dios en quien confío».',
+          TLA: 'Vivir bajo el cuidado del Dios altísimo es estar bajo la protección del Dios todopoderoso. Yo le digo al Señor: «Tú eres mi refugio y mi protección; ¡tú eres mi Dios y en ti confío!».'
+        },
+        reflexion: 'No hay lugar más seguro en este mundo que permanecer cerca de Dios. En Él encuentras refugio frente a cualquier tormenta.'
+      },
+      {
+        cita: 'Romanos 8:31',
+        versiones: {
+          RVR1960: '¿Qué, pues, diremos a esto? Si Dios es por nosotros, ¿quién contra nosotros?',
+          NVI: '¿Qué diremos frente a esto? Si Dios está de nuestra parte, ¿quién puede estar en contra nuestra?',
+          TLA: '¿Qué más podemos decir? Que si Dios está a nuestro favor, nadie podrá estar en contra de nosotros.'
+        },
+        reflexion: 'Cuando Dios camina a tu lado, ningún obstáculo tiene la última palabra sobre tu vida.'
+      },
+      {
+        cita: 'Isaías 43:2',
+        versiones: {
+          RVR1960: 'Cuando pases por las aguas, yo estaré contigo; y si por los ríos, no te anegarán. Cuando pases por el fuego, no te quemarás, ni la llama arderá en ti.',
+          NVI: 'Cuando cruces las aguas, yo estaré contigo; cuando cruces los ríos, no te cubrirán sus aguas; cuando camines por el fuego, no te quemarás ni te abrasarán las llamas.',
+          TLA: 'Cuando cruces los ríos, yo estaré contigo y no dejaré que te ahogues; cuando camines por el fuego, no te quemarás ni te harán daño las llamas.'
+        },
+        reflexion: 'Dios no siempre quita el río o el fuego, pero promete atravesarlo contigo sin soltar tu mano.'
+      },
+      {
+        cita: 'Salmos 121:1-2',
+        versiones: {
+          RVR1960: 'Alzaré mis ojos a los montes; ¿de dónde vendrá mi socorro? Mi socorro viene de Jehová, que hizo los cielos y la tierra.',
+          NVI: 'A las montañas levanto mis ojos; ¿de dónde ha de venir mi ayuda? Mi ayuda proviene del Señor, creador del cielo y de la tierra.',
+          TLA: 'Levanto la vista hacia las montañas; ¿de dónde vendrá mi ayuda? Mi ayuda viene del Señor, creador del cielo y de la tierra.'
+        },
+        reflexion: 'Cuando mires tus problemas, recuerda levantar la mirada aún más alto: el Creador del universo es quien te socorre.'
+      },
+      {
+        cita: '2 Timoteo 1:7',
+        versiones: {
+          RVR1960: 'Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.',
+          NVI: 'Pues Dios no nos ha dado un espíritu de timidez, sino de poder, de amor y de dominio propio.',
+          TLA: 'Pues Dios no nos ha dado un espíritu de miedo y timidez, sino de poder, amor y autocontrol.'
+        },
+        reflexion: 'El temor no viene de Dios. Él pone en tu interior valentía, paz y claridad para avanzar hoy.'
+      },
+      {
+        cita: 'Salmos 55:22',
+        versiones: {
+          RVR1960: 'Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo.',
+          NVI: 'Encomienda al Señor tus afanes, y él te sostendrá; no permitirá que el justo caiga y quede abatido para siempre.',
+          TLA: 'Pon todas tus preocupaciones en las manos del Señor, y él te sostendrá; nunca dejará que el justo quede derrotado.'
+        },
+        reflexion: 'No fuiste diseñado para cargar solo el peso de la ansiedad. Entrégaselo hoy a Dios y deja que Él te sostenga.'
+      },
+      {
+        cita: 'Juan 8:12',
+        versiones: {
+          RVR1960: 'Otra vez Jesús les habló, diciendo: Yo soy la luz del mundo; el que me sigue, no andará en tinieblas, sino que tendrá la luz de la vida.',
+          NVI: 'Una vez más Jesús se dirigió a la gente, y les dijo: —Yo soy la luz del mundo. El que me sigue no andará en tinieblas, sino que tendrá la luz de la vida.',
+          TLA: 'Jesús volvió a hablarles a todos y les dijo: —Yo soy la luz del mundo. Si ustedes me siguen, no tendrán que andar en la oscuridad, porque tendrán la luz que da vida.'
+        },
+        reflexion: 'Donde entra Jesús, la oscuridad retrocede. Su palabra ilumina cada paso que necesitas dar hoy.'
+      },
+      {
+        cita: 'Salmos 103:2-3',
+        versiones: {
+          RVR1960: 'Bendice, alma mía, a Jehová, y no olvides ninguno de sus beneficios. Él es quien perdona todas tus iniquidades, el que sana todas tus dolencias.',
+          NVI: 'Alaba, alma mía, al Señor, y no olvides ninguno de sus beneficios. Él perdona todos tus pecados y sana todas tus dolencias.',
+          TLA: 'Con todas las fuerzas de mi ser alabaré al Señor y nunca olvidaré todo lo bueno que él me hace: él me perdona todos mis pecados y me sana de todas mis enfermedades.'
+        },
+        reflexion: 'Agradecer por las bendiciones de Dios renueva el alma y nos recuerda Su fidelidad en todo tiempo.'
+      },
+      {
+        cita: 'Romanos 10:9',
+        versiones: {
+          RVR1960: 'Que si confesares con tu boca que Jesús es el Señor, y creyeres en tu corazón que Dios le levantó de los muertos, serás salvo.',
+          NVI: 'Que si confiesas con tu boca que Jesús es el Señor, y crees en tu corazón que Dios lo levantó de entre los muertos, serás salvo.',
+          TLA: 'Pues si tú dices con tu boca que Jesús es el Señor, y crees en tu corazón que Dios lo resucitó, entonces serás salvo.'
+        },
+        reflexion: 'La salvación es un regalo maravilloso al alcance de tu fe: creer de corazón y confesar a Jesús como Señor.'
+      },
+      {
+        cita: 'Proverbios 16:3',
+        versiones: {
+          RVR1960: 'Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.',
+          NVI: 'Pon en manos del Señor todas tus obras, y tus proyectos se cumplirán.',
+          TLA: 'Pon todo lo que hagas en manos del Señor, y tus planes tendrán éxito.'
+        },
+        reflexion: 'Antes de iniciar tus tareas del día, preséntalas delante de Dios y confía en Su dirección.'
+      },
+      {
+        cita: 'Salmos 30:5',
+        versiones: {
+          RVR1960: 'Porque un momento será su ira, pero su favor dura toda la vida. Por la noche durará el lloro, y a la mañana vendrá la alegría.',
+          NVI: 'Su enojo dura un instante, pero su bondad toda la vida; si por la noche hay llanto, por la mañana habrá gritos de alegría.',
+          TLA: 'Su enojo dura un momento, pero su bondad dura toda la vida. Tal vez lloremos por la noche, pero en la mañana volveremos a reír.'
+        },
+        reflexion: 'Ninguna noche es eterna cuando Dios está contigo. Después del llanto, Su luz trae un nuevo amanecer.'
+      },
+      {
+        cita: 'Isaías 26:3',
+        versiones: {
+          RVR1960: 'Tú guardarás en completa paz a aquel cuyo pensamiento en ti persevera; porque en ti ha confiado.',
+          NVI: 'Al de carácter firme lo guardarás en perfecta paz, porque en ti confía.',
+          TLA: 'Tú das paz perfecta a los que mantienen su propósito firme y ponen su confianza en ti.'
+        },
+        reflexion: 'La paz profunda nace de mantener la mente enfocada en Dios y no en el ruido de las preocupaciones.'
+      },
+      {
+        cita: 'Mateo 7:7',
+        versiones: {
+          RVR1960: 'Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.',
+          NVI: 'Pidan, y se les dará; busquen, y encontrarán; llamen, y se les abrirá.',
+          TLA: 'Pidan, y Dios les dará; busquen, y encontrarán; llamen a la puerta, y se les abrirá.'
+        },
+        reflexion: 'Dios escucha cada oración sincera. Acércate a Él con confianza sabiendo que es un Padre bueno.'
+      },
+      {
+        cita: 'Salmos 139:14',
+        versiones: {
+          RVR1960: 'Te alabaré; porque formidables, maravillosas son tus obras; estoy maravillado, y mi alma lo sabe muy bien.',
+          NVI: 'Te alabo porque soy una creación admirable. ¡Tus obras son maravillosas, y esto lo sé muy bien!',
+          TLA: 'Te alabo porque me hiciste de una manera maravillosa. Tus obras son increíbles, y de eso estoy muy seguro.'
+        },
+        reflexion: 'Tu vida no es un accidente: fuiste creado por Dios con amor, cuidado y un propósito único.'
+      },
+      {
+        cita: 'Gálatas 6:9',
+        versiones: {
+          RVR1960: 'No nos cansemos, pues, de hacer bien; porque a su tiempo segaremos, si no desmayamos.',
+          NVI: 'No nos cansemos de hacer el bien, porque a su debido tiempo cosecharemos si no nos damos por vencidos.',
+          TLA: 'Así que no nos cansemos de hacer el bien. A su debido tiempo, cosecharemos numerosas bendiciones si no nos damos por vencidos.'
+        },
+        reflexion: 'Cada acto de amor, bondad y fidelidad cuenta delante de Dios. No te rindas; la cosecha llegará.'
+      },
+      {
+        cita: 'Juan 16:33',
+        versiones: {
+          RVR1960: 'Estas cosas os he hablado para que en mí tengáis paz. En el mundo tendréis aflicción; pero confiad, yo he vencido al mundo.',
+          NVI: 'Yo les he dicho estas cosas para que en mí hallen paz. En este mundo afrontarán aflicciones, pero ¡anímense! Yo he vencido al mundo.',
+          TLA: 'Les digo todo esto para que encuentren paz en su unión conmigo. En el mundo ustedes habrán de sufrir; pero tengan valor: yo he vencido al mundo.'
+        },
+        reflexion: 'Aunque haya días difíciles, la victoria ya pertenece a Cristo. En Él puedes vivir con ánimo y paz.'
+      },
+      {
+        cita: 'Salmos 118:24',
+        versiones: {
+          RVR1960: 'Este es el día que hizo Jehová; nos gozaremos y alegraremos en él.',
+          NVI: 'Este es el día en que el Señor actuó; regocijémonos y alegrémonos en él.',
+          TLA: 'Este es el día en que el Señor ha actuado; ¡alegrémonos y regocijémonos en este día!'
+        },
+        reflexion: 'Cada amanecer es un regalo nuevo de Dios. Recíbelo hoy con gratitud y alegría.'
+      },
+      {
+        cita: 'Hebreos 11:1',
+        versiones: {
+          RVR1960: 'Es, pues, la fe la certeza de lo que se espera, la convicción de lo que no se ve.',
+          NVI: 'Ahora bien, la fe es la garantía de lo que se espera, la certeza de lo que no se ve.',
+          TLA: 'Confiar en Dios es estar totalmente seguro de que uno va a recibir lo que espera. Es estar convencido de que algo existe, aun cuando no se pueda ver.'
+        },
+        reflexion: 'La fe no ignora la realidad; mira más allá de lo visible porque confía en el carácter fiel de Dios.'
+      },
+      {
+        cita: 'Romanos 15:13',
+        versiones: {
+          RVR1960: 'Y el Dios de esperanza os llene de todo gozo y paz en el creer, para que abundéis en esperanza por el poder del Espíritu Santo.',
+          NVI: 'Que el Dios de la esperanza los llene de toda alegría y paz a ustedes que creen en él, para que rebosen de esperanza por el poder del Espíritu Santo.',
+          TLA: 'Le pido a Dios, quien da la esperanza, que los llene de alegría y de paz por medio de su fe en él, para que tengan cada vez más esperanza por el poder del Espíritu Santo.'
+        },
+        reflexion: 'Nuestro Dios es el Dios de la esperanza. Cuando crees en Él, Su Espíritu llena tu corazón de gozo y paz.'
+      },
+      {
+        cita: 'Salmos 28:7',
+        versiones: {
+          RVR1960: 'Jehová es mi fortaleza y mi escudo; en él confió mi corazón, y fui ayudado, por lo que se gozó mi corazón, y con mi cántico le alabaré.',
+          NVI: 'El Señor es mi fuerza y mi escudo; mi corazón en él confía; de él recibo ayuda. Mi corazón salta de alegría, y con cánticos le daré gracias.',
+          TLA: 'El Señor es mi fuerza y mi protector; en él confía mi corazón, y él me ayuda. Por eso me alegro de todo corazón y le canto agradecido.'
+        },
+        reflexion: 'Dios es tu fuerza cuando te sientes débil y tu escudo cuando te sientes vulnerable.'
+      },
+      {
+        cita: '1 Corintios 16:14',
+        versiones: {
+          RVR1960: 'Todas vuestras cosas sean hechas con amor.',
+          NVI: 'Hagan todo con amor.',
+          TLA: 'Todo lo que hagan, háganlo con amor.'
+        },
+        reflexion: 'El amor de Cristo transforma lo cotidiano. Haz que hoy tus palabras y acciones reflejen Su amor.'
+      },
+      {
+        cita: 'Salmos 19:14',
+        versiones: {
+          RVR1960: 'Sean gratos los dichos de mi boca y la meditación de mi corazón delante de ti, oh Jehová, roca mía, y redentor mío.',
+          NVI: 'Sean, pues, aceptables ante ti mis palabras y mis pensamientos, oh Señor, roca mía y redentor mío.',
+          TLA: 'Señor, tú eres mi protector y mi salvador; ojalá te agraden mis palabras y mis pensamientos.'
+        },
+        reflexion: 'Que nuestra oración diaria sea honrar a Dios tanto con lo que hablamos como con lo que pensamos.'
+      },
+      {
+        cita: '2 Corintios 12:9',
+        versiones: {
+          RVR1960: 'Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo.',
+          NVI: 'Pero él me dijo: «Te basta con mi gracia, pues mi poder se perfecciona en la debilidad». Por lo tanto, gustosamente haré más bien alarde de mis debilidades, para que permanezca sobre mí el poder de Cristo.',
+          TLA: 'Pero Dios me contestó: «Mi amor es todo lo que necesitas. Mi poder se muestra mejor en la debilidad». Así que prefiero sentirme orgulloso de mi debilidad, para que el poder de Cristo viva en mí.'
+        },
+        reflexion: 'Tus debilidades no te descalifican ante Dios; son el escenario donde Su gracia brilla con más fuerza.'
+      },
+      {
+        cita: 'Salmos 62:1-2',
+        versiones: {
+          RVR1960: 'En Dios solamente está acallada mi alma; de él viene mi salvación. Él solamente es mi roca y mi salvación; es mi refugio, no resbalaré mucho.',
+          NVI: 'Solo en Dios halla descanso mi alma; de él viene mi salvación. Solo él es mi roca y mi salvación; él es mi protector. ¡Jamás habré de caer!',
+          TLA: 'Solo en Dios encuentro paz, pues mi salvación viene de él. Solo él es mi roca y mi salvación; él es mi refugio, ¡y nadie podrá vencerme!'
+        },
+        reflexion: 'El verdadero descanso del alma no viene de tener todo resuelto, sino de reposar en Dios.'
+      },
+      {
+        cita: 'Mateo 5:16',
+        versiones: {
+          RVR1960: 'Así alumbre vuestra luz delante de los hombres, para que vean vuestras buenas obras, y glorifiquen a vuestro Padre que está en los cielos.',
+          NVI: 'Hagan brillar su luz delante de todos, para que ellos puedan ver las buenas obras de ustedes y alaben al Padre que está en el cielo.',
+          TLA: 'De igual manera, la luz de ustedes debe alumbrar a todos, para que vean sus buenas obras y alaben a su Padre que está en el cielo.'
+        },
+        reflexion: 'Dios te llama a ser luz donde estás: en tu familia, trabajo o comunidad, reflejando Su bondad.'
+      },
+      {
+        cita: 'Deuteronomio 31:6',
+        versiones: {
+          RVR1960: 'Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos, porque Jehová tu Dios es el que va contigo; no te dejará, ni te desamparará.',
+          NVI: 'Sean fuertes y valientes. No teman ni se asusten ante esas naciones, pues el Señor su Dios siempre los acompañará; nunca los dejará ni los abandonará.',
+          TLA: '¡Sean fuertes y valientes! No tengan miedo ni se asusten de esas naciones, porque el Señor su Dios va con ustedes; nunca los dejará ni los abandonará.'
+        },
+        reflexion: 'La promesa más repetida de la Biblia sigue vigente hoy: Dios nunca te dejará ni te abandonará.'
+      },
+      {
+        cita: 'Salmos 145:18',
+        versiones: {
+          RVR1960: 'Cercano está Jehová a todos los que le invocan, a todos los que le invocan de veras.',
+          NVI: 'El Señor está cerca de quienes lo invocan, de quienes lo invocan en verdad.',
+          TLA: 'El Señor está cerca de todos los que lo buscan, de todos los que lo llaman con sinceridad.'
+        },
+        reflexion: 'Dios no está distante. Basta una oración sincera desde tu corazón para sentir Su cercanía.'
+      },
+      {
+        cita: 'Santiago 1:5',
+        versiones: {
+          RVR1960: 'Y si alguno de vosotros tiene falta de sabiduría, pídala a Dios, el cual da a todos abundantemente y sin reproche, y le será dada.',
+          NVI: 'Si a alguno de ustedes le falta sabiduría, pídasela a Dios, y él se la dará, pues Dios da a todos generosamente sin menospreciar a nadie.',
+          TLA: 'Si alguno de ustedes no tiene sabiduría, pídasela a Dios, y él se la dará; pues Dios es generoso y a todos les da sin reproches.'
+        },
+        reflexion: 'Si hoy tienes que tomar una decisión importante, pídele sabiduría a Dios; Él responde con generosidad.'
+      },
+      {
+        cita: 'Salmos 40:1-2',
+        versiones: {
+          RVR1960: 'Pacientemente esperé a Jehová, y se inclinó a mí, y oyó mi clamor. Y me hizo sacar del pozo de la desesperación, del lodo cenagoso; puso mis pies sobre peña, y enderezó mis pasos.',
+          NVI: 'Puse en el Señor toda mi esperanza; él se inclinó hacia mí y escuchó mi clamor. Me sacó de la fosa de la muerte, del lodo y del pantano; puso mis pies sobre una roca y me plantó en terreno firme.',
+          TLA: 'Con mucha paciencia esperé a que el Señor me ayudara, y él se fijó en mí y escuchó mi clamor. Me sacó de un pozo profundo, me sacó del lodo cenagoso, puso mis pies sobre una roca y afirmó mis pasos.'
+        },
+        reflexion: 'No importa cuán profundo parezca el pozo hoy: Dios tiene poder para levantarte y afirmar tus pasos.'
+      },
+      {
+        cita: 'Efesios 3:20',
+        versiones: {
+          RVR1960: 'Y a Aquel que es poderoso para hacer todas las cosas mucho más abundantemente de lo que pedimos o entendemos, según el poder que actúa en nosotros.',
+          NVI: 'Al que puede hacer muchísimo más que todo lo que podamos imaginarnos o pedir, por el poder que obra eficazmente en nosotros.',
+          TLA: 'Dios tiene poder para hacer mucho más de lo que le pedimos. ¡Ni siquiera podemos imaginar lo que Dios puede hacer para ayudarnos con su poder!'
+        },
+        reflexion: 'Los planes de Dios superan nuestros límites. Confía en Su poder que obra más allá de lo que imaginas.'
+      },
+      {
+        cita: 'Salmos 16:11',
+        versiones: {
+          RVR1960: 'Me mostrarás la senda de la vida; en tu presencia hay plenitud de gozo; delicias a tu diestra para siempre.',
+          NVI: 'Me has dado a conocer la senda de la vida; me llenarás de alegría en tu presencia, y de dicha eterna a tu derecha.',
+          TLA: 'Me mostrarás el camino de la vida; me llenarás de alegría con tu presencia, y me darás felicidad eterna a tu lado.'
+        },
+        reflexion: 'La alegría más plena y duradera no está en las cosas pasajeras, sino en la presencia de Dios.'
+      },
+      {
+        cita: 'Colosenses 3:23',
+        versiones: {
+          RVR1960: 'Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.',
+          NVI: 'Hagan lo que hagan, trabajen de buena gana, como para el Señor y no como para nadie en este mundo.',
+          TLA: 'Todo lo que hagan, háganlo de buena gana, como si estuvieran sirviendo al Señor y no a la gente.'
+        },
+        reflexion: 'Cuando haces tu trabajo diario como para el Señor, hasta la tarea más sencilla cobra valor eterno.'
+      },
+      {
+        cita: 'Isaías 53:5',
+        versiones: {
+          RVR1960: 'Mas él herido fue por nuestras rebeliones, molido por nuestros pecados; el castigo de nuestra paz fue sobre él, y por su llaga fuimos nosotros curados.',
+          NVI: 'Él fue traspasado por nuestras rebeliones, y molido por nuestras iniquidades; sobre él recayó el castigo, precio de nuestra paz, y gracias a sus heridas fuimos sanados.',
+          TLA: 'Él fue herido por nuestras faltas, fue molido por nuestros pecados; el castigo que nos trajo paz cayó sobre él, y por sus heridas fuimos sanados.'
+        },
+        reflexion: 'En la cruz, Jesús pagó el precio de nuestra paz y sanidad espiritual. Su sacrificio revela cuánto te ama.'
+      },
+      {
+        cita: 'Salmos 100:5',
+        versiones: {
+          RVR1960: 'Porque Jehová es bueno; para siempre es su misericordia, y su verdad por todas las generaciones.',
+          NVI: 'Porque el Señor es bueno y su gran amor es eterno; su fidelidad permanece para siempre.',
+          TLA: 'El Señor es bueno; su amor es eterno y su fidelidad permanece para siempre.'
+        },
+        reflexion: 'Las circunstancias cambian, pero la bondad y el amor de Dios permanecen iguales ayer, hoy y siempre.'
+      },
+      {
+        cita: 'Mateo 19:26',
+        versiones: {
+          RVR1960: 'Y mirándolos Jesús, les dijo: Para los hombres esto es imposible; mas para Dios todo es posible.',
+          NVI: 'Jesús los miró fijamente y les dijo: —Para los hombres es imposible, pero para Dios todo es posible.',
+          TLA: 'Jesús los miró y les dijo: —Para los seres humanos eso es imposible, pero para Dios todo es posible.'
+        },
+        reflexion: 'Donde terminan las posibilidades humanas, comienza el poder ilimitado de Dios.'
+      },
+      {
+        cita: 'Romanos 12:12',
+        versiones: {
+          RVR1960: 'Gozosos en la esperanza; sufridos en la tribulación; constantes en la oración.',
+          NVI: 'Alégrense en la esperanza, muestren paciencia en el sufrimiento, perseveren en la oración.',
+          TLA: 'Alégrense por la esperanza que tienen, tengan paciencia en el sufrimiento y oren siempre.'
+        },
+        reflexion: 'Tres pilares para cada día: alegría en la esperanza, paciencia en las pruebas y constancia en la oración.'
+      },
+      {
+        cita: 'Salmos 56:3',
+        versiones: {
+          RVR1960: 'En el día que temo, yo en ti confío.',
+          NVI: 'Cuando siento miedo, pongo en ti mi confianza.',
+          TLA: 'Cuando siento miedo, pongo mi confianza en ti.'
+        },
+        reflexion: 'Tener fe no significa no sentir miedo nunca, sino elegir confiar en Dios en medio del temor.'
+      },
+      {
+        cita: 'Juan 1:12',
+        versiones: {
+          RVR1960: 'Mas a todos los que le recibieron, a los que creen en su nombre, les dio potestad de ser hechos hijos de Dios.',
+          NVI: 'Mas a cuantos lo recibieron, a los que creen en su nombre, les dio el derecho de ser hijos de Dios.',
+          TLA: 'Pero a todos los que creyeron en él y lo recibieron, les dio el derecho de llegar a ser hijos de Dios.'
+        },
+        reflexion: 'Recibir a Jesús te da una nueva identidad: eres amado y adoptado como hijo de Dios.'
+      },
+      {
+        cita: 'Proverbios 18:10',
+        versiones: {
+          RVR1960: 'Torre fuerte es el nombre de Jehová; a él correrá el justo, y será levantado.',
+          NVI: 'Torre inexpugnable es el nombre del Señor; a ella corren los justos y se ponen a salvo.',
+          TLA: 'El Señor es como una torre fuerte donde los buenos corren a ponerse a salvo.'
+        },
+        reflexion: 'Cuando necesites protección, corre a la presencia del Señor; Su nombre es tu refugio seguro.'
+      },
+      {
+        cita: 'Salmos 37:4',
+        versiones: {
+          RVR1960: 'Deléitate asimismo en Jehová, y él te concederá las peticiones de tu corazón.',
+          NVI: 'Deléitate en el Señor, y él te concederá los deseos de tu corazón.',
+          TLA: 'Ama al Señor con ternura, y él cumplirá tus deseos más profundos.'
+        },
+        reflexion: 'Cuando tu mayor alegría es Dios mismo, Él alinea tus deseos con Su buena voluntad para ti.'
+      },
+      {
+        cita: 'Hechos 16:31',
+        versiones: {
+          RVR1960: 'Ellos dijeron: Cree en el Señor Jesucristo, y serás salvo, tú y tu casa.',
+          NVI: '—Cree en el Señor Jesús; así tú y tu familia serán salvos —le contestaron.',
+          TLA: 'Ellos le contestaron: —Cree en el Señor Jesús, y tú y toda tu familia serán salvos.'
+        },
+        reflexion: 'La fe que nace en ti puede convertirse en una bendición que alcance a toda tu familia.'
+      },
+      {
+        cita: 'Salmos 73:26',
+        versiones: {
+          RVR1960: 'Mi carne y mi corazón desfallecen; mas la roca de mi corazón y mi porción es Dios para siempre.',
+          NVI: 'Podrán desfallecer mi cuerpo y mi espíritu, pero Dios fortalece mi corazón; él es mi herencia eterna.',
+          TLA: 'Aunque mi cuerpo y mi corazón se debiliten, Dios es la fuerza de mi corazón y mi herencia para siempre.'
+        },
+        reflexion: 'Cuando sientas que no puedes más, recuerda que Dios mismo es la fuerza de tu corazón.'
+      },
+      {
+        cita: 'Isaías 55:6',
+        versiones: {
+          RVR1960: 'Buscad a Jehová mientras puede ser hallado, llamadle en tanto que está cercano.',
+          NVI: 'Busquen al Señor mientras se deje encontrar, llámenlo mientras esté cercano.',
+          TLA: 'Busquen al Señor mientras puedan encontrarlo; llámenlo ahora que está cerca.'
+        },
+        reflexion: 'Hoy es el tiempo oportuno para acercarte a Dios y escuchar Su voz llena de misericordia.'
+      },
+      {
+        cita: '1 Juan 4:18',
+        versiones: {
+          RVR1960: 'En el amor no hay temor, sino que el perfecto amor echa fuera el temor; porque el temor lleva en sí castigo. De donde el que teme, no ha sido perfeccionado en el amor.',
+          NVI: 'En el amor no hay temor, sino que el amor perfecto echa fuera el temor. El que teme espera el castigo, así que no ha sido perfeccionado en el amor.',
+          TLA: 'Donde hay amor no hay miedo. Al contrario, el amor perfecto echa fuera el miedo, pues el miedo supone el castigo. Por eso, si alguien tiene miedo, es que no ha aprendido a amar perfectamente.'
+        },
+        reflexion: 'El amor perfecto de Dios disipa la angustia y te da seguridad para vivir en paz.'
+      },
+      {
+        cita: 'Salmos 107:1',
+        versiones: {
+          RVR1960: 'Alabad a Jehová, porque es bueno; porque para siempre es su misericordia.',
+          NVI: '¡Den gracias al Señor, porque él es bueno; su gran amor perdura para siempre!',
+          TLA: 'Den gracias al Señor porque él es bueno y su amor dura para siempre.'
+        },
+        reflexion: 'Empezar el día dando gracias abre los ojos del alma para ver la bondad de Dios.'
+      },
+      {
+        cita: 'Mateo 28:20',
+        versiones: {
+          RVR1960: 'He aquí yo estoy con vosotros todos los días, hasta el fin del mundo. Amén.',
+          NVI: 'Y les aseguro que estaré con ustedes siempre, hasta el fin del mundo.',
+          TLA: 'Y sepan que yo estaré con ustedes todos los días, hasta el fin del mundo.'
+        },
+        reflexion: 'No habrá un solo día de tu vida en el que Jesús te deje solo. Su presencia es permanente.'
+      },
+      {
+        cita: '2 Tesalonicenses 3:3',
+        versiones: {
+          RVR1960: 'Pero fiel es el Señor, que os afirmará y guardará del mal.',
+          NVI: 'Pero el Señor es fiel, y él los fortalecerá y los protegerá del maligno.',
+          TLA: 'Pero el Señor es fiel; él les dará fuerzas y los protegerá del maligno.'
+        },
+        reflexion: 'La fidelidad de Dios es tu garantía de protección y firmeza en cada paso.'
+      },
+      {
+        cita: 'Salmos 9:9-10',
+        versiones: {
+          RVR1960: 'Jehová será refugio del pobre, refugio para el tiempo de angustia. En ti confiarán los que conocen tu nombre, por cuanto tú, oh Jehová, no desamparaste a los que te buscaron.',
+          NVI: 'El Señor es refugio de los oprimidos; es su baluarte en momentos de angustia. En ti confían los que conocen tu nombre, porque tú, Señor, jamás abandonas a los que te buscan.',
+          TLA: 'El Señor es el refugio de los oprimidos; es su protección en tiempos de angustia. Señor, los que te conocen confían en ti, porque nunca abandonas a los que te buscan.'
+        },
+        reflexion: 'Quien busca a Dios con sinceridad jamás queda desamparado; Él es refugio en la angustia.'
+      },
+      {
+        cita: 'Juan 15:5',
+        versiones: {
+          RVR1960: 'Yo soy la vid, vosotros los pámpanos; el que permanece en mí, y yo en él, éste lleva mucho fruto; porque separados de mí nada podéis hacer.',
+          NVI: 'Yo soy la vid y ustedes son las ramas. El que permanece en mí, como yo en él, dará mucho fruto; separados de mí no pueden hacer nada.',
+          TLA: 'Yo soy la vid y ustedes son las ramas. El que permanece unido a mí, y yo unido a él, dará mucho fruto; pues sin mí no pueden ustedes hacer nada.'
+        },
+        reflexion: 'Tu fuerza espiritual viene de permanecer conectado cada día a Jesús mediante la oración y Su Palabra.'
+      },
+      {
+        cita: 'Proverbios 4:23',
+        versiones: {
+          RVR1960: 'Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida.',
+          NVI: 'Por sobre todas las cosas cuida tu corazón, porque de él mana la vida.',
+          TLA: 'Sobre todas las cosas, cuida tu mente y tu corazón, porque de ellos depende tu vida.'
+        },
+        reflexion: 'Cuida lo que permites entrar en tu corazón y en tus pensamientos; llénalos de la Palabra de Dios.'
+      },
+      {
+        cita: 'Salmos 25:4-5',
+        versiones: {
+          RVR1960: 'Muéstrame, oh Jehová, tus caminos; enséñame tus sendas. Encamíname en tu verdad, y enséñame, porque tú eres el Dios de mi salvación; en ti he esperado todo el día.',
+          NVI: 'Señor, hazme conocer tus caminos; muéstrame tus sendas. Encamíname en tu verdad, ¡enséñame! Tú eres mi Dios y Salvador; ¡en ti pongo mi esperanza todo el día!',
+          TLA: 'Señor, muéstrame tus caminos y enséñame a seguirlos. Guíame en tu verdad y enséñame, porque tú eres mi Dios y salvador; en ti confío todo el día.'
+        },
+        reflexion: 'Pedir a Dios que guíe nuestros pasos es la mejor forma de evitar caminos equivocados.'
+      },
+      {
+        cita: 'Romanos 8:38-39',
+        versiones: {
+          RVR1960: 'Por lo cual estoy seguro de que ni la muerte, ni la vida, ni ángeles, ni principados, ni potestades, ni lo presente, ni lo por venir, ni lo alto, ni lo profundo, ni ninguna otra cosa creada nos podrá separar del amor de Dios, que es en Cristo Jesús Señor nuestro.',
+          NVI: 'Pues estoy convencido de que ni la muerte ni la vida, ni los ángeles ni los demonios, ni lo presente ni lo por venir, ni los poderes, ni lo alto ni lo profundo, ni cosa alguna en toda la creación podrá apartarnos del amor que Dios nos ha manifestado en Cristo Jesús nuestro Señor.',
+          TLA: 'Estoy seguro de que nada podrá separarnos del amor de Dios: ni la muerte ni la vida, ni los ángeles ni los espíritus malignos, ni lo presente ni lo futuro, ni los poderes de este mundo ni los del más allá, ni cosa alguna en toda la creación podrá separarnos del amor que Dios nos ha mostrado en Cristo Jesús, nuestro Señor.'
+        },
+        reflexion: 'Nada en el universo tiene poder para separarte del amor eterno de Dios en Cristo Jesús.'
+      },
+      {
+        cita: 'Salmos 126:5',
+        versiones: {
+          RVR1960: 'Los que sembraron con lágrimas, con regocijo segarán.',
+          NVI: 'Los que siembran con lágrimas cosecharán con gritos de alegría.',
+          TLA: 'Los que siembran con lágrimas cosecharán con gritos de alegría.'
+        },
+        reflexion: 'Las lágrimas sembradas en oración delante de Dios se transformarán en una cosecha de gozo.'
+      },
+      {
+        cita: '1 Corintios 10:13',
+        versiones: {
+          RVR1960: 'No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios, que no os dejará ser tentados más de lo que podéis resistir, sino que dará también juntamente con la tentación la salida, para que podáis soportar.',
+          NVI: 'Ustedes no han sufrido ninguna tentación que no sea común al género humano. Pero Dios es fiel, y no permitirá que ustedes sean tentados más allá de lo que puedan aguantar. Más bien, cuando llegue la tentación, él les dará también una salida a fin de que puedan resistir.',
+          TLA: 'Ustedes no han pasado por ninguna prueba que no sea común entre los seres humanos. Pero Dios es fiel y no permitirá que sean probados más allá de lo que puedan resistir; más bien, junto con la prueba les dará también la salida para que puedan soportarla.'
+        },
+        reflexion: 'En cada prueba o tentación, Dios siempre provee una salida. Busca Su fuerza y saldrás adelante.'
+      },
+      {
+        cita: 'Isaías 30:15',
+        versiones: {
+          RVR1960: 'Porque así dijo Jehová el Señor, el Santo de Israel: En descanso y en reposo seréis salvos; en quietud y en confianza será vuestra fortaleza.',
+          NVI: 'Porque así dice el Señor omnipotente, el Santo de Israel: «En el arrepentimiento y la calma está su salvación, en la serenidad y la confianza está su fuerza».',
+          TLA: 'El Señor, el Dios santo de Israel, les dijo: «Si vuelven a mí y confían en mí, serán salvos; si se mantienen tranquilos y confían en mí, serán fuertes».'
+        },
+        reflexion: 'A veces la mayor victoria no está en correr más rápido, sino en detenerse, confiar y descansar en Dios.'
+      },
+      {
+        cita: 'Salmos 18:2',
+        versiones: {
+          RVR1960: 'Jehová, roca mía y castillo mío, y mi libertador; Dios mío, fortaleza mía, en él confiaré; mi escudo, y la fuerza de mi salvación, mi alto refugio.',
+          NVI: 'El Señor es mi roca, mi amparo, mi libertador; es mi Dios, el peñasco en que me refugio. Es mi escudo, el poder que me salva, ¡mi más alto escondite!',
+          TLA: 'El Señor es mi roca, mi fortaleza y mi salvador; mi Dios es la roca en que me refugio. Él es mi escudo, la fuerza que me salva, ¡mi refugio seguro!'
+        },
+        reflexion: 'Tienes en Dios una roca firme que no se mueve aunque todo a tu alrededor parezca temblar.'
+      },
+      {
+        cita: 'Juan 6:35',
+        versiones: {
+          RVR1960: 'Jesús les dijo: Yo soy el pan de vida; el que a mí viene, nunca tendrá hambre; y el que en mí cree, no tendrá sed jamás.',
+          NVI: '—Yo soy el pan de vida —declaró Jesús—. El que a mí viene nunca pasará hambre, y el que en mí cree nunca más volverá a tener sed.',
+          TLA: 'Jesús les dijo: —Yo soy el pan que da vida. El que viene a mí nunca tendrá hambre, y el que cree en mí nunca tendrá sed.'
+        },
+        reflexion: 'Solo Jesús satisface la sed más profunda del alma humana. Acércate a Él hoy.'
+      },
+      {
+        cita: 'Salmos 112:7',
+        versiones: {
+          RVR1960: 'No tendrá temor de malas noticias; su corazón está firme, confiado en Jehová.',
+          NVI: 'No temerá recibir malas noticias; su corazón estará firme, confiado en el Señor.',
+          TLA: 'No tiene miedo de las malas noticias, porque su corazón está firme y confía en el Señor.'
+        },
+        reflexion: 'Cuando tu corazón está anclado en el Señor, ni las malas noticias logran quitarte la paz.'
+      },
+      {
+        cita: 'Sofonías 3:17',
+        versiones: {
+          RVR1960: 'Jehová está en medio de ti, poderoso, él salvará; se gozará sobre ti con alegría, callará de amor, se regocijará sobre ti con cánticos.',
+          NVI: 'Porque el Señor tu Dios está en medio de ti como guerrero victorioso. Se deleitará en ti con gozo, te renovará con su amor, se alegrará por ti con cánticos.',
+          TLA: 'Pues el Señor tu Dios está contigo; ¡él es un guerrero poderoso que te salvará! Con mucha alegría se deleitará en ti; con su amor te dará nueva vida y cantará feliz por causa tuya.'
+        },
+        reflexion: 'Dios no solo te ayuda: Él se alegra contigo y te renueva con Su amor incondicional.'
+      },
+      {
+        cita: 'Mateo 6:34',
+        versiones: {
+          RVR1960: 'Así que, no os afanéis por el día de mañana, porque el día de mañana traerá su afán. Basta a cada día su propio mal.',
+          NVI: 'Por lo tanto, no se angustien por el mañana, el cual tendrá sus propios afanes. Cada día tiene ya sus problemas.',
+          TLA: 'Así que no se preocupen por el día de mañana, porque el mañana traerá sus propias preocupaciones. Cada día tiene ya sus propios problemas.'
+        },
+        reflexion: 'Vive un día a la vez de la mano de Dios; Su gracia te alcanza para lo que necesitas hoy.'
+      },
+      {
+        cita: 'Salmos 138:8',
+        versiones: {
+          RVR1960: 'Jehová cumplirá su propósito en mí; tu misericordia, oh Jehová, es para siempre; no desampares la obra de tus manos.',
+          NVI: 'El Señor cumplirá en mí su propósito. Tu gran amor, Señor, perdura para siempre; ¡no abandones la obra de tus manos!',
+          TLA: 'El Señor cumplirá los planes que tiene para mí. Señor, tu amor dura para siempre; ¡no abandones la obra que iniciaste!'
+        },
+        reflexion: 'Dios nunca deja a medias lo que comienza. Él cumplirá Su propósito en tu vida.'
+      },
+      {
+        cita: 'Romanos 8:1',
+        versiones: {
+          RVR1960: 'Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu.',
+          NVI: 'Por lo tanto, ya no hay ninguna condenación para los que están unidos a Cristo Jesús.',
+          TLA: 'Por lo tanto, ya no hay ninguna condenación para los que viven unidos a Cristo Jesús.'
+        },
+        reflexion: 'En Cristo eres perdonado y libre de la culpa del pasado. Camina hoy en Su gracia.'
+      },
+      {
+        cita: 'Salmos 31:24',
+        versiones: {
+          RVR1960: 'Esforzaos todos los que esperáis en Jehová, y tome aliento vuestro corazón.',
+          NVI: '¡Cobren ánimo y ármense de valor, todos los que en el Señor esperan!',
+          TLA: '¡Sean fuertes y valientes todos los que confían en el Señor!'
+        },
+        reflexion: 'Esperar en el Señor no es pasividad; es renovar el ánimo sabiendo que Él responde a su tiempo.'
+      },
+      {
+        cita: 'Juan 11:25',
+        versiones: {
+          RVR1960: 'Le dijo Jesús: Yo soy la resurrección y la vida; el que cree en mí, aunque esté muerto, vivirá.',
+          NVI: 'Entonces Jesús le dijo: —Yo soy la resurrección y la vida. El que cree en mí vivirá, aunque muera.',
+          TLA: 'Jesús le respondió: —Yo soy la resurrección y la vida. El que cree en mí, aunque muera, vivirá.'
+        },
+        reflexion: 'En Jesús hay vida eterna y esperanza más allá de la muerte. Quien cree en Él nunca queda vencido.'
+      },
+      {
+        cita: 'Proverbios 17:22',
+        versiones: {
+          RVR1960: 'El corazón alegre constituye buen remedio; mas el espíritu triste seca los huesos.',
+          NVI: 'Gran remedio es el corazón alegre, pero el ánimo decaído seca los huesos.',
+          TLA: 'Un corazón alegre es la mejor medicina, pero la tristeza acaba con la salud.'
+        },
+        reflexion: 'El gozo que viene de Dios fortalece el alma y renueva las fuerzas del cuerpo.'
+      },
+      {
+        cita: 'Salmos 84:11',
+        versiones: {
+          RVR1960: 'Porque sol y escudo es Jehová Dios; gracia y gloria dará Jehová. No quitará el bien a los que andan en integridad.',
+          NVI: 'Porque el Señor es sol y escudo; Dios nos concede honor y gloria. El Señor no niega ningún bien a quienes viven con rectitud.',
+          TLA: 'Porque el Señor Dios es nuestro sol y nuestro escudo; él nos da su amor y su honor. El Señor no niega nada bueno a quienes viven con rectitud.'
+        },
+        reflexion: 'Dios es luz para guiarte y escudo para protegerte. Nada verdaderamente bueno faltará en Su camino.'
+      },
+      {
+        cita: '1 Juan 5:14',
+        versiones: {
+          RVR1960: 'Y esta es la confianza que tenemos en él, que si pedimos alguna cosa conforme a su voluntad, él nos oye.',
+          NVI: 'Esta es la confianza que tenemos al acercarnos a Dios: que si pedimos conforme a su voluntad, él nos oye.',
+          TLA: 'Estamos seguros de que Dios nos oye si le pedimos algo que esté de acuerdo con su voluntad.'
+        },
+        reflexion: 'Orar con confianza es saber que el Padre escucha cada palabra y responde con sabiduría y amor.'
+      },
+      {
+        cita: 'Isaías 12:2',
+        versiones: {
+          RVR1960: 'He aquí Dios es salvación mía; me aseguraré y no temeré; porque mi fortaleza y mi canción es JAH Jehová, quien ha sido salvación para mí.',
+          NVI: '¡Dios es mi salvación! Confiaré en él y no tendré miedo. El Señor es mi fuerza, el Señor es mi canción; ¡él es mi salvación!',
+          TLA: '¡Dios es mi salvador! En él confío y no tengo miedo. El Señor es mi fuerza y mi canción; ¡él es mi salvador!'
+        },
+        reflexion: 'Haz de la salvación de Dios el motivo de tu canción hoy; en Él hay seguridad completa.'
+      },
+      {
+        cita: 'Salmos 1:1-2',
+        versiones: {
+          RVR1960: 'Bienaventurado el varón que no anduvo en consejo de malos, ni estuvo en camino de pecadores, ni en silla de escarnecedores se ha sentado; sino que en la ley de Jehová está su delicia, y en su ley medita de día y de noche.',
+          NVI: 'Dichoso el hombre que no sigue el consejo de los malvados, ni se detiene en la senda de los pecadores ni cultiva la amistad de los blasfemos, sino que en la ley del Señor se deleita, y día y noche medita en ella.',
+          TLA: 'Dios bendice a quienes no siguen el consejo de los malvados, ni se juntan con los pecadores ni con los que se burlan de Dios. Al contrario, les encanta la enseñanza del Señor, y día y noche meditan en ella.'
+        },
+        reflexion: 'Quien medita cada día en la Palabra de Dios es como un árbol firme que siempre da fruto.'
+      },
+      {
+        cita: 'Lucas 1:37',
+        versiones: {
+          RVR1960: 'Porque nada hay imposible para Dios.',
+          NVI: 'Porque para Dios no hay nada imposible.',
+          TLA: 'Porque para Dios no hay nada imposible.'
+        },
+        reflexion: 'Cuando creas que una situación no tiene solución, recuerda que para Dios no existe lo imposible.'
+      },
+      {
+        cita: 'Salmos 147:3',
+        versiones: {
+          RVR1960: 'Él sana a los quebrantados de corazón, y venda sus heridas.',
+          NVI: 'Él sana a los quebrantados de corazón y les venda las heridas.',
+          TLA: 'Él sana a los que tienen roto el corazón y les venda sus heridas.'
+        },
+        reflexion: 'Dios trata con ternura los corazones heridos. Entrégale tus heridas y deja que Él te sane hoy.'
+      },
+      {
+        cita: 'Nahúm 1:7',
+        versiones: {
+          RVR1960: 'Jehová es bueno, fortaleza en el día de la angustia; y conoce a los que en él confían.',
+          NVI: 'Bueno es el Señor; es refugio en el día de la angustia, y protector de los que en él confían.',
+          TLA: 'El Señor es bueno; es un refugio en momentos de angustia, y cuida de los que confían en él.'
+        },
+        reflexion: 'Dios conoce tu nombre, tu historia y tus luchas. En el día de angustia, Él es tu fortaleza.'
+      },
+      {
+        cita: 'Romanos 6:23',
+        versiones: {
+          RVR1960: 'Porque la paga del pecado es muerte, mas la dádiva de Dios es vida eterna en Cristo Jesús Señor nuestro.',
+          NVI: 'Porque la paga del pecado es muerte, mientras que la dádiva de Dios es vida eterna en Cristo Jesús, nuestro Señor.',
+          TLA: 'Pues el pecado da como resultado la muerte, pero el regalo que Dios da es la vida eterna por medio de Cristo Jesús, nuestro Señor.'
+        },
+        reflexion: 'La vida eterna no se gana por méritos propios: es el regalo de gracia que Dios nos ofrece en Cristo.'
+      },
+      {
+        cita: 'Salmos 34:8',
+        versiones: {
+          RVR1960: 'Gustad, y ved que es bueno Jehová; dichoso el hombre que confía en él.',
+          NVI: 'Prueben y vean que el Señor es bueno; dichosos los que en él se refugian.',
+          TLA: 'Prueben y vean lo bueno que es el Señor; ¡felices los que en él confían!'
+        },
+        reflexion: 'No te quedes solo escuchando hablar de Dios: experimenta por ti mismo Su bondad hoy.'
+      },
+      {
+        cita: '2 Corintios 4:16-18',
+        versiones: {
+          RVR1960: 'Por tanto, no desmayamos; antes aunque este nuestro hombre exterior se va desgastando, el interior no obstante se renueva de día en día.',
+          NVI: 'Por tanto, no nos desanimamos. Al contrario, aunque por fuera nos vamos desgastando, por dentro nos vamos renovando día tras día.',
+          TLA: 'Por eso nunca nos desanimamos. Aunque nuestro cuerpo se va gastando, nuestro espíritu se va renovando cada día.'
+        },
+        reflexion: 'Cada día Dios renueva tu espíritu por dentro para que no pierdas el ánimo ni la esperanza.'
+      },
+      {
+        cita: 'Salmos 4:8',
+        versiones: {
+          RVR1960: 'En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me haces vivir confiado.',
+          NVI: 'En paz me acuesto y me duermo, porque solo tú, Señor, me haces vivir confiado.',
+          TLA: 'Tan pronto me acuesto, me quedo dormido en paz, porque solo tú, Señor, me haces vivir seguro.'
+        },
+        reflexion: 'Al terminar tu jornada, descansa sabiendo que Dios vela sobre ti y tu familia.'
+      },
+      {
+        cita: 'Mateo 11:29-30',
+        versiones: {
+          RVR1960: 'Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas; porque mi yugo es fácil, y ligera mi carga.',
+          NVI: 'Carguen con mi yugo y aprendan de mí, pues yo soy apacible y humilde de corazón, y encontrarán descanso para su alma. Porque mi yugo es suave y mi carga es liviana.',
+          TLA: 'Acepten mi enseñanza y aprendan de mí, porque yo soy paciente y humilde. Conmigo podrán descansar. Mi enseñanza es agradable y mi carga es fácil de llevar.'
+        },
+        reflexion: 'Caminar con Jesús no añade una carga imposible; al contrario, trae verdadero descanso al alma.'
+      },
+      {
+        cita: 'Salmos 90:14',
+        versiones: {
+          RVR1960: 'De mañana sácianos de tu misericordia, y cantaremos y nos alegraremos todos nuestros días.',
+          NVI: 'Sácianos por la mañana con tu gran amor, y cantaremos de alegría todos nuestros días.',
+          TLA: 'Llena nuestras mañanas con tu gran amor, para que estemos alegres y cantemos toda la vida.'
+        },
+        reflexion: 'Que tu primera petición cada mañana sea llenarte del amor de Dios para vivir con alegría todo el día.'
+      },
+      {
+        cita: 'Hebreos 13:8',
+        versiones: {
+          RVR1960: 'Jesucristo es el mismo ayer, y hoy, y por los siglos.',
+          NVI: 'Jesucristo es el mismo ayer y hoy y por los siglos.',
+          TLA: 'Jesucristo es el mismo ayer, hoy y siempre.'
+        },
+        reflexion: 'Todo en el mundo cambia, pero el amor, el poder y la fidelidad de Jesucristo jamás cambian.'
+      },
+      {
+        cita: 'Salmos 119:11',
+        versiones: {
+          RVR1960: 'En mi corazón he guardado tus dichos, para no pecar contra ti.',
+          NVI: 'En mi corazón atesoro tus dichos para no pecar contra ti.',
+          TLA: 'En mi corazón guardo tus enseñanzas para no pecar contra ti.'
+        },
+        reflexion: 'Atesorar la Palabra de Dios en el corazón es el mejor escudo para caminar en integridad.'
+      },
+      {
+        cita: 'Judas 1:24-25',
+        versiones: {
+          RVR1960: 'Y a aquel que es poderoso para guardaros sin caída, y presentaros sin mancha delante de su gloria con gran alegría, al único y sabio Dios, nuestro Salvador, sea gloria y majestad, imperio y potencia, ahora y por todos los siglos. Amén.',
+          NVI: 'Al único Dios nuestro Salvador, que puede guardarlos para que no caigan, y establecerlos sin tacha y con gran alegría ante su gloriosa presencia, sea la gloria, la majestad, el dominio y la autoridad, por medio de Jesucristo nuestro Señor, antes de todos los siglos, ahora y para siempre. Amén.',
+          TLA: 'Dios es poderoso para evitar que ustedes caigan, y para llevarlos sin mancha y llenos de alegría a su presencia gloriosa. ¡Al único Dios, nuestro Salvador, sea la gloria, la grandeza, el poder y la autoridad por medio de Jesucristo nuestro Señor, desde siempre, ahora y para siempre! Amén.'
+        },
+        reflexion: 'Dios mismo es quien te sostiene para que no caigas y te guía hacia Su presencia con alegría.'
+      }
+    ];
+
+    (function initDailyVerse() {
+      const dateEl = document.getElementById('dailyVerseDate');
+      const versionSelect = document.getElementById('bibleVersionSelect');
+      const textEl = document.getElementById('dailyVerseText');
+      const refEl = document.getElementById('dailyVerseRef');
+      const reflEl = document.getElementById('dailyVerseReflection');
+      const nextBtn = document.getElementById('btnNextVerse');
+      const copyBtn = document.getElementById('btnCopyVerse');
+      const copyLabel = document.getElementById('copyVerseText');
+      const waBtn = document.getElementById('btnShareWhatsApp');
+
+      function getCostaRicaDateKey(date = new Date()) {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Costa_Rica', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(date);
+        const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+        return `${values.year}-${values.month}-${values.day}`;
+      }
+
+      function getDailyIndex(dateKey) {
+        const [year, month, day] = dateKey.split('-').map(Number);
+        const dayNumber = Math.floor(Date.UTC(year, month - 1, day) / 86400000);
+        return ((dayNumber % versiculosDiarios.length) + versiculosDiarios.length) % versiculosDiarios.length;
+      }
+
+      let currentDayKey = getCostaRicaDateKey();
+      let currentIndex = getDailyIndex(currentDayKey);
+
+      function updateDateLabel(date) {
+        dateEl.textContent = new Intl.DateTimeFormat('es-CR', {
+          timeZone: 'America/Costa_Rica',
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(date);
+      }
+
+      updateDateLabel(new Date());
+
+      async function loadDailyAgentVerse(expectedDateKey) {
+        try {
+          const response = await fetch(`${apiBase}/daily-agent`, { cache: 'no-store' });
+          const data = await response.json();
+          if (!data?.ok || !data.daily?.versiculo || !data.daily?.cita) return;
+          if (data.daily.date && data.daily.date !== expectedDateKey) return;
+          if (getCostaRicaDateKey() !== expectedDateKey) return;
+          textEl.textContent = `«${data.daily.versiculo}»`;
+          refEl.textContent = `${data.daily.cita} • Palabra del Día`;
+          reflEl.textContent = data.daily.reflexion || '';
+          if (waBtn) {
+            const siteUrl = `${window.location.origin}${window.location.pathname.startsWith('/evangelista') ? '/evangelista/' : '/'}`;
+            const msg = `✨ *Versículo del Día*\n"${data.daily.versiculo}" — *${data.daily.cita}*\n\n${data.daily.reflexion || ''}\n\n🕊️ ${siteUrl}`;
+            waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          }
+        } catch (_err) {}
+      }
+
+      loadDailyAgentVerse(currentDayKey);
+
+      // Actualiza el contenido de agente cuando empieza un nuevo día en Costa Rica.
+      setInterval(() => {
+        const nowCheck = new Date();
+        const newDayKey = getCostaRicaDateKey(nowCheck);
+        if (newDayKey !== currentDayKey) {
+          currentDayKey = newDayKey;
+          currentIndex = getDailyIndex(currentDayKey);
+          updateDateLabel(nowCheck);
+          loadDailyAgentVerse(currentDayKey);
+        }
+      }, 60000);
+
+      let currentVersion = 'RVR1960';
+      try {
+        const savedVersion = localStorage.getItem('bibleVersion');
+        if (savedVersion && ['RVR1960', 'NVI', 'TLA'].includes(savedVersion)) {
+          currentVersion = savedVersion;
+        }
+      } catch (e) {}
+      versionSelect.value = currentVersion;
+
+      function renderVerse(idx, version) {
+        const v = versiculosDiarios[idx];
+        const verseText = v.versiones[version] || v.versiones.RVR1960;
+        textEl.textContent = `«${verseText}»`;
+        refEl.textContent = `— ${v.cita} (${version})`;
+        reflEl.textContent = v.reflexion;
+        const shareText = encodeURIComponent(
+          `📖 *Versículo del Día* (${version}):\n` +
+          `«${verseText}»\n` +
+          `— *${v.cita}*\n\n` +
+          `💡 *Reflexión:* ${v.reflexion}\n\n` +
+          `🕊️ Lee la Biblia y pide oración aquí:\n` +
+          `👉 https://pulsodefe.org/?v=wa_share\n\n` +
+          `▶️ YouTube: https://www.youtube.com/@PulsodeFe-ofc\n` +
+          `🎵 TikTok: https://www.tiktok.com/@pulso.de.fe`
+        );
+        waBtn.href = `https://api.whatsapp.com/send?text=${shareText}`;
+      }
+
+      renderVerse(currentIndex, currentVersion);
+
+      versionSelect.addEventListener('change', (e) => {
+        currentVersion = e.target.value;
+        try {
+          localStorage.setItem('bibleVersion', currentVersion);
+        } catch (err) {}
+        renderVerse(currentIndex, currentVersion);
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % versiculosDiarios.length;
+        renderVerse(currentIndex, currentVersion);
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const v = versiculosDiarios[currentIndex];
+        const verseText = v.versiones[currentVersion] || v.versiones.RVR1960;
+        const fullText = `«${verseText}» — ${v.cita} (${currentVersion})`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText);
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = fullText;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+        copyLabel.textContent = '¡Copiado!';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copiar';
+        }, 2000);
+      });
+    })();
+
+    // ==========================================
+    // SECCIÓN MULTIMEDIA (VIDEOS, AUDIOS, GALERÍA)
+    // ==========================================
+    (function initMultimedia() {
+      const grid = document.getElementById('multimediaGrid');
+      const filterBtns = document.querySelectorAll('.media-filter-btn');
+      const modal = document.getElementById('multimediaModal');
+      const modalBadge = document.getElementById('multimediaModalBadge');
+      const modalTitle = document.getElementById('multimediaModalTitle');
+      const modalBody = document.getElementById('multimediaModalBody');
+      const modalDesc = document.getElementById('multimediaModalDesc');
+      const modalActions = document.getElementById('multimediaModalActions');
+      const closeModalBtn = document.getElementById('closeMultimediaModal');
+
+      if (!grid || !modal) return;
+
+      // Puedes personalizar youtubeId, audioUrl o imageUrl con tus propios enlaces o archivos locales
+      const multimediaData = [
+        {
+          id: 'vid-1',
+          tipo: 'video',
+          etiqueta: 'Predicación',
+          titulo: 'Esperanza en la Tormenta — Edgar Lira',
+          descripcion: 'Mensaje evangelístico sobre cómo la paz de Cristo guarda tu corazón incluso en los momentos más difíciles.',
+          duracion: 'Predicación',
+          thumbnail: 'img/hero-pulsodefe.jpg',
+          youtubeId: 'qLikWUoaJy4'
+        },
+        {
+          id: 'vid-2',
+          tipo: 'video',
+          etiqueta: 'Alabanza y Adoración',
+          titulo: 'Música Instrumental Cristiana para Orar',
+          descripcion: 'Piano y melodías cristianas sin anuncios intermedios para acompañar tu devocional diario y orar en paz.',
+          duracion: 'Adoración',
+          thumbnail: 'img/paz-aguas.jpg',
+          youtubeId: 'C1Od6vnv3U8'
+        },
+        {
+          id: 'vid-3',
+          tipo: 'video',
+          etiqueta: 'Predicación',
+          titulo: 'Paz en la Tormenta — Claudio Freidzon',
+          descripcion: 'Reflexión bíblica para fortalecer la fe y encontrar quietud espiritual en tiempos de incertidumbre.',
+          duracion: 'Predicación',
+          thumbnail: 'img/biblia-oracion.jpg',
+          youtubeId: 'BGMiQ_RrZTk'
+        },
+        {
+          id: 'aud-1',
+          tipo: 'audio',
+          etiqueta: 'Reflexión en Audio',
+          titulo: 'Oración Guiada: Descansa en las Promesas',
+          descripcion: 'Audio meditativo basado en el Salmo 23 para soltar la ansiedad y entregarle tus cargas al Señor.',
+          duracion: '04:30',
+          thumbnail: 'img/biblia-oracion.jpg',
+          audioUrl: ''
+        },
+        {
+          id: 'aud-2',
+          tipo: 'audio',
+          etiqueta: 'Devocional en Audio',
+          titulo: 'La Gracia que Transforma la Vida',
+          descripcion: 'Breve reflexión hablada sobre Efesios 2:8 y el regalo inmerecido de la salvación en Jesús.',
+          duracion: '03:45',
+          thumbnail: 'img/icon-pulsodefe.jpg',
+          audioUrl: ''
+        },
+        {
+          id: 'gal-1',
+          tipo: 'galeria',
+          etiqueta: 'Fondo y Postal',
+          titulo: 'Luz en la Oscuridad — Juan 8:12',
+          descripcion: 'Imagen inspiradora del ministerio en alta resolución para compartir en estados de WhatsApp o redes.',
+          imagen: 'img/hero-pulsodefe.jpg'
+        },
+        {
+          id: 'gal-2',
+          tipo: 'galeria',
+          etiqueta: 'Fondo y Postal',
+          titulo: 'Junto a Aguas de Reposo — Salmo 23:2',
+          descripcion: 'Postal visual de paz y consuelo para enviar a alguien que necesite aliento hoy.',
+          imagen: 'img/paz-aguas.jpg'
+        },
+        {
+          id: 'gal-3',
+          tipo: 'galeria',
+          etiqueta: 'Fondo y Postal',
+          titulo: 'Lámpara es a mis Pies Tu Palabra',
+          descripcion: 'Fotografía devocional para recordar la importancia de la oración y la lectura bíblica diaria.',
+          imagen: 'img/biblia-oracion.jpg'
+        }
+      ];
+
+      let activeAudio = null;
+      let activeAudioId = null;
+      let demoAudioCtx = null;
+      let demoAudioTimer = null;
+
+      function stopAllAudio() {
+        if (activeAudio) {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio = null;
+        }
+        if (demoAudioTimer) {
+          clearInterval(demoAudioTimer);
+          demoAudioTimer = null;
+        }
+        if (demoAudioCtx) {
+          demoAudioCtx.close().catch(() => {});
+          demoAudioCtx = null;
+        }
+        activeAudioId = null;
+        document.querySelectorAll('.audio-play-btn').forEach((btn) => {
+          btn.dataset.playing = 'false';
+          const label = btn.querySelector('.audio-btn-label');
+          if (label) label.textContent = 'Escuchar Reflexión';
+        });
+      }
+
+      function playDemoMeditationAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        demoAudioCtx = new AudioContextClass();
+        const chords = [
+          [261.63, 329.63, 392.00],
+          [220.00, 261.63, 329.63],
+          [174.61, 220.00, 261.63],
+          [196.00, 246.94, 293.66]
+        ];
+        let step = 0;
+
+        const playChord = () => {
+          if (!demoAudioCtx) return;
+          const now = demoAudioCtx.currentTime;
+          const chord = chords[step % chords.length];
+          step++;
+          chord.forEach((freq) => {
+            const osc = demoAudioCtx.createOscillator();
+            const gain = demoAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.04, now + 1.0);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+            osc.connect(gain);
+            gain.connect(demoAudioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 4.0);
+          });
+        };
+
+        playChord();
+        demoAudioTimer = setInterval(playChord, 3800);
+      }
+
+      function toggleAudio(item, btn) {
+        if (activeAudioId === item.id) {
+          stopAllAudio();
+          return;
+        }
+        stopAllAudio();
+        activeAudioId = item.id;
+        btn.dataset.playing = 'true';
+        const label = btn.querySelector('.audio-btn-label');
+        if (label) label.textContent = 'Detener Audio';
+
+        if (item.audioUrl) {
+          activeAudio = new Audio(item.audioUrl);
+          activeAudio.play().catch(() => {});
+          activeAudio.addEventListener('ended', stopAllAudio);
+        } else {
+          playDemoMeditationAudio();
+        }
+      }
+
+      function openMultimediaModal(item) {
+        stopAllAudio();
+        modalBadge.textContent = item.etiqueta;
+        modalTitle.textContent = item.titulo;
+        modalDesc.textContent = item.descripcion;
+        modalActions.innerHTML = '';
+
+        if (item.tipo === 'video') {
+          modalBody.innerHTML = `
+            <div class="relative w-full aspect-video bg-black">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0"
+                title="${item.titulo}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          `;
+          const ytLink = document.createElement('a');
+          ytLink.href = `https://www.youtube.com/watch?v=${item.youtubeId}`;
+          ytLink.target = '_blank';
+          ytLink.rel = 'noopener';
+          ytLink.className = 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors';
+          ytLink.textContent = 'Abrir en YouTube';
+          modalActions.appendChild(ytLink);
+        } else if (item.tipo === 'galeria') {
+          modalBody.innerHTML = `
+            <img loading="lazy" decoding="async" src="${item.imagen}" alt="${item.titulo}" class="w-full max-h-[65vh] object-contain mx-auto bg-slate-950">
+          `;
+          const dlLink = document.createElement('a');
+          dlLink.href = item.imagen;
+          dlLink.download = '';
+          dlLink.className = 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors';
+          dlLink.textContent = 'Descargar Imagen';
+          modalActions.appendChild(dlLink);
+
+          const waShare = document.createElement('a');
+          waShare.href = `https://wa.me/?text=${encodeURIComponent(item.titulo + ' — ' + item.descripcion)}`;
+          waShare.target = '_blank';
+          waShare.rel = 'noopener';
+          waShare.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors';
+          waShare.textContent = 'Compartir';
+          modalActions.appendChild(waShare);
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeMultimediaModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modalBody.innerHTML = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeMultimediaModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeMultimediaModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeMultimediaModal();
+        }
+      });
+
+      function renderMultimedia(filter = 'all') {
+        const items = filter === 'all'
+          ? multimediaData
+          : multimediaData.filter((item) => item.tipo === filter);
+
+        grid.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 rounded-2xl overflow-hidden flex flex-col justify-between transition-all shadow-lg group';
+
+          const thumbSrc = item.tipo === 'galeria' ? item.imagen : item.thumbnail;
+          const badgeColor =
+            item.tipo === 'video' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' :
+            item.tipo === 'audio' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' :
+            'bg-blue-500/20 text-blue-300 border-blue-500/30';
+
+          const mediaOverlayIcon =
+            item.tipo === 'video'
+              ? '<svg class="w-12 h-12 text-amber-400 drop-shadow-lg group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+              : item.tipo === 'audio'
+              ? '<svg class="w-11 h-11 text-emerald-400 drop-shadow-lg group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>'
+              : '<svg class="w-11 h-11 text-blue-300 drop-shadow-lg group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>';
+
+          card.innerHTML = `
+            <div>
+              <div class="relative h-48 overflow-hidden bg-slate-950 cursor-pointer media-preview-trigger">
+                <img loading="lazy" decoding="async" src="${thumbSrc}" alt="${item.titulo}" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex items-center justify-center">
+                  ${mediaOverlayIcon}
+                </div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeColor} backdrop-blur-sm">
+                  ${item.etiqueta}
+                </span>
+                ${item.duracion ? `<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-950/80 text-slate-200 text-xs font-mono">${item.duracion}</span>` : ''}
+              </div>
+              <div class="p-6 space-y-2">
+                <h4 class="font-serif text-xl font-bold text-white group-hover:text-amber-300 transition-colors">${item.titulo}</h4>
+                <p class="text-slate-400 text-sm leading-relaxed">${item.descripcion}</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              ${
+                item.tipo === 'video'
+                  ? `<button class="media-action-btn w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition-colors">Ver Video</button>`
+                  : item.tipo === 'audio'
+                  ? `<button class="audio-play-btn w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2" data-playing="false"><span class="audio-btn-label">Escuchar Reflexión</span></button>`
+                  : `<button class="media-action-btn flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition-colors">Ver en Grande</button>
+                     <a href="${item.imagen}" download class="py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 font-semibold text-sm border border-amber-500/30 transition-colors">Descargar</a>`
+              }
+            </div>
+          `;
+
+          const previewTrigger = card.querySelector('.media-preview-trigger');
+          const actionBtn = card.querySelector('.media-action-btn');
+          const audioBtn = card.querySelector('.audio-play-btn');
+
+          if (item.tipo === 'audio' && audioBtn) {
+            previewTrigger.addEventListener('click', () => toggleAudio(item, audioBtn));
+            audioBtn.addEventListener('click', () => toggleAudio(item, audioBtn));
+          } else {
+            if (previewTrigger) previewTrigger.addEventListener('click', () => openMultimediaModal(item));
+            if (actionBtn) actionBtn.addEventListener('click', () => openMultimediaModal(item));
+          }
+
+          grid.appendChild(card);
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.className = 'media-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700 transition-all';
+          });
+          btn.className = 'media-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-slate-950 transition-all shadow-md shadow-amber-500/20';
+          renderMultimedia(btn.dataset.mediaFilter);
+        });
+      });
+
+      renderMultimedia('all');
+    })();
+  </script>
+
+  <!-- Botón Volver Arriba -->
+  <button id="backToTop" aria-label="Volver arriba" class="fixed bottom-20 right-5 z-40 hidden w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-lg shadow-amber-500/30 items-center justify-center transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-amber-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    // Scroll-spy de navegación y botón Volver Arriba
+    (function () {
+      const backBtn = document.getElementById('backToTop');
+      const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      function onScroll() {
+        if (backBtn) {
+          if (window.scrollY > 500) {
+            backBtn.classList.remove('hidden');
+            backBtn.classList.add('flex');
+          } else {
+            backBtn.classList.add('hidden');
+            backBtn.classList.remove('flex');
+          }
+        }
+
+        const pos = window.scrollY + 140;
+        let currentId = '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= pos) currentId = sec.id;
+        }
+        navLinks.forEach((link) => {
+          const active = link.getAttribute('href') === `#${currentId}`;
+          link.classList.toggle('text-amber-400', active);
+        });
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <!-- Widget Flotante: Consejería Bíblica -->
+  <div id="aiChatWidget" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div id="aiChatPanel" class="hidden mb-3 w-[calc(100vw-2.5rem)] sm:w-96 max-h-[75vh] flex flex-col rounded-2xl bg-slate-900 border border-amber-500/30 shadow-2xl shadow-black/60 overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div>
+            <p class="text-sm font-bold text-amber-400 leading-tight">Consejería Bíblica</p>
+            <p class="text-[11px] text-slate-400">Palabra de aliento y guía en la fe</p>
+          </div>
+        </div>
+        <button id="aiChatClose" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors" aria-label="Cerrar chat">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="aiChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm max-h-80">
+        <div class="bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">
+          ¡Hola! Soy el consejero bíblico de <strong>Pulso de Fe</strong>. ¿Cómo te sientes hoy o qué pregunta tienes sobre la fe o la Biblia?
+        </div>
+        <div id="aiChatSuggestions" class="flex flex-wrap gap-1.5 pt-1">
+          <button type="button" class="ai-suggestion text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors">¿Dónde congregarse?</button>
+          <button type="button" class="ai-suggestion text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors">Siento ansiedad</button>
+          <button type="button" class="ai-suggestion text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors">¿Cómo empezar a orar?</button>
+          <button type="button" class="ai-suggestion text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors">Quiero conocer a Jesús</button>
+        </div>
+      </div>
+
+      <form id="aiChatForm" class="p-3 border-t border-slate-800 bg-slate-950/60 flex items-center gap-2">
+        <input id="aiChatInput" type="text" maxlength="1000" placeholder="Escribe tu pregunta o cómo te sientes..." class="min-w-0 flex-1 bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-base sm:text-sm text-slate-100 placeholder-slate-500 focus:outline-none" />
+        <button id="aiChatSend" type="submit" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+          Enviar
+        </button>
+      </form>
+    </div>
+
+    <button id="aiChatToggle" type="button" class="px-4 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shadow-xl shadow-amber-500/25 flex items-center gap-2 transition-transform hover:scale-105">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      <span>Consejería</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const panel = document.getElementById('aiChatPanel');
+      const toggle = document.getElementById('aiChatToggle');
+      const closeBtn = document.getElementById('aiChatClose');
+      const form = document.getElementById('aiChatForm');
+      const input = document.getElementById('aiChatInput');
+      const sendBtn = document.getElementById('aiChatSend');
+      const messages = document.getElementById('aiChatMessages');
+      const suggestions = document.getElementById('aiChatSuggestions');
+      const chatBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const history = [];
+
+      function formatMarkdown(text) {
+        if (!text) return '';
+        let out = text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/\x27/g, '&#39;');
+
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s\)]+)\)/g, (match, label, url) => {
+          let display = label.trim();
+          if (display === url || display.startsWith('http://') || display.startsWith('https://')) {
+            try {
+              const u = new URL(url);
+              const slug = u.pathname.replace(/^\/+/, '');
+              display = slug ? slug.replace(/-/g, ' ') : u.hostname;
+              display = display.charAt(0).toUpperCase() + display.slice(1);
+            } catch (_) {
+              display = 'Abrir enlace';
+            }
+          }
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2 break-all bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 transition-colors">🔗 ${display} ↗</a>`;
+        });
+
+        out = out.replace(/(^|[^"\(])(https?:\/\/[^\s<]+)/g, (match, prefix, url) => {
+          if (prefix === 'href="' || prefix.endsWith('="')) return match;
+          let cleanUrl = url.replace(/[\.,\?!;:\)]+$/, '');
+          let trailing = url.slice(cleanUrl.length);
+          let display = cleanUrl;
+          try {
+            const u = new URL(cleanUrl);
+            const slug = u.pathname.replace(/^\/+/, '');
+            display = slug ? slug.replace(/-/g, ' ') : u.hostname.replace(/^www\./, '');
+            display = display.charAt(0).toUpperCase() + display.slice(1);
+          } catch (_) {}
+          return `${prefix}<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-2 break-all bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 transition-colors">🔗 ${display} ↗</a>${trailing}`;
+        });
+
+        out = out.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-white">$1</strong>');
+        out = out.replace(/__(.*?)__/g, '<strong class="font-bold text-white">$1</strong>');
+        out = out.replace(/(^|[^\w])\*([^\*\n]+)\*([^\w]|$)/g, '$1<em class="italic text-slate-200">$2</em>$3');
+
+        const lines = out.split('\n');
+        const processed = [];
+        for (let line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            processed.push('<div class="h-2"></div>');
+            continue;
+          }
+          const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+          if (numMatch) {
+            processed.push(`<div class="flex items-start gap-2 mt-2 mb-1"><span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs shrink-0">${numMatch[1]}</span><span class="font-semibold text-white">${numMatch[2]}</span></div>`);
+            continue;
+          }
+          const bulletMatch = trimmed.match(/^[-*]\s+(.*)$/);
+          if (bulletMatch) {
+            processed.push(`<div class="flex items-start gap-2 my-0.5 ml-2"><span class="text-amber-400 font-bold shrink-0">•</span><span>${bulletMatch[1]}</span></div>`);
+            continue;
+          }
+          processed.push(`<div>${line}</div>`);
+        }
+        return processed.join('');
+      }
+
+      function appendBubble(text, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'ml-8 bg-amber-500 text-slate-950 font-medium rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed'
+          : 'mr-4 bg-slate-800/80 border border-slate-700/60 text-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed';
+        if (isUser) {
+          div.textContent = text;
+        } else {
+          div.innerHTML = formatMarkdown(text);
+        }
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+        return div;
+      }
+
+      async function sendMessage(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        if (suggestions) suggestions.classList.add('hidden');
+        appendBubble(clean, true);
+        input.value = '';
+        input.disabled = true;
+        sendBtn.disabled = true;
+
+        const loadingBubble = appendBubble('Orando y buscando una palabra para ti...', false);
+        try {
+          const resp = await fetch(`${chatBase}/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: clean, history })
+          });
+          const data = await resp.json();
+          if (resp.ok && data && data.reply) {
+            loadingBubble.innerHTML = formatMarkdown(data.reply);
+            history.push({ role: 'user', text: clean }, { role: 'model', text: data.reply });
+          } else {
+            loadingBubble.innerHTML = formatMarkdown((data && data.error) || 'No pude responder en este momento. Intenta de nuevo.');
+          }
+        } catch (_err) {
+          loadingBubble.innerHTML = formatMarkdown('Hubo un problema de conexión. Por favor intenta de nuevo.');
+        } finally {
+          input.disabled = false;
+          sendBtn.disabled = false;
+          input.focus();
+          messages.scrollTop = messages.scrollHeight;
+        }
+      }
+
+      toggle.addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+        if (!panel.classList.contains('hidden')) input.focus();
+      });
+      closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendMessage(input.value);
+      });
+      document.querySelectorAll('.ai-suggestion').forEach((btn) => {
+        btn.addEventListener('click', () => sendMessage(btn.textContent));
+      });
+
+      window.openAiChatWithPrompt = function (promptText) {
+        panel.classList.remove('hidden');
+        sendMessage(promptText);
+      };
+
+      // Muro de Oración Comunitario
+      window.cargarMuroOracion = async function () {
+        const grid = document.getElementById('muroOracionGrid');
+        if (!grid) return;
+        try {
+          const resp = await fetch(`${chatBase}/oraciones/publicas`);
+          const data = await resp.json();
+          grid.innerHTML = '';
+          if (!data.oraciones || data.oraciones.length === 0) {
+            grid.innerHTML = '<p class="col-span-full text-center text-slate-500 text-sm py-4">Aún no hay peticiones públicas. ¡Sé el primero en compartir una arriba!</p>';
+            return;
+          }
+          const amened = JSON.parse(localStorage.getItem('ev_amened') || '{}');
+          for (const item of data.oraciones) {
+            const card = document.createElement('div');
+            card.className = 'p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between gap-4';
+            const yaOro = Boolean(amened[item.id]);
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-bold text-sm text-white"></span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-amber-500/10 text-amber-300 border border-amber-500/20"></span>
+                </div>
+                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+              <button type="button" class="btn-amen w-full py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 ${
+                yaOro ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 hover:bg-amber-500/20 text-slate-200 hover:text-amber-300 border border-slate-700'
+              }">
+                <span>🙏</span>
+                <span class="amen-label">${yaOro ? 'Orando por ti' : 'Amén, oro por ti'}</span>
+                <span class="amen-count">(${item.amen_count || 0})</span>
+              </button>
+            `;
+            card.querySelectorAll('span')[0].textContent = item.nombre;
+            card.querySelectorAll('span')[1].textContent = item.motivo;
+            card.querySelector('p').textContent = item.mensaje;
+
+            const btn = card.querySelector('.btn-amen');
+            btn.addEventListener('click', async () => {
+              if (amened[item.id]) return;
+              amened[item.id] = true;
+              localStorage.setItem('ev_amened', JSON.stringify(amened));
+              const r = await fetch(`${chatBase}/oracion/${item.id}/amen`, { method: 'POST' });
+              const d = await r.json().catch(() => null);
+              btn.querySelector('.amen-label').textContent = 'Orando por ti';
+              if (d && d.amen_count !== undefined) {
+                btn.querySelector('.amen-count').textContent = `(${d.amen_count})`;
+              }
+              btn.className = 'btn-amen w-full py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            });
+            grid.appendChild(card);
+          }
+        } catch (_err) {
+          grid.innerHTML = '<p class="col-span-full text-center text-slate-500 text-sm py-4">No se pudo cargar el muro en este momento.</p>';
+        }
+      };
+      cargarMuroOracion();
+
+      // Plan de 7 Días para Nuevos Creyentes
+      (async function cargarPlan7Dias() {
+        const grid = document.getElementById('plan7DiasGrid');
+        if (!grid) return;
+        try {
+          const resp = await fetch(`${chatBase}/plan`);
+          const data = await resp.json();
+          if (!data.dias) return;
+          const done = JSON.parse(localStorage.getItem('ev_plan_done') || '{}');
+          grid.innerHTML = '';
+          for (const d of data.dias) {
+            const isDone = Boolean(done[d.dia]);
+            const card = document.createElement('div');
+            card.className = `p-5 rounded-2xl border transition-all ${
+              isDone ? 'bg-emerald-950/20 border-emerald-500/40' : 'bg-slate-900 border-slate-800'
+            }`;
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Día ${d.dia} · ${d.cita}</span>
+                <button type="button" class="btn-plan-done text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                  isDone ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-amber-500/40'
+                }">${isDone ? '✓ Completado' : 'Marcar leído'}</button>
+              </div>
+              <h3 class="text-base font-bold text-white mb-2"></h3>
+              <p class="text-xs italic text-amber-200/80 mb-2"></p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3"></p>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <span class="text-[11px] text-slate-400"></span>
+                <button type="button" class="btn-plan-ai text-xs text-amber-400 hover:text-amber-300 font-semibold shrink-0">Consultar en Consejería →</button>
+              </div>
+            `;
+            card.querySelector('h3').textContent = d.titulo;
+            const ps = card.querySelectorAll('p');
+            ps[0].textContent = `«${d.versiculo}»`;
+            ps[1].textContent = d.reflexion;
+            card.querySelectorAll('span')[1].textContent = `Práctica: ${d.accion}`;
+
+            const doneBtn = card.querySelector('.btn-plan-done');
+            doneBtn.addEventListener('click', () => {
+              done[d.dia] = !done[d.dia];
+              localStorage.setItem('ev_plan_done', JSON.stringify(done));
+              cargarPlan7Dias();
+            });
+
+            card.querySelector('.btn-plan-ai').addEventListener('click', () => {
+              window.openAiChatWithPrompt(`Estoy leyendo el Día ${d.dia} ("${d.titulo}", ${d.cita}). ¿Me ayudas a entender mejor cómo aplicarlo hoy?`);
+            });
+            grid.appendChild(card);
+          }
+        } catch (_err) {}
+      })();
+    })();
+  </script>
+  <script>
+    (function () {
+      const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const params = new URLSearchParams(window.location.search);
+      const urlName = (params.get('v') || params.get('de') || params.get('wa') || params.get('nombre') || params.get('u') || '').trim();
+      if (urlName) {
+        localStorage.setItem('ev_visitor_name', urlName);
+      }
+      let visitorName = (localStorage.getItem('ev_visitor_name') || '').trim();
+
+      function getDeviceTelemetry() {
+        const parts = [];
+        if (window.screen && window.screen.width && window.screen.height) {
+          parts.push(`${window.screen.width}x${window.screen.height}`);
+        }
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn && conn.effectiveType) {
+          parts.push(`Red:${String(conn.effectiveType).toUpperCase()}`);
+        }
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz) parts.push(tz.split('/').pop().replace(/_/g, ' '));
+        } catch (_) {}
+        return parts.join(' · ');
+      }
+
+      function sendVisitEvent(accion, extraName, includeTelemetry = false) {
+        if (extraName) {
+          visitorName = extraName.trim();
+          localStorage.setItem('ev_visitor_name', visitorName);
+        }
+        fetch(`${apiBase}/visit-event`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ruta: window.location.pathname || '/',
+            accion: accion || '',
+            nombre: visitorName || '',
+            extraDevice: includeTelemetry ? getDeviceTelemetry() : ''
+          })
+        }).catch(() => {});
+      }
+
+      // Al cargar la página (aunque no llene ni toque nada), enviar telemetría silenciosa del dispositivo
+      sendVisitEvent('', '', true);
+
+      // Capturar nombre automáticamente cuando llenan petición de oración o testimonio
+      document.addEventListener('submit', (e) => {
+        const nameInput = e.target && e.target.querySelector && (e.target.querySelector('#nombre') || e.target.querySelector('input[name="nombre"]'));
+        if (nameInput && nameInput.value && nameInput.value.trim()) {
+          sendVisitEvent('Envió formulario en la web', nameInput.value.trim());
+        }
+      });
+
+      // Registrar clics importantes para saber qué hacen en la web
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a, button');
+        if (!a) return;
+        const txt = (a.textContent || '').replace(/\s+/g, ' ').trim();
+        const href = a.getAttribute('href') || '';
+        if (href.includes('9.3910210')) {
+          sendVisitEvent('📍 Abrió Mapa: Culto A Prueba de Fuego');
+        } else if (href.includes('Villa+Ligia')) {
+          sendVisitEvent('📍 Abrió Mapa: Célula Villa Ligia');
+        } else if (txt.includes('Confirmar asistencia')) {
+          sendVisitEvent('✅ Tocó: Confirmar asistencia');
+        } else if (href.includes('biblia')) {
+          sendVisitEvent('📖 Abrió: Biblia Online');
+        } else if (href.includes('alabanza')) {
+          sendVisitEvent('🎵 Abrió: Música de Alabanza');
+        } else if (txt.includes('Hice esta oración') || a.id === 'btnDecisionFe') {
+          sendVisitEvent('✝️ Tocó: Hice la Oración de Fe');
+        }
+      });
+
+      // Tarjeta discreta de bienvenida para que quien quiera deje su nombre al entrar
+      if (!visitorName && !sessionStorage.getItem('ev_welcome_dismissed')) {
+        setTimeout(() => {
+          if (localStorage.getItem('ev_visitor_name')) return;
+          const bar = document.createElement('div');
+          bar.className = 'fixed bottom-4 left-4 z-40 max-w-xs bg-slate-900/95 backdrop-blur-md border border-amber-500/30 rounded-2xl p-3.5 shadow-2xl text-xs text-slate-200 space-y-2';
+          bar.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-amber-400">👋 ¡Dios te bendiga! ¿Nos visitas hoy?</span>
+              <button type="button" id="closeWelcomeChip" class="text-slate-400 hover:text-white px-1">✕</button>
+            </div>
+            <p class="text-[11px] text-slate-300">Déjanos tu nombre para darte la bienvenida y orar por ti:</p>
+            <form id="welcomeNameForm" class="flex gap-1.5">
+              <input id="welcomeNameInput" type="text" maxlength="50" required placeholder="Tu nombre..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Saludar</button>
+            </form>
+          `;
+          document.body.appendChild(bar);
+          bar.querySelector('#closeWelcomeChip').addEventListener('click', () => {
+            sessionStorage.setItem('ev_welcome_dismissed', '1');
+            bar.remove();
+          });
+          bar.querySelector('#welcomeNameForm').addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const val = bar.querySelector('#welcomeNameInput').value.trim();
+            if (!val) return;
+            sendVisitEvent(`👋 Se presentó como: ${val}`, val);
+            bar.innerHTML = `<p class="text-emerald-400 font-semibold py-1">🙌 ¡Bienvenido/a, ${val.replace(/</g, '&lt;')}! Dios bendiga tu vida hoy.</p>`;
+            setTimeout(() => bar.remove(), 3500);
+          });
+        }, 2500);
+      }
+    })();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+
+  <!-- Galería de Fondos HD libres (Picsum / Pexels) -->
+  <section class="max-w-5xl mx-auto px-4 pb-12">
+    <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-amber-300">🖼️ Fondos HD para Tarjetas y Proyección</h2>
+          <p class="text-xs text-slate-400">Imágenes libres de derechos para compartir versículos o proyectar en tu congregación.</p>
+        </div>
+        <button id="reloadFondosBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-300 cursor-pointer">🔄 Actualizar</button>
+      </div>
+      <div id="fondosGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <p class="text-xs text-slate-500 col-span-full">Cargando fondos HD...</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var grid = document.getElementById('fondosGrid');
+      var btn = document.getElementById('reloadFondosBtn');
+      var apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      async function loadFondos() {
+        if (!grid) return;
+        try {
+          var r = await fetch(apiBase + '/imagenes/fondos?q=nature%20sky%20light');
+          var d = await r.json();
+          if (!d.ok || !Array.isArray(d.items) || !d.items.length) {
+            grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full">No hay fondos disponibles.</p>';
+            return;
+          }
+          grid.innerHTML = '';
+          d.items.slice(0, 8).forEach(function (it) {
+            var a = document.createElement('a');
+            a.href = it.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.className = 'group relative aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-amber-400/60 transition-all block';
+            var img = document.createElement('img');
+            img.src = it.thumb || it.url;
+            img.alt = it.author || 'Fondo HD';
+            img.loading = 'lazy';
+            img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+            a.appendChild(img);
+            grid.appendChild(a);
+          });
+        } catch (_) {
+          grid.innerHTML = '<p class="text-xs text-slate-500 col-span-full">Error cargando fondos.</p>';
+        }
+      }
+      if (btn) btn.addEventListener('click', loadFondos);
+      loadFondos();
+    })();
+  </script>
+  </main>
+
+  <!-- Footer Global -->
+  <footer class="bg-slate-950 py-12 border-t border-slate-800/80 text-slate-400 text-xs text-center space-y-4">
+    <div class="max-w-6xl mx-auto px-4 space-y-4">
+      <div class="flex flex-wrap items-center justify-center gap-5 text-slate-300">
+        <a href="/" class="hover:text-amber-400 font-semibold">← Inicio</a>
+        <a href="/evangelio" class="hover:text-amber-400">El Evangelio</a>
+        <a href="/promesas" class="hover:text-amber-400">Promesas Bíblicas</a>
+        <a href="/devocionales" class="hover:text-amber-400">Devocionales</a>
+        <a href="/congregarse" class="text-amber-400 font-semibold hover:underline">Dónde Congregarse</a>
+        <a href="/plan-de-fe" class="hover:text-amber-400">Plan 7 Días</a>
+        <a href="/oracion" class="hover:text-amber-400">Muro de Oración</a>
+        <a href="/biblia" class="hover:text-amber-400">Biblia Online</a>
+        <a href="/alabanza" class="hover:text-amber-400">Alabanza y Paz</a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400 pt-2">
+        <a href="https://www.youtube.com/@PulsodeFe-ofc" target="_blank" class="hover:text-rose-400 font-semibold">▶️ YouTube @PulsodeFe-ofc</a>
+        <span>·</span>
+        <a href="https://www.tiktok.com/@pulso.de.fe" target="_blank" class="hover:text-pink-400 font-semibold">🎵 TikTok @pulso.de.fe</a>
+        <span>·</span>
+        <a href="https://t.me/Evangelista_Santi_bot" target="_blank" class="hover:text-sky-400 font-semibold">✈️ Telegram Bot</a>
+      </div>
+
+      <p class="text-slate-500 pt-2">
+        © 2026 Pulso de Fe · Evangelista Santiago Delgado · Costa Rica 🇨🇷
+      </p>
+    </div>
+  </footer>
+
+  <script src="/card-generator.js?v=3"></script>
+  <script src="/pwa-client.js"></script>
+<!-- AuraFlow Source Code Protection -->
+<script id="aura-source-guard">
+(function(){
+  document.addEventListener('contextmenu',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    e.preventDefault();
+  },{capture:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key?e.key.toUpperCase():'';
+    var c=e.ctrlKey||e.metaKey;
+    if(e.keyCode===123||k==='F12'||(c&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(c&&(k==='U'||k==='S'))){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
+  <script defer src="/daily-content.js"></script>
+  <script src="/pulso-radar.js" defer></script>
+</body>
+</html>

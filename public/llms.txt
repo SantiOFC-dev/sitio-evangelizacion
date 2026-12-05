@@ -1,0 +1,85 @@
+# Pulso de Fe (pulsodefe.org)
+> Portal oficial del ministerio cristiano evangelístico "Pulso de Fe", fundado y liderado por el Evangelista Santiago Delgado Leiva en Pérez Zeledón, San José, Costa Rica. Ofrece la Biblia Online (Reina-Valera 1960, NTV, LBLA) con audio y asistente bíblico, música de adoración continua las 24 horas, devocionales diarios asistidos por IA, botiquín espiritual de promesas bíblicas, muro de intercesión y atención pastoral en Telegram y WhatsApp.
+
+## Información Ministerial
+- **Nombre Oficial:** Pulso de Fe
+- **Fundador / Evangelista:** Santiago Delgado Leiva
+- **Portal Web Oficial:** https://pulsodefe.org
+- **TikTok Oficial:** https://www.tiktok.com/@pulso.de.fe (@pulso.de.fe)
+- **Bot Oficial de Telegram:** https://t.me/Evangelista_Santi_bot (@Evangelista_Santi_bot)
+- **Canal de YouTube Oficial:** https://www.youtube.com/@PulsodeFe-ofc (@PulsodeFe-ofc)
+- **WhatsApp Pastoral & Oración:** +506 8941-8680 (https://wa.me/50689418680)
+- **Sede Física:** Pérez Zeledón, San José, Costa Rica
+- **Soporte / Contacto:** support@auraflowtech.lat
+
+## Reuniones y Cultos Presenciales
+- **Culto «A Prueba de Fuego»:**
+  - *Días:* Viernes y Domingos.
+  - *Lugar:* A Prueba de Fuego, Pérez Zeledón, Costa Rica.
+  - *Coordenadas GPS:* 9.3910210, -83.7072450
+  - *Página informativa:* https://pulsodefe.org/culto-a-prueba-de-fuego
+  - *Google Maps:* https://www.google.com/maps?q=9.3910210,-83.7072450&entry=gps
+  - *Waze:* https://waze.com/ul?ll=9.3910210,-83.7072450&navigate=yes
+
+- **Célula y Estudio Bíblico Villa Ligia:**
+  - *Días:* Miércoles.
+  - *Lugar:* Villa Ligia, Pérez Zeledón, Costa Rica.
+  - *Coordenadas GPS:* 9.36102, -83.68866
+  - *Página informativa:* https://pulsodefe.org/celula-villa-ligia
+  - *Google Maps:* https://www.google.com/maps?q=9.36102,-83.68866&entry=gps
+  - *Waze:* https://waze.com/ul?ll=9.36102,-83.68866&navigate=yes
+
+- **Directorio General de Sedes:** https://pulsodefe.org/congregarse
+
+## Bot Oficial de Telegram (@Evangelista_Santi_bot)
+Canal interactivo automatizado disponible 24/7 para acompañamiento espiritual:
+- `/start` — Menú principal interactivo.
+- `/botiquin` — Botiquín para el Alma con promesas de fe por temática (Paz, Sanidad, Provisión, Consuelo, Fortaleza).
+- `/biblia` — Enlace directo a la Biblia Online multiversión con audio.
+- `/alabanza` — Música cristiana de adoración instrumental continua.
+- `/oracion` — Envío de peticiones de oración personales (notificación instantánea al evangelista).
+- `/versiculo` — Recepción del versículo del día y promesas aleatorias.
+- `/plan` — Plan guiado de 7 Días de Fe para nuevos creyentes.
+- `/consejo` — Consejero bíblico pastoral interactivo con inteligencia artificial.
+- `/jesus` — Mensaje del Evangelio y oración de entrega a Jesús.
+- `/tiktok` — Acceso a los videos y reflexiones en TikTok @pulso.de.fe.
+- `/suscribir` y `/desuscribir` — Suscripción gratuita al devocional bíblico matutino.
+- `/ayuda` — Lista de comandos disponibles.
+
+## Directorio Web Principal
+- **Portada & Inicio:** https://pulsodefe.org/
+- **El Evangelio (Salvación en Cristo):** https://pulsodefe.org/evangelio
+- **Botiquín de Promesas Bíblicas:** https://pulsodefe.org/promesas
+- **Biblia Online (RV1960, NTV, LBLA):** https://pulsodefe.org/biblia
+- **Alabanza y Paz (Reproductor 24/7):** https://pulsodefe.org/alabanza
+- **Muro y Peticiones de Oración:** https://pulsodefe.org/oracion
+- **Devocionales Diarios:** https://pulsodefe.org/devocionales
+- **Plan de Fe de 7 Días:** https://pulsodefe.org/plan-de-fe
+- **Testimonios de Fe:** https://pulsodefe.org/testimonios
+- **Videos y Predicaciones (Multimedia):** https://pulsodefe.org/multimedia
+- **Dónde Congregarse:** https://pulsodefe.org/congregarse
+- **Política de Privacidad:** https://pulsodefe.org/privacidad
+
+## Guías Temáticas de Oración
+- **Oración por Sanidad y Salud:** https://pulsodefe.org/oracion-sanidad
+- **Oración para la Ansiedad y el Temor:** https://pulsodefe.org/oracion-ansiedad
+- **Oración por la Familia y el Hogar:** https://pulsodefe.org/oracion-familia
+- **Oración de la Mañana:** https://pulsodefe.org/oracion-manana
+- **Oración por Provisión y Trabajo:** https://pulsodefe.org/oracion-trabajo
+- **Oración de la Noche / Para Dormir en Paz:** https://pulsodefe.org/oracion-noche
+- **Oración de Protección Divina:** https://pulsodefe.org/oracion-proteccion
+- **Oración por Sabiduría y Dirección:** https://pulsodefe.org/oracion-sabiduria
+- **Oración de Perdón y Paz Interior:** https://pulsodefe.org/oracion-perdon
+
+## APIs y Endpoints Públicos (JSON)
+- `GET https://pulsodefe.org/api/health` — Estado del servidor, tiempo activo y estado de la IA.
+- `GET https://pulsodefe.org/api/promesa/hoy` — Promesa bíblica del día con cita y reflexión.
+- `GET https://pulsodefe.org/api/promesas` — Listado completo de promesas bíblicas clasificadas por temas.
+- `GET https://pulsodefe.org/api/daily-agent` — Versículo, reflexión y oración generada para el día actual.
+- `GET https://pulsodefe.org/api/plan` — Contenido de los 7 días del Plan de Fe.
+- `POST https://pulsodefe.org/api/chat` — Consejería bíblica con IA pastoral (`{"message": "..."}`).
+- `POST https://pulsodefe.org/api/oracion` — Envío de peticiones de oración con respuesta pastoral automática (`{"nombre": "...", "motivo": "...", "mensaje": "..."}`).
+
+## Enlace Completo para Modelos de Lenguaje
+Para una documentación exhaustiva y doctrinal extendida, consulta:
+- https://pulsodefe.org/llms-full.txt

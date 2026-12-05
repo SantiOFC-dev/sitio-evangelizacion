@@ -13,29 +13,46 @@ const WABOT_URL = process.env.WABOT_URL || 'http://127.0.0.1:8001';
 const CONFIG_PATH = path.join(__dirname, '..', 'data', 'whatsapp-grupos.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 
+function normalizeIndividualTargets(list) {
+  const unique = new Set();
+  for (const item of list || []) {
+    const trimmed = String(item || '').trim();
+    if (!trimmed) continue;
+    if (trimmed.endsWith('@g.us') || trimmed.endsWith('@broadcast') || trimmed.includes('@newsletter')) {
+      continue;
+    }
+    const digits = trimmed.replace(/@s\.whatsapp\.net$/i, '').replace(/\D/g, '');
+    if (digits.length >= 7 && digits.length <= 20) {
+      unique.add(`${digits}@s.whatsapp.net`);
+    }
+  }
+  return Array.from(unique);
+}
+
 function loadJids() {
   const fromEnv = String(process.env.WHATSAPP_JIDS || '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  if (fromEnv.length) return fromEnv;
+  if (fromEnv.length) return normalizeIndividualTargets(fromEnv);
 
   if (!fs.existsSync(CONFIG_PATH)) return [];
   try {
     const data = JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
-    return Array.isArray(data.jids) ? data.jids.map((s) => String(s).trim()).filter(Boolean) : [];
+    return Array.isArray(data.jids) ? normalizeIndividualTargets(data.jids) : [];
   } catch {
     return [];
   }
 }
 
 async function main() {
-  const resp = await fetch(`${SITIO_URL}/api/promesa/hoy`);
-  if (!resp.ok) throw new Error(`Error consultando /api/promesa/hoy: HTTP ${resp.status}`);
+  const resp = await fetch(`${SITIO_URL}/api/daily-agent`);
+  if (!resp.ok) throw new Error(`Error consultando /api/daily-agent: HTTP ${resp.status}`);
   const data = await resp.json();
-  const p = data.promesa || data;
-  const cita = p.cita || 'Palabra de Dios';
-  const texto = p.rv || p.texto || '';
+  const daily = data.daily;
+  const cita = String(daily?.cita || '').trim();
+  const texto = String(daily?.versiculo || '').trim();
+  if (!data.ok || !texto || !cita) throw new Error('La API diaria no devolvió un versículo y una cita válidos.');
 
   const mensaje = [
     '📖 *Versículo del Día — Pulso de Fe*',
@@ -43,7 +60,7 @@ async function main() {
     `_"${texto}"_`,
     `— *${cita}* (RV1960)`,
     '',
-    '🙏 Lee la Biblia y pide oración en: https://pulsodefe.auraflowtech.lat'
+    '🙏 Lee la Biblia y pide oración en: https://pulsodefe.org'
   ].join('\n');
 
   const jids = loadJids();
@@ -63,7 +80,8 @@ async function main() {
     const r = await fetch(`${WABOT_URL}/api/chat/send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ jid, text: mensaje })
+      body: JSON.stringify({ jid, text: mensaje }),
+      signal: AbortSignal.timeout(10000)
     });
     const out = await r.json().catch(() => ({}));
     if (!r.ok) {

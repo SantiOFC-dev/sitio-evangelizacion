@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es-CR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Pulso de Fe 24/7 | Alabanza y Adoración en Vivo</title>
+  <meta name="description" content="Escucha Radio Pulso de Fe en vivo las 24 horas: alabanza, adoración y música cristiana continua para llenar tu hogar de paz.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pulsodefe.org/radio">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Pulso de Fe">
+  <meta property="og:title" content="Radio Pulso de Fe 24/7 | Alabanza y Adoración en Vivo">
+  <meta property="og:description" content="Escucha Radio Pulso de Fe en vivo las 24 horas: alabanza, adoración y música cristiana continua para llenar tu hogar de paz.">
+  <meta property="og:url" content="https://pulsodefe.org/radio">
+  <meta property="og:image" content="https://pulsodefe.org/img/hero-pulsodefe.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Radio Pulso de Fe 24/7 | Alabanza y Adoración en Vivo">
+  <meta name="twitter:description" content="Alabanza, adoración y música cristiana en vivo las 24 horas en Pulso de Fe.">
+  <meta name="twitter:image" content="https://pulsodefe.org/img/hero-pulsodefe.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "RadioStation",
+        "@id": "https://pulsodefe.org/radio#station",
+        "name": "Radio Pulso de Fe 24/7",
+        "url": "https://pulsodefe.org/radio",
+        "description": "Emisora cristiana en línea de alabanza y adoración continua las 24 horas.",
+        "parentOrganization": { "@id": "https://pulsodefe.org/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pulsodefe.org/" },
+          { "@type": "ListItem", "position": 2, "name": "Radio 24/7", "item": "https://pulsodefe.org/radio" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-amber-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">← Inicio</a>
+        <img src="/img/icon-pulsodefe.jpg" alt="Pulso de Fe" class="w-9 h-9 rounded-xl object-cover border border-amber-500/30" />
+        <div>
+          <h1 class="font-serif text-lg font-bold text-white leading-tight">Radio Pulso de Fe</h1>
+          <p class="text-[11px] text-amber-400 font-semibold">Transmisión Cristiana 24/7</p>
+        </div>
+      </div>
+      <a href="/oracion" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🙏 Pedir Oración</a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 space-y-8">
+    <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-amber-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl text-center space-y-6 relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold uppercase tracking-wider">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+        <span>EN VIVO · 24/7</span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Sonando ahora</p>
+        <h2 id="radioTrackName" class="font-serif text-2xl sm:text-3xl font-bold text-white">Conectando con la emisora...</h2>
+      </div>
+
+      <div class="flex flex-col items-center gap-4 pt-2">
+        <button id="radioPlayBtn" type="button" class="w-20 h-20 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-3xl flex items-center justify-center shadow-2xl shadow-amber-500/30 transition-transform active:scale-95 cursor-pointer" aria-label="Reproducir Radio">
+          ▶
+        </button>
+        <div id="radioWave" class="hidden items-end gap-1 h-5" aria-hidden="true">
+          <span class="w-1.5 bg-amber-400 rounded-full animate-bounce h-3"></span>
+          <span class="w-1.5 bg-amber-300 rounded-full animate-bounce h-5" style="animation-delay:0.1s"></span>
+          <span class="w-1.5 bg-amber-400 rounded-full animate-bounce h-2.5" style="animation-delay:0.2s"></span>
+          <span class="w-1.5 bg-amber-300 rounded-full animate-bounce h-4" style="animation-delay:0.3s"></span>
+        </div>
+        <p id="radioStatus" class="text-xs text-slate-300">Toca Play para escuchar la transmisión en vivo</p>
+      </div>
+
+      <div class="flex items-center justify-center gap-3 pt-2 flex-wrap">
+        <button id="radioAmenBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold cursor-pointer active:scale-95 transition-transform">🙏 Amén, me bendice</button>
+        <a id="radioShareWa" href="https://wa.me/?text=📻%20Escucha%20Radio%20Pulso%20de%20Fe%20en%20vivo%20las%2024%20horas%3A%20https%3A%2F%2Fpulsodefe.org%2Fradio" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">📲 Compartir Radio</a>
+        <a href="/biblia" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-semibold border border-slate-700">📖 Leer la Biblia</a>
+      </div>
+
+      <audio id="radioAudio" preload="none" playsinline></audio>
+    </section>
+
+    <section id="radioMultimediaCard" class="hidden bg-slate-900/80 border border-sky-500/30 rounded-2xl p-5 sm:p-6 space-y-2 text-center shadow-xl">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+        <span>📺</span><span id="mmSlideTitle">En Pantalla Ahora</span>
+      </div>
+      <p id="mmSlideText" class="font-serif text-lg sm:text-xl text-white leading-relaxed whitespace-pre-line"></p>
+      <p id="mmSlideRef" class="text-xs font-bold text-amber-400 uppercase tracking-wider"></p>
+    </section>
+
+    <!-- Versículo y Palabra del Día mientras escuchas -->
+    <section id="radioDailyCard" class="bg-slate-900/80 border border-amber-500/25 rounded-2xl p-5 sm:p-6 space-y-2.5 shadow-xl">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400">📖 Palabra del Día en Radio Pulso de Fe</span>
+        <a href="/evangelio" class="text-[11px] text-slate-400 hover:text-amber-300 font-semibold">Conocer a Jesús →</a>
+      </div>
+      <p id="radioDailyVerse" class="font-serif text-base sm:text-lg text-slate-100 italic leading-relaxed">Cargando versículo de hoy...</p>
+      <p id="radioDailyRef" class="text-xs font-bold text-amber-300"></p>
+    </section>
+
+    <!-- Petición de Oración rápida en vivo + Muro de la comunidad -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form id="radioQuickPrayerForm" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold text-white">🙏 Envía tu petición mientras escuchas</h3>
+        <input id="rqNombre" type="text" placeholder="Tu nombre (opcional)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
+        <textarea id="rqMensaje" rows="3" required placeholder="¿Por qué podemos orar contigo hoy?" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold cursor-pointer">Enviar Petición al Aire</button>
+        <p id="rqStatus" class="hidden text-xs"></p>
+      </form>
+
+      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">🕊️ Orando en Comunidad</h3>
+          <a href="/oracion" class="text-[11px] text-amber-400 hover:underline">Ver muro →</a>
+        </div>
+        <div id="radioPrayersList" class="space-y-2 text-xs">
+          <p class="text-slate-500">Cargando peticiones...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emisoras Cristianas en Vivo (Radio Browser API) -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold text-white">📻 Emisoras Cristianas en Español</h3>
+          <p class="text-[11px] text-slate-400">Directorio abierto vía Radio Browser — haz clic para escuchar en vivo.</p>
+        </div>
+        <span id="extStationNow" class="text-[11px] text-amber-400 font-semibold hidden"></span>
+      </div>
+      <audio id="extStationPlayer" controls class="w-full hidden h-10"></audio>
+      <div id="extStationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+        <p class="text-slate-500 col-span-full">Cargando emisoras...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+      const audio = document.getElementById('radioAudio');
+      const playBtn = document.getElementById('radioPlayBtn');
+      const statusEl = document.getElementById('radioStatus');
+      const trackEl = document.getElementById('radioTrackName');
+      const waveEl = document.getElementById('radioWave');
+      const amenBtn = document.getElementById('radioAmenBtn');
+      let playing = false;
+      let lastStartedAt = '';
+
+      if (amenBtn) {
+        amenBtn.addEventListener('click', () => {
+          amenBtn.textContent = '🙏 ¡Amén! Gloria a Dios ✓';
+          amenBtn.classList.add('bg-emerald-500/20', 'border-emerald-500/40', 'text-emerald-300');
+        });
+      }
+
+      playBtn.addEventListener('click', async () => {
+        if (!playing) {
+          audio.src = `${apiBase}/radio/stream?t=${Date.now()}`;
+          statusEl.textContent = 'Conectando señal en vivo...';
+          try {
+            await audio.play();
+            playing = true;
+            playBtn.textContent = '⏸';
+            if (waveEl) { waveEl.classList.remove('hidden'); waveEl.classList.add('flex'); }
+            statusEl.textContent = 'Escuchando Radio Pulso de Fe en vivo';
+          } catch (err) {
+            statusEl.textContent = 'Toca de nuevo para iniciar el audio';
+          }
+        } else {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+          playing = false;
+          playBtn.textContent = '▶';
+          if (waveEl) { waveEl.classList.add('hidden'); waveEl.classList.remove('flex'); }
+          statusEl.textContent = 'Transmisión pausada';
+        }
+      });
+
+      async function refreshStatus() {
+        try {
+          const [r, rMm] = await Promise.all([
+            fetch(`${apiBase}/radio/now-playing`, { cache: 'no-store' }),
+            fetch(`${apiBase}/live/public-slide`, { cache: 'no-store' }).catch(() => null)
+          ]);
+          const d = await r.json();
+          if (d && d.ok) {
+            trackEl.textContent = d.currentTrack?.name || 'Alabanza 24/7';
+            const newStartedAt = d.currentTrack?.startedAt || '';
+            if (playing && lastStartedAt && newStartedAt && newStartedAt !== lastStartedAt) {
+              audio.src = `${apiBase}/radio/stream?t=${Date.now()}`;
+              audio.play().catch(() => {});
+            }
+            if (newStartedAt) lastStartedAt = newStartedAt;
+          }
+          if (rMm && rMm.ok) {
+            const mm = await rMm.json();
+            const card = document.getElementById('radioMultimediaCard');
+            const s = mm && mm.ok ? mm.slide : null;
+            if (card && s && s.text && s.mode !== 'black' && s.mode !== 'clear') {
+              document.getElementById('mmSlideTitle').textContent = s.title || 'En Pantalla Ahora';
+              document.getElementById('mmSlideText').textContent = s.text;
+              document.getElementById('mmSlideRef').textContent = s.ref || '';
+              card.classList.remove('hidden');
+            } else if (card) {
+              card.classList.add('hidden');
+            }
+          }
+        } catch (_) {}
+      }
+
+      refreshStatus();
+      setInterval(refreshStatus, 2500);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') refreshStatus();
+      });
+
+      async function loadRadioExtras() {
+        try {
+          const rDaily = await fetch(`${apiBase}/daily-agent`, { cache: 'no-store' });
+          const dDaily = await rDaily.json();
+          if (dDaily && dDaily.ok && dDaily.daily) {
+            document.getElementById('radioDailyVerse').textContent = `«${dDaily.daily.versiculo}»`;
+            document.getElementById('radioDailyRef').textContent = `— ${dDaily.daily.cita}`;
+          }
+        } catch (_) {}
+        try {
+          const rPray = await fetch(`${apiBase}/oraciones/publicas?limit=4`, { cache: 'no-store' });
+          const dPray = await rPray.json();
+          const box = document.getElementById('radioPrayersList');
+          if (box && dPray && dPray.ok && Array.isArray(dPray.oraciones)) {
+            if (!dPray.oraciones.length) {
+              box.innerHTML = '<p class="text-slate-500">Sé el primero en compartir una petición.</p>';
+            } else {
+              box.innerHTML = '';
+              dPray.oraciones.slice(0, 4).forEach((p) => {
+                const item = document.createElement('div');
+                item.className = 'p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1';
+                const top = document.createElement('div');
+                top.className = 'flex items-center justify-between text-[11px]';
+                const n = document.createElement('span');
+                n.className = 'font-bold text-amber-300';
+                n.textContent = p.nombre || 'Anónimo';
+                const a = document.createElement('span');
+                a.className = 'text-slate-400';
+                a.textContent = `🙏 ${p.amen_count || 0}`;
+                top.append(n, a);
+                const msg = document.createElement('p');
+                msg.className = 'text-slate-300 line-clamp-2';
+                msg.textContent = p.mensaje || '';
+                item.append(top, msg);
+                box.appendChild(item);
+              });
+            }
+          }
+        } catch (_) {}
+      }
+
+      const rqForm = document.getElementById('radioQuickPrayerForm');
+      if (rqForm) {
+        rqForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const st = document.getElementById('rqStatus');
+          const nombre = document.getElementById('rqNombre').value.trim() || 'Oyente de Radio';
+          const mensaje = document.getElementById('rqMensaje').value.trim();
+          if (!mensaje) return;
+          st.classList.remove('hidden');
+          st.className = 'text-xs text-sky-400';
+          st.textContent = 'Enviando petición...';
+          try {
+            const r = await fetch(`${apiBase}/oracion`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ tipo: 'peticion', canal: 'radio', nombre, motivo: 'Radio 24/7', mensaje, publica: false, consentimiento: true })
+            });
+            const d = await r.json();
+            if (r.ok && d.ok) {
+              st.className = 'text-xs text-emerald-400';
+              st.textContent = '✅ Petición recibida. ¡Estaremos orando por ti!';
+              rqForm.reset();
+            } else {
+              st.className = 'text-xs text-rose-400';
+              st.textContent = d.error || 'No se pudo enviar.';
+            }
+          } catch (_) {
+            st.className = 'text-xs text-rose-400';
+            st.textContent = 'Error de conexión.';
+          }
+        });
+      }
+
+      loadRadioExtras();
+      setInterval(loadRadioExtras, 60000);
+
+      async function loadExternalStations() {
+        const grid = document.getElementById('extStationsGrid');
+        const player = document.getElementById('extStationPlayer');
+        const nowLbl = document.getElementById('extStationNow');
+        if (!grid) return;
+        try {
+          const r = await fetch(`${apiBase}/radio/emisoras?q=christian&lang=spanish`);
+          const d = await r.json();
+          if (!d.ok || !Array.isArray(d.stations) || !d.stations.length) {
+            grid.innerHTML = '<p class="text-slate-500 col-span-full">No hay emisoras disponibles en este momento.</p>';
+            return;
+          }
+          grid.innerHTML = '';
+          d.stations.slice(0, 6).forEach((st) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-left p-3 rounded-xl bg-slate-950/70 hover:bg-slate-950 border border-slate-800 hover:border-amber-500/40 transition-colors cursor-pointer';
+            const title = document.createElement('div');
+            title.className = 'font-bold text-slate-200 truncate';
+            title.textContent = st.name;
+            const meta = document.createElement('div');
+            meta.className = 'text-[11px] text-slate-400 truncate mt-0.5';
+            meta.textContent = `${st.country || 'Internacional'}${st.bitrate ? ' · ' + st.bitrate + ' kbps' : ''}`;
+            btn.append(title, meta);
+            btn.addEventListener('click', () => {
+              if (!player) return;
+              player.src = st.streamUrl;
+              player.classList.remove('hidden');
+              player.play().catch(() => {});
+              if (nowLbl) {
+                nowLbl.textContent = `Sonando: ${st.name}`;
+                nowLbl.classList.remove('hidden');
+              }
+            });
+            grid.appendChild(btn);
+          });
+        } catch (_) {
+          grid.innerHTML = '<p class="text-slate-500 col-span-full">No se pudieron cargar las emisoras externas.</p>';
+        }
+      }
+      loadExternalStations();
+    })();
+  </script>
+  <script src="/pwa-client.js"></script>
+</body>
+</html>

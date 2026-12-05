@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviso y Política de Cookies — Pulso de Fe</title>
+  <meta name="description" content="Información clara sobre el uso de cookies, almacenamiento local y caché PWA en Pulso de Fe.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pulsodefe.org/cookies">
+  <meta property="og:title" content="Aviso de Cookies — Pulso de Fe">
+  <meta property="og:description" content="Cómo utilizamos almacenamiento local y cookies técnicas en Pulso de Fe sin rastreo publicitario.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/jpeg" href="img/icon-pulsodefe.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <!-- Web App / PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pulso de Fe">
+  <meta name="application-name" content="Pulso de Fe">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a id="homeLink" href="/" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-amber-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg transition-colors">← Pulso de Fe</a>
+      <div class="flex items-center gap-2">
+        <a id="bibliaLink" href="/biblia" class="text-xs font-semibold text-slate-300 hover:text-amber-400 px-3 py-1.5 rounded-lg">📖 Biblia</a>
+        <a id="alabanzaLink" href="/alabanza" class="text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">🎵 Alabanza</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-10 space-y-8">
+    <article class="space-y-6">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">Transparencia Digital</span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-tight">Aviso y Política de Cookies</h1>
+      <p class="text-sm text-slate-400">Última actualización: 5 de diciembre de 2026</p>
+
+      <p class="text-slate-300 leading-relaxed">
+        En <strong>Pulso de Fe</strong> respetamos tu privacidad. Este sitio utiliza almacenamiento local del navegador (<code>localStorage</code>, caché de aplicación web PWA) y cookies técnicas mínimas para que puedas leer la Biblia, escuchar devocionales y navegar incluso con conexión limitada. <strong>No usamos cookies de publicidad ni vendemos tu actividad a redes de anuncios.</strong>
+      </p>
+
+      <section class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-white">1. ¿Qué tecnologías utilizamos?</h2>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300 text-sm sm:text-base">
+          <li><strong>Esenciales y PWA (siempre activas):</strong> permiten recordar tu elección en el aviso de cookies, el funcionamiento sin conexión mediante nuestro <em>Service Worker</em> y la estabilidad básica del sitio.</li>
+          <li><strong>Preferencias y funcionalidad:</strong> guardan localmente tu progreso de lectura, último capítulo bíblico consultado o idioma seleccionado para mejorar tu experiencia sin crear cuentas obligatorias.</li>
+          <li><strong>Contenido embebido de terceros:</strong> en secciones como Alabanza o Multimedia, al reproducir videos de YouTube utilizamos el dominio de privacidad mejorada (<code>youtube-nocookie.com</code>), el cual solo activa cookies técnicas cuando decides reproducir el video.</li>
+        </ul>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <h2 class="font-serif text-xl font-bold text-white">2. Tu estado y preferencias actuales</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Puedes revisar o cambiar tu preferencia de cookies en cualquier momento desde aquí o desde el enlace en el pie de página:
+        </p>
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-sm">
+            <span class="text-slate-400">Estado actual:</span>
+            <strong id="cookieStatusLabel" class="text-amber-400 ml-1">Verificando...</strong>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="if(window.openCookiePreferences){window.openCookiePreferences();} setTimeout(updateCookieStatusUI, 150);" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-colors">
+              Configurar preferencias
+            </button>
+            <button type="button" onclick="try{localStorage.removeItem('pulso_cookie_consent');}catch(_){} if(window.openCookiePreferences){window.openCookiePreferences();} updateCookieStatusUI();" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs cursor-pointer transition-colors">
+              Restablecer aviso
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-white">3. Cómo desactivar cookies desde tu navegador</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          También puedes bloquear o eliminar cookies y almacenamiento local directamente en la configuración de privacidad de Chrome, Safari, Firefox, Edge o tu navegador móvil. Ten en cuenta que desactivar el almacenamiento local puede reiniciar tus marcadores de lectura bíblica guardados en el dispositivo.
+        </p>
+      </section>
+
+      <section class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-2">
+        <h2 class="font-serif text-xl font-bold text-white">4. Más información</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Para conocer cómo tratamos tus datos personales y peticiones de oración, revisa nuestra <a id="privacidadLink" href="/privacidad" class="text-amber-400 hover:underline">Política de Privacidad</a> y los <a id="terminosLink" href="/terminos" class="text-amber-400 hover:underline">Términos de Uso</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 space-y-2">
+    <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+      <a id="footerPrivacidad" href="/privacidad" class="hover:text-amber-400">Política de Privacidad</a>
+      <span>·</span>
+      <a id="footerTerminos" href="/terminos" class="hover:text-amber-400">Términos de Uso</a>
+      <span>·</span>
+      <a id="footerCookies" href="/cookies" class="text-amber-400">Aviso de Cookies</a>
+    </div>
+    <div>Pulso de Fe • Ministerio Evangelista Santiago Delgado</div>
+  </footer>
+
+  <script>
+    function updateCookieStatusUI() {
+      const el = document.getElementById('cookieStatusLabel');
+      if (!el) return;
+      try {
+        const raw = localStorage.getItem('pulso_cookie_consent');
+        if (!raw) {
+          el.textContent = 'Pendiente de elección';
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.level === 'all') {
+          el.textContent = 'Esenciales y funcionales aceptadas';
+        } else {
+          el.textContent = 'Solo esenciales / técnicas';
+        }
+      } catch (_) {
+        el.textContent = 'Configuración guardada';
+      }
+    }
+
+    (function () {
+      const base = window.location.pathname.startsWith('/evangelista') ? '/evangelista' : '';
+      if (base) {
+        ['homeLink', 'bibliaLink', 'alabanzaLink', 'privacidadLink', 'terminosLink', 'footerPrivacidad', 'footerTerminos', 'footerCookies'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el && el.getAttribute('href').startsWith('/')) {
+            el.href = base + el.getAttribute('href');
+          }
+        });
+      }
+      updateCookieStatusUI();
+      window.addEventListener('pulso:cookie-consent-updated', updateCookieStatusUI);
+    })();
+  </script>
+  <script src="/pwa-client.js"></script>
+  <script src="/pulso-radar.js" defer></script>
+</body>
+</html>

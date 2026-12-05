@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
   <title>Panel Pastoral — Pulso de Fe</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -33,6 +34,7 @@
         <p class="text-slate-400 text-sm">Seguimiento de peticiones de oración, decisiones de fe y ajustes del ministerio.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <a href="/radar/" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-semibold transition-colors">📡 Radar LIVE</a>
         <a href="./biblia" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs sm:text-sm font-medium transition-colors">📖 Biblia</a>
         <a href="./alabanza" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">🎵 Alabanza</a>
         <a id="backToSite" href="./" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors">Ver Sitio</a>
@@ -40,8 +42,19 @@
       </div>
     </header>
 
+    <!-- Barra de Pestañas del Panel -->
+    <nav id="panelTabs" class="sticky top-2 z-30 flex items-center gap-1.5 overflow-x-auto bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-2xl p-1.5 shadow-xl text-xs">
+      <button type="button" data-panel-tab="resumen" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer">📊 Resumen</button>
+      <button type="button" data-panel-tab="oraciones" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer">🙏 Oraciones</button>
+      <button type="button" data-panel-tab="radio" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer">🎙️ Radio &amp; Estudio</button>
+      <button type="button" data-panel-tab="agentes" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer">🎬 TikTok &amp; IA</button>
+      <button type="button" data-panel-tab="academias" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer">🎓 Academias</button>
+      <button type="button" data-panel-tab="config" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer">⚙️ Config</button>
+      <button type="button" data-panel-tab="all" class="panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-400 hover:text-white cursor-pointer ml-auto">👁️ Todo</button>
+    </nav>
+
     <!-- Métricas -->
-    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+    <section data-tab="resumen" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <p class="text-xs text-slate-400">Total registros</p>
         <p id="statTotal" class="text-2xl font-bold text-white mt-1">0</p>
@@ -65,7 +78,7 @@
     </section>
 
     <!-- Métricas de Visitas -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+    <section data-tab="resumen" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <p class="text-xs text-slate-400">Personas que entraron hoy</p>
         <p id="statVisitasHoy" class="text-2xl font-bold text-violet-400 mt-1">0</p>
@@ -81,7 +94,7 @@
     </section>
 
     <!-- Estado del Sistema y Aviso en Portada -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <section data-tab="resumen" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-bold text-white">⚡ Estado del Sistema</h2>
@@ -127,7 +140,7 @@
     </section>
 
     <!-- Transmisión en Vivo / Video Destacado -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+    <section data-tab="resumen" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-rose-400">🔴 Transmisión en Vivo / Video Destacado</h2>
@@ -149,7 +162,7 @@
     </section>
 
     <!-- Origen de las visitas -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+    <section data-tab="resumen" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
         <h2 class="text-sm font-bold text-white">🌍 De dónde vienen las visitas</h2>
         <span class="text-[11px] text-slate-400">Tip para TikTok: usa <code class="text-amber-300">?utm_source=tiktok</code> en tu enlace</span>
@@ -159,8 +172,47 @@
       </div>
     </section>
 
+    <!-- GENERADOR DE GUIONES VIRALES PARA TIKTOK / REELS -->
+    <section data-tab="agentes" class="bg-gradient-to-r from-slate-900 via-slate-900 to-pink-950/30 border border-pink-500/30 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-pink-400 flex items-center gap-2">
+            <span>🎬 Generador de Guiones Virales para TikTok / Shorts (IA)</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-pink-500/20 text-pink-300 font-bold uppercase tracking-wider">Viral Booster</span>
+          </h2>
+          <p class="text-xs text-slate-400">Genera en 5 segundos guiones de 30s con gancho psicológico, promesa bíblica y CTA para llevar miles de visitas a <strong class="text-white">pulsodefe.org</strong>.</p>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-400 text-xs py-1">Ideas rápidas:</span>
+          <button type="button" class="btn-quick-tiktok px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs cursor-pointer">😰 Ansiedad nocturna</button>
+          <button type="button" class="btn-quick-tiktok px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs cursor-pointer">🤒 Sanidad divina</button>
+          <button type="button" class="btn-quick-tiktok px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs cursor-pointer">💼 Falta de empleo / dinero</button>
+          <button type="button" class="btn-quick-tiktok px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs cursor-pointer">🕊️ Paz en la tormenta</button>
+          <button type="button" class="btn-quick-tiktok px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs cursor-pointer">💔 Matrimonio o familia rota</button>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="tiktokTopicInput" type="text" placeholder="Escribe el tema del video (ej: Si estás a punto de rendirte hoy...)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-pink-500 focus:outline-none" />
+          <button id="btnGenerateTiktokScript" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-pink-900/30 transition-all cursor-pointer">
+            <span>✨ Generar Guión</span>
+          </button>
+        </div>
+
+        <div id="tiktokScriptResultBox" class="hidden space-y-3 pt-2">
+          <div class="relative bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-200 whitespace-pre-wrap font-mono leading-relaxed max-h-96 overflow-y-auto" id="tiktokScriptContent"></div>
+          <div class="flex items-center gap-2">
+            <button id="btnCopyTiktokScript" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold cursor-pointer">📋 Copiar Guión Completo</button>
+            <span id="tiktokCopyStatus" class="hidden text-xs text-emerald-400 font-bold">¡Copiado al portapapeles!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Radar en Vivo: Quién entra a la Web -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+    <section data-tab="config" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-amber-400 flex items-center gap-2">
@@ -212,7 +264,7 @@
     </section>
 
     <!-- Configuración del Ministerio (WhatsApp + Telegram) -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+    <section data-tab="config" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-base font-bold text-white">Configuración del Ministerio</h2>
@@ -242,14 +294,44 @@
       <p id="cfgStatus" class="hidden text-xs"></p>
     </section>
 
+    <section data-tab="config" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div>
+        <h2 class="text-base font-bold text-white">Administración de APIs</h2>
+        <p class="text-xs text-slate-400">Configura proveedores de IA. Las claves quedan ocultas después de guardarlas; deja el campo vacío para conservar la clave actual.</p>
+      </div>
+      <form id="apiConfigForm" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Gemini API Key (<span id="geminiKeyStatus">no configurada</span>)</label>
+          <input id="cfgGeminiKey" type="password" autocomplete="new-password" placeholder="AIza..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Groq API Key (<span id="groqKeyStatus">no configurada</span>)</label>
+          <input id="cfgGroqKey" type="password" autocomplete="new-password" placeholder="gsk_..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Pexels API Key — Video B-Roll gratis (<span id="pexelsKeyStatus">no configurada</span>)</label>
+          <input id="cfgPexelsKey" type="password" autocomplete="new-password" placeholder="Pexels API key..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ElevenLabs API Key — Voz Pro opcional (<span id="elevenKeyStatus">no configurada</span>)</label>
+          <input id="cfgElevenKey" type="password" autocomplete="new-password" placeholder="sk_..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-amber-500 focus:outline-none" />
+        </div>
+        <div class="flex gap-2">
+          <button type="submit" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Guardar claves</button>
+          <button id="btnTestApis" type="button" class="py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm">Probar conexiones</button>
+        </div>
+      </form>
+      <p id="apiConfigStatus" class="hidden text-xs"></p>
+    </section>
+
     <!-- Difusión Diaria: WhatsApp y Telegram -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <section data-tab="config" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
         <div>
           <h2 class="text-base font-bold text-emerald-400">📲 Versículo Diario por WhatsApp</h2>
-          <p class="text-xs text-slate-400">Agrega números (ej: 50688887777) o JIDs de grupos (@g.us), uno por línea.</p>
+          <p class="text-xs text-slate-400">Agrega solo números individuales con código de país (ej: 50688887777), uno por línea. Los grupos no reciben envío.</p>
         </div>
-        <textarea id="waJidsInput" rows="3" placeholder="50688887777&#10;120363000000000000@g.us" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
+        <textarea id="waJidsInput" rows="3" placeholder="50688887777&#10;50689418680" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
         <div class="flex flex-wrap gap-2">
           <button id="btnSaveWaJids" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors">Guardar Destinos</button>
           <button id="btnSendWaDaily" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">Enviar Versículo de Hoy</button>
@@ -265,20 +347,21 @@
         <textarea id="tgBroadcastInput" rows="3" placeholder="Escribe el mensaje para tus suscriptores de Telegram..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-base sm:text-sm text-white focus:border-sky-500 focus:outline-none"></textarea>
         <div class="flex flex-wrap gap-2">
           <button id="btnSendTgBroadcast" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition-colors">Enviar a Telegram</button>
+          <button id="btnSendTgDaily" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors">📖 Enviar Versículo de Hoy</button>
         </div>
         <p id="tgBroadcastStatus" class="hidden text-xs"></p>
       </div>
     </section>
 
     <!-- Agente IA: Actualización Diaria y Editor del Sitio -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+    <section data-tab="agentes" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-white">🤖 Agentes de Actualización y Edición</h2>
-          <p class="text-xs text-slate-400">El agente actualiza el versículo/reflexión diario automáticamente y edita el sitio según tus instrucciones.</p>
+          <p class="text-xs text-slate-400">Los agentes generan contenido diario para cada sección pública y pueden aplicar tus instrucciones editoriales.</p>
         </div>
         <button id="btnRefreshDaily" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-semibold transition-colors">
-          🔄 Regenerar Devocional de Hoy
+          🔄 Regenerar Contenido del Sitio
         </button>
       </div>
 
@@ -288,7 +371,7 @@
 
       <div class="space-y-2">
         <label for="agentEditPrompt" class="block text-xs text-slate-300 font-semibold">Editar la página con Agente IA (ej: "Cambia el título principal a..." o "Agrega una invitación para el culto del domingo a las 10am")</label>
-        <textarea id="agentEditPrompt" rows="3" placeholder="Escribe qué quieres cambiar o agregar en https://pulsodefe.auraflowtech.lat/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
+        <textarea id="agentEditPrompt" rows="3" placeholder="Escribe qué quieres cambiar o agregar en https://pulsodefe.org/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
         <div class="flex flex-wrap gap-2">
           <button id="btnAgentEdit" type="button" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition-colors">
             ✨ Aplicar Cambio con Agente
@@ -299,10 +382,112 @@
         </div>
         <p id="agentEditStatus" class="hidden text-xs"></p>
       </div>
+
+      <!-- Agente TikTok Diario -->
+      <div class="pt-4 border-t border-slate-800 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">🎬 Agente TikTok Diario (7:30 AM automático a Telegram)</h3>
+            <p class="text-xs text-slate-400">Genera cada día un guion viral con gancho, texto en pantalla, versículo, caption y hashtags.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnCopyTikTok" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold">📋 Copiar Guion</button>
+            <button id="btnRefreshTikTok" type="button" class="px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40 text-xs font-semibold">🎬 Generar Otro</button>
+            <button id="btnBuildTikTokVideo" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">🎥 Crear Video y Enviar a mi Telegram</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="tiktokDailyTopic" type="text" placeholder="Tema opcional (ej: vencer la ansiedad, perdón, propósito)..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-pink-500 focus:outline-none" />
+          <select id="tiktokVideoStyle" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-semibold focus:border-pink-500 focus:outline-none">
+            <option value="auto">🎨 Estilo: Automático</option>
+            <option value="editorial">📖 Editorial (Pregunta)</option>
+            <option value="cinematografico">🎬 Cinematográfico</option>
+            <option value="minimal">📜 Minimalista Claro</option>
+            <option value="impacto">⚡ Impacto (¡Detente!)</option>
+          </select>
+        </div>
+        <div id="tiktokDailyPreview" class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 space-y-2">
+          <p class="text-slate-400">Cargando guion de TikTok del día...</p>
+        </div>
+        <p id="tiktokVideoStatus" class="hidden text-xs"></p>
+      </div>
+    </section>
+
+    <!-- Control de Radio 24/7 y Estudio en Vivo -->
+    <section data-tab="radio" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-white">📻 Radio Pulso de Fe 24/7 (<a href="/radio" target="_blank" class="text-amber-400 hover:underline">/radio</a>)</h3>
+            <p id="radioAdminNow" class="text-xs text-slate-400">Cargando estado de la emisora...</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnRadioAiCurate" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-semibold">🤖 Agregar Alabanzas IA</button>
+            <button id="btnRadioSkip" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold">⏭️ Siguiente Pista</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input id="radioYtUrl" type="url" placeholder="Link de YouTube de alabanza para agregar a la radio..." class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          <input id="radioYtTitle" type="text" placeholder="Nombre de la canción (opcional)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
+          <button id="btnRadioAddYt" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">➕ Agregar a Radio</button>
+        </div>
+        <div id="radioAdminTracks" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <p id="radioAdminStatus" class="hidden text-xs"></p>
+
+        <!-- Consola DJ / Estudio de Radio en Vivo -->
+        <div class="mt-3 rounded-2xl bg-gradient-to-b from-slate-950 to-slate-900 border border-amber-500/30 p-4 space-y-4 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span id="studioLiveBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                <span class="w-2 h-2 rounded-full bg-slate-500"></span> FUERA DEL AIRE
+              </span>
+              <span class="text-xs font-bold text-amber-300 tracking-wide uppercase">🎛️ Consola DJ · Estudio en Vivo</span>
+            </div>
+            <span id="studioTimer" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-amber-300">00:00</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="studioLiveTitle" type="text" value="🎙️ EN VIVO — Palabra con Santiago Delgado" placeholder="Título del programa o predicación..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none" />
+            <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5">
+              <span class="text-[11px] text-slate-400 shrink-0">🎚️ Ganancia</span>
+              <input id="studioGainRange" type="range" min="0" max="200" value="110" class="w-full accent-amber-400 cursor-pointer" />
+              <span id="studioGainLabel" class="font-mono text-[11px] text-amber-300 w-9 text-right">110%</span>
+            </div>
+          </div>
+
+          <!-- Pads de Consola DJ -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button id="btnStudioToggle" type="button" class="py-3 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer shadow-lg shadow-rose-950/50 active:scale-95 transition-all">🎙️ Salir Al Aire</button>
+            <button id="btnStudioMute" type="button" disabled class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer active:scale-95 transition-all">🤫 Silenciar Mic</button>
+            <button id="btnStudioPause" type="button" class="py-3 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer active:scale-95 transition-all">⏸️ Pausar Radio</button>
+            <button id="btnStudioSkipPad" type="button" class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold cursor-pointer active:scale-95 transition-all">⏭️ Siguiente</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="djMoodSelect" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-semibold focus:border-amber-500 focus:outline-none">
+              <option value="auto">🎧 Agente DJ: Automático según la hora</option>
+              <option value="adoracion">🙏 Bloque: Adoración Profunda</option>
+              <option value="alegre">🔥 Bloque: Alabanza Alegre</option>
+              <option value="paz">🌙 Bloque: Noche de Paz / Instrumental</option>
+            </select>
+            <button id="btnDjProgram" type="button" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">🎧 Programar con Agente DJ</button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>Medidor VU en vivo</span>
+              <span id="studioMicHint">Toca "Salir Al Aire" para hablar o usa los pads DJ</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-900 border border-slate-800 overflow-hidden p-0.5">
+              <div id="studioVuBar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Filtros y Listado de Peticiones -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+    <section data-tab="oraciones" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <h2 class="text-base font-bold text-white">Peticiones de Oración y Decisiones</h2>
         <div class="flex flex-wrap items-center gap-2">
@@ -327,12 +512,65 @@
     </section>
 
     <!-- Moderación de Testimonios -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+    <section data-tab="oraciones" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-bold text-white">✨ Testimonios (Moderación)</h2>
         <button id="btnRefreshTestimonios" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Actualizar</button>
       </div>
       <div id="testimoniosList" class="space-y-3"></div>
+    </section>
+
+    <!-- Academias Online -->
+    <section data-tab="academias" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-amber-400">🎓 Academias Online (Cursos y Estudiantes)</h2>
+          <p class="text-xs text-slate-400">Administra cursos, lecciones y revisa el avance de los estudiantes.</p>
+        </div>
+        <button id="btnRefreshAcademias" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">Actualizar</button>
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <form id="formNewCurso" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-white">+ Nuevo Curso</h3>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <input id="acadCursoTitulo" type="text" required placeholder="Título del curso" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+            <select id="acadCursoNivel" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+              <option value="Inicial">Nivel: Inicial</option>
+              <option value="Intermedio">Nivel: Intermedio</option>
+              <option value="Avanzado">Nivel: Avanzado</option>
+            </select>
+          </div>
+          <input id="acadCursoSubtitulo" type="text" placeholder="Subtítulo breve" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          <textarea id="acadCursoDesc" rows="2" placeholder="Descripción del curso" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <input id="acadCursoDuracion" type="text" value="4 lecciones" placeholder="Duración estimada" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white w-40" />
+            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Crear curso</button>
+          </div>
+        </form>
+
+        <form id="formNewLeccion" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-white">+ Agregar Lección</h3>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <select id="acadLeccionCursoId" required class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></select>
+            <input id="acadLeccionTitulo" type="text" required placeholder="Título de la lección" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="grid gap-2 sm:grid-cols-2">
+            <input id="acadLeccionVersiculo" type="text" placeholder="Versículo clave (ej. Juan 3:16)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+            <input id="acadLeccionVideo" type="url" placeholder="URL video YouTube/MP4 (opcional)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <textarea id="acadLeccionContenido" rows="2" required placeholder="Contenido de la enseñanza (separa párrafos con doble Enter)" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"></textarea>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold">Guardar lección</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="acadCursosList" class="space-y-3"></div>
+      <div class="pt-2 border-t border-slate-800">
+        <h3 class="text-sm font-bold text-white mb-2">Estudiantes Inscritos Recientes</h3>
+        <div id="acadInscritosList" class="space-y-2 text-xs"></div>
+      </div>
     </section>
   </div>
 
@@ -341,6 +579,16 @@
       const apiBase = window.location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
       const backLink = document.getElementById('backToSite');
       if (backLink) backLink.href = window.location.pathname.startsWith('/evangelista') ? '/evangelista/' : '/';
+
+      function escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[c]));
+      }
 
       const loginView = document.getElementById('loginView');
       const dashboardView = document.getElementById('dashboardView');
@@ -367,17 +615,23 @@
         e.preventDefault();
         loginError.classList.add('hidden');
         const password = document.getElementById('loginPassword').value;
-        const resp = await fetch(`${apiBase}/admin/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password })
-        });
-        if (resp.ok) {
-          adminPass = password;
-          sessionStorage.setItem('ev_admin_pass', password);
-          showDashboard();
-        } else {
-          loginError.textContent = 'Contraseña incorrecta.';
+        try {
+          const resp = await fetch(`${apiBase}/admin/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+          });
+          if (resp.ok) {
+            adminPass = password;
+            sessionStorage.setItem('ev_admin_pass', password);
+            showDashboard();
+          } else {
+            const errData = await resp.json().catch(() => ({}));
+            loginError.textContent = errData.error || 'Contraseña incorrecta.';
+            loginError.classList.remove('hidden');
+          }
+        } catch (err) {
+          loginError.textContent = 'Error de conexión con el servidor.';
           loginError.classList.remove('hidden');
         }
       });
@@ -392,7 +646,18 @@
       async function showDashboard() {
         loginView.classList.add('hidden');
         dashboardView.classList.remove('hidden');
-        await Promise.all([loadConfig(), loadOraciones(), loadDailyAgent(), loadVisitasRadar()]);
+        await Promise.allSettled([
+          loadConfig(),
+          loadOraciones(),
+          loadDailyAgent(),
+          loadDailyTikTok(),
+          loadRadioAdmin(),
+          loadVisitasRadar(),
+          loadTestimonios(),
+          loadWaGrupos(),
+          loadSystemStatus(),
+          loadAcademiasAdmin()
+        ]);
       }
 
       async function loadVisitasRadar() {
@@ -401,8 +666,11 @@
         const chk = document.getElementById('chkNotifyVisits');
         if (!pBox) return;
         try {
-          const resp = await fetch(`${apiBase}/admin/visitas?limit=80`, { headers: headers() });
-          if (!resp.ok) return;
+          const resp = await fetch(`${apiBase}/admin/visitas?limit=80`, { headers: headers(), cache: 'no-store' });
+          if (!resp.ok) {
+            pBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">No se pudieron cargar las visitas (HTTP ${resp.status}).</p>`;
+            return;
+          }
           const data = await resp.json();
           if (chk) chk.checked = Boolean(data.notifyNewVisits);
 
@@ -425,7 +693,17 @@
               const acc = v.ultima_accion || v.ultima_ruta || '/';
 
               row.innerHTML = `
-                <div class="space-y-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="djMoodSelect" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-semibold focus:border-amber-500 focus:outline-none">
+              <option value="auto">🎧 Agente DJ: Automático según la hora</option>
+              <option value="adoracion">🙏 Bloque: Adoración Profunda</option>
+              <option value="alegre">🔥 Bloque: Alabanza Alegre</option>
+              <option value="paz">🌙 Bloque: Noche de Paz / Instrumental</option>
+            </select>
+            <button id="btnDjProgram" type="button" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">🎧 Programar con Agente DJ</button>
+          </div>
+
+          <div class="space-y-1">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="font-bold text-sm ${isNamed ? 'text-emerald-400' : 'text-white'}">${escapeHtml(displayName)}</span>
                     <button type="button" class="btn-name-visitor px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-amber-300 border border-slate-700">✏️ ${isNamed ? 'Editar nombre' : 'Poner nombre'}</button>
@@ -475,14 +753,17 @@
               }).join('');
             }
           }
-        } catch (_) {}
+        } catch (err) {
+          pBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando visitantes: ${escapeHtml(err.message || 'desconocido')}</p>`;
+          if (eBox) eBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando actividad.</p>`;
+        }
       }
 
       document.getElementById('btnCopyTrackLink').addEventListener('click', async () => {
         const nameVal = (document.getElementById('trackLinkName').value || '').trim();
         const url = nameVal
-          ? `https://pulsodefe.auraflowtech.lat/?v=${encodeURIComponent(nameVal)}`
-          : 'https://pulsodefe.auraflowtech.lat/';
+          ? `https://pulsodefe.org/?v=${encodeURIComponent(nameVal)}`
+          : 'https://pulsodefe.org/';
         try {
           await navigator.clipboard.writeText(url);
           const btn = document.getElementById('btnCopyTrackLink');
@@ -532,71 +813,552 @@
           const resp = await fetch(`${apiBase}/daily-agent`);
           const data = await resp.json();
           if (data.ok && data.daily) {
-            box.innerHTML = `
-              <p class="text-amber-400 font-bold">📅 ${data.daily.date} — ${data.daily.cita}</p>
-              <p class="italic text-white">"${data.daily.versiculo}"</p>
-              <p class="text-slate-400">${data.daily.reflexion || ''}</p>
-            `;
+            box.replaceChildren();
+            const addLine = (text, className = '') => {
+              const line = document.createElement('p');
+              line.className = className;
+              line.textContent = text;
+              box.append(line);
+            };
+            addLine(`📅 ${data.daily.date} — ${data.daily.cita}`, 'text-amber-400 font-bold');
+            addLine(`“${data.daily.versiculo}”`, 'italic text-white');
+            addLine(data.daily.reflexion || '', 'text-slate-400');
+            addLine(data.daily.oracion || '', 'text-slate-300');
+
+            const details = document.createElement('details');
+            details.className = 'mt-3 border-t border-slate-800 pt-3';
+            const summary = document.createElement('summary');
+            summary.className = 'cursor-pointer font-semibold text-amber-300';
+            summary.textContent = `Contenido diario de ${Object.keys(data.daily.paginas || {}).length} secciones`;
+            details.append(summary);
+            const list = document.createElement('div');
+            list.className = 'mt-2 space-y-2';
+            for (const [slug, content] of Object.entries(data.daily.paginas || {})) {
+              const item = document.createElement('div');
+              item.className = 'rounded-lg bg-slate-900/80 p-2';
+              const title = document.createElement('p');
+              title.className = 'font-semibold text-sky-300';
+              title.textContent = slug.replaceAll('-', ' ');
+              const text = document.createElement('p');
+              text.className = 'mt-1 text-slate-300';
+              text.textContent = content;
+              item.append(title, text);
+              list.append(item);
+            }
+            details.append(list);
+            box.append(details);
           } else {
-            box.innerHTML = '<p class="text-slate-500">Aún no se ha generado el devocional de hoy.</p>';
+            box.textContent = data.error || 'El agente todavía está generando el contenido de hoy.';
           }
         } catch {
-          box.innerHTML = '<p class="text-rose-400">Error al consultar el agente diario.</p>';
+          box.textContent = 'Error al consultar el agente diario.';
         }
       }
 
-      document.getElementById('btnRefreshDaily').addEventListener('click', async () => {
-        const status = document.getElementById('agentEditStatus');
-        status.classList.remove('hidden');
-        status.className = 'text-xs text-sky-400';
-        status.textContent = 'Generando nuevo versículo y reflexión con el Agente IA...';
-        const resp = await fetch(`${apiBase}/admin/daily-agent/refresh`, { method: 'POST', headers: headers() });
-        const data = await resp.json();
-        if (resp.ok && data.ok) {
-          status.className = 'text-xs text-emerald-400';
-          status.textContent = '✅ Contenido diario regenerado y publicado.';
-          await loadDailyAgent();
-        } else {
-          status.className = 'text-xs text-rose-400';
-          status.textContent = data.error || 'Error al regenerar.';
+      async function loadRadioAdmin() {
+        const nowEl = document.getElementById('radioAdminNow');
+        const listEl = document.getElementById('radioAdminTracks');
+        if (!nowEl || !listEl) return;
+        try {
+          const r = await fetch(`${apiBase}/radio/now-playing`, { cache: 'no-store' });
+          const d = await r.json();
+          if (!d || !d.ok) return;
+          nowEl.textContent = `Sonando: ${d.currentTrack?.name || 'En vivo'} · ${d.listeners || 0} oyente(s)`;
+          const tracks = Array.isArray(d.playlist) ? d.playlist : [];
+          listEl.innerHTML = tracks.map((t) => `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300">
+              <span>🎵 ${escapeHtml(t.title)}</span>
+              <button type="button" data-del-track="${escapeHtml(t.filename)}" class="del-track-btn text-rose-400 hover:text-rose-300 font-bold" title="Quitar">✕</button>
+            </span>
+          `).join('');
+          listEl.querySelectorAll('.del-track-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await fetch(`${apiBase}/admin/radio/track/${encodeURIComponent(btn.dataset.delTrack)}`, { method: 'DELETE', headers: headers() });
+              loadRadioAdmin();
+            });
+          });
+        } catch {}
+      }
+
+      document.getElementById('btnRadioAiCurate')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const st = document.getElementById('radioAdminStatus');
+        btn.disabled = true;
+        st.classList.remove('hidden');
+        st.className = 'text-xs text-sky-400';
+        st.textContent = 'El Agente IA está buscando y descargando nuevas alabanzas para la radio...';
+        try {
+          const r = await fetch(`${apiBase}/admin/radio/ai-curate`, { method: 'POST', headers: headers() });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d.ok) {
+            st.className = 'text-xs text-emerald-400';
+            st.textContent = `✅ Agregadas: ${(d.added || []).join(', ') || 'lista actualizada'} (${d.total || 0} pistas).`;
+            loadRadioAdmin();
+          } else {
+            st.className = 'text-xs text-rose-400';
+            st.textContent = d.error || 'No se pudo curar música.';
+          }
+        } catch (err) {
+          st.className = 'text-xs text-rose-400';
+          st.textContent = err.message;
+        } finally {
+          btn.disabled = false;
         }
       });
 
-      document.getElementById('btnAgentEdit').addEventListener('click', async () => {
+      document.getElementById('btnRadioSkip')?.addEventListener('click', async () => {
+        await fetch(`${apiBase}/admin/radio/skip`, { method: 'POST', headers: headers() });
+        setTimeout(loadRadioAdmin, 800);
+      });
+
+      document.getElementById('btnRadioAddYt')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const url = document.getElementById('radioYtUrl')?.value.trim();
+        const title = document.getElementById('radioYtTitle')?.value.trim();
+        const st = document.getElementById('radioAdminStatus');
+        if (!url) return;
+        btn.disabled = true;
+        st.classList.remove('hidden');
+        st.className = 'text-xs text-sky-400';
+        st.textContent = 'Descargando audio MP3 para la emisora 24/7...';
+        try {
+          const r = await fetch(`${apiBase}/admin/radio/add-youtube`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ url, title })
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d.ok) {
+            st.className = 'text-xs text-emerald-400';
+            st.textContent = '✅ Canción agregada a la programación 24/7.';
+            document.getElementById('radioYtUrl').value = '';
+            document.getElementById('radioYtTitle').value = '';
+            loadRadioAdmin();
+          } else {
+            st.className = 'text-xs text-rose-400';
+            st.textContent = d.error || 'No se pudo agregar.';
+          }
+        } catch (err) {
+          st.className = 'text-xs text-rose-400';
+          st.textContent = err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Navegación por pestañas del panel
+      (function initPanelTabs() {
+        const tabs = document.querySelectorAll('.panel-tab-btn');
+        const sections = document.querySelectorAll('#dashboardView > section[data-tab]');
+        if (!tabs.length || !sections.length) return;
+        function activateTab(tabName) {
+          sessionStorage.setItem('ev_panel_tab', tabName);
+          tabs.forEach((b) => {
+            const active = b.dataset.panelTab === tabName;
+            b.className = active
+              ? 'panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 cursor-pointer'
+              : 'panel-tab-btn shrink-0 px-3 py-2 rounded-xl font-semibold text-slate-300 hover:text-white cursor-pointer';
+          });
+          sections.forEach((sec) => {
+            if (tabName === 'all' || sec.dataset.tab === tabName) sec.classList.remove('hidden');
+            else sec.classList.add('hidden');
+          });
+        }
+        tabs.forEach((b) => b.addEventListener('click', () => activateTab(b.dataset.panelTab)));
+        activateTab(sessionStorage.getItem('ev_panel_tab') || 'resumen');
+      })();
+
+      // Estudio de Radio en Vivo / Consola DJ
+      (function initRadioStudio() {
+        const btn = document.getElementById('btnStudioToggle');
+        const muteBtn = document.getElementById('btnStudioMute');
+        const pauseBtn = document.getElementById('btnStudioPause');
+        const skipPadBtn = document.getElementById('btnStudioSkipPad');
+        const gainRange = document.getElementById('studioGainRange');
+        const gainLabel = document.getElementById('studioGainLabel');
+        const badge = document.getElementById('studioLiveBadge');
+        const timerEl = document.getElementById('studioTimer');
+        const titleEl = document.getElementById('studioLiveTitle');
+        const vuBar = document.getElementById('studioVuBar');
+        const hintEl = document.getElementById('studioMicHint');
+        if (!btn) return;
+
+        let studioWs = null;
+        let recorder = null;
+        let micStream = null;
+        let audioCtx = null;
+        let gainNode = null;
+        let micMuted = false;
+        let radioPausedState = false;
+        let vuRaf = null;
+        let timerInt = null;
+        let startTs = 0;
+
+        const djMoodEl = document.getElementById('djMoodSelect');
+        const djProgramBtn = document.getElementById('btnDjProgram');
+        if (djProgramBtn) {
+          djProgramBtn.addEventListener('click', async () => {
+            const mood = djMoodEl?.value || 'auto';
+            djProgramBtn.disabled = true;
+            hintEl.textContent = '🎧 El Agente DJ IA está seleccionando y mezclando alabanzas para ese bloque...';
+            try {
+              const r = await fetch(`${apiBase}/admin/radio/ai-curate`, {
+                method: 'POST',
+                headers: headers(),
+                body: JSON.stringify({ mood })
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d.ok) {
+                hintEl.textContent = `✅ Agente DJ agregó: ${(d.added || []).join(', ') || 'lista actualizada'}`;
+                loadRadioAdmin();
+              } else {
+                hintEl.textContent = d.error || 'No se pudo programar el bloque.';
+              }
+            } catch (err) {
+              hintEl.textContent = err.message;
+            } finally {
+              djProgramBtn.disabled = false;
+            }
+          });
+        }
+
+        if (gainRange && gainLabel) {
+          gainRange.addEventListener('input', () => {
+            const val = Number(gainRange.value) || 100;
+            gainLabel.textContent = `${val}%`;
+            if (gainNode && !micMuted) gainNode.gain.value = val / 100;
+          });
+        }
+
+        if (muteBtn) {
+          muteBtn.addEventListener('click', () => {
+            micMuted = !micMuted;
+            if (micStream) micStream.getAudioTracks().forEach((t) => { t.enabled = !micMuted; });
+            if (gainNode) gainNode.gain.value = micMuted ? 0 : ((Number(gainRange?.value) || 110) / 100);
+            muteBtn.textContent = micMuted ? '🔊 Activar Mic' : '🤫 Silenciar Mic';
+            muteBtn.className = micMuted
+              ? 'py-3 px-3 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer'
+              : 'py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-bold cursor-pointer';
+          });
+        }
+
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', async () => {
+            const r = await fetch(`${apiBase}/admin/radio/pause`, {
+              method: 'POST',
+              headers: headers(),
+              body: JSON.stringify({ paused: !radioPausedState })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (r.ok && d.ok) {
+              radioPausedState = Boolean(d.paused);
+              pauseBtn.textContent = radioPausedState ? '▶️ Reanudar Radio' : '⏸️ Pausar Radio';
+              pauseBtn.className = radioPausedState
+                ? 'py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer'
+                : 'py-3 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer';
+              loadRadioAdmin();
+            }
+          });
+        }
+
+        if (skipPadBtn) {
+          skipPadBtn.addEventListener('click', async () => {
+            await fetch(`${apiBase}/admin/radio/skip`, { method: 'POST', headers: headers() });
+            setTimeout(loadRadioAdmin, 600);
+          });
+        }
+
+        document.querySelectorAll('.studio-jingle-btn').forEach((jb) => {
+          jb.addEventListener('click', async () => {
+            await fetch(`${apiBase}/admin/radio/jingle`, {
+              method: 'POST',
+              headers: headers(),
+              body: JSON.stringify({ index: Number(jb.dataset.jingle) || 0 })
+            });
+            setTimeout(loadRadioAdmin, 500);
+          });
+        });
+
+        function stopStudio() {
+          if (vuRaf) cancelAnimationFrame(vuRaf);
+          if (timerInt) clearInterval(timerInt);
+          vuRaf = null; timerInt = null;
+          if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch {} }
+          if (micStream) { micStream.getTracks().forEach((t) => t.stop()); }
+          if (audioCtx) { try { audioCtx.close(); } catch {} }
+          if (studioWs) { try { studioWs.close(); } catch {} }
+          recorder = null; micStream = null; audioCtx = null; gainNode = null; studioWs = null; micMuted = false;
+          if (muteBtn) {
+            muteBtn.disabled = true;
+            muteBtn.textContent = '🤫 Silenciar Mic';
+          }
+          vuBar.style.width = '0%';
+          timerEl.textContent = '00:00';
+          badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400 border border-slate-700';
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-500"></span> FUERA DEL AIRE';
+          btn.textContent = '🎙️ Salir Al Aire';
+          btn.className = 'py-3 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer shadow-lg shadow-rose-950/50';
+          hintEl.textContent = 'Volvió la música 24/7 automáticamente.';
+          setTimeout(loadRadioAdmin, 800);
+        }
+
+        btn.addEventListener('click', async () => {
+          if (studioWs) {
+            stopStudio();
+            return;
+          }
+          try {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new Ctx();
+            const src = audioCtx.createMediaStreamSource(micStream);
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = (Number(gainRange?.value) || 110) / 100;
+            const dest = audioCtx.createMediaStreamDestination();
+            const analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(gainNode);
+            gainNode.connect(analyser);
+            gainNode.connect(dest);
+
+            const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const prefix = location.pathname.startsWith('/evangelista') ? '/evangelista' : '';
+            const title = (titleEl?.value || '🎙️ EN VIVO — Mensaje Pastoral').trim();
+            const token = encodeURIComponent(adminPass || sessionStorage.getItem('ev_admin_pass') || '');
+            studioWs = new WebSocket(`${proto}//${location.host}${prefix}/ws/radio-live?token=${token}&title=${encodeURIComponent(title)}`);
+
+            studioWs.onopen = () => {
+              const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                ? 'audio/webm;codecs=opus'
+                : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : '');
+              const outStream = dest.stream;
+              recorder = mime ? new MediaRecorder(outStream, { mimeType: mime, audioBitsPerSecond: 128000 }) : new MediaRecorder(outStream);
+              recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0 && studioWs && studioWs.readyState === 1) {
+                  studioWs.send(ev.data);
+                }
+              };
+              recorder.start(100);
+              if (muteBtn) muteBtn.disabled = false;
+
+              const dataArr = new Uint8Array(analyser.frequencyBinCount);
+              const drawVu = () => {
+                if (!audioCtx) return;
+                analyser.getByteFrequencyData(dataArr);
+                const avg = dataArr.reduce((a, b) => a + b, 0) / dataArr.length;
+                vuBar.style.width = Math.min(100, Math.round(avg * 1.8)) + '%';
+                vuRaf = requestAnimationFrame(drawVu);
+              };
+              drawVu();
+
+              startTs = Date.now();
+              timerInt = setInterval(() => {
+                const sec = Math.floor((Date.now() - startTs) / 1000);
+                timerEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+              }, 1000);
+
+              badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+              badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> AL AIRE EN VIVO';
+              btn.textContent = '⏹️ Volver a Música';
+              btn.className = 'py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer';
+              hintEl.textContent = 'Tu voz está saliendo en vivo por pulsodefe.org/radio';
+              setTimeout(loadRadioAdmin, 800);
+            };
+            studioWs.onclose = () => stopStudio();
+            studioWs.onerror = () => stopStudio();
+          } catch (err) {
+            alert('No se pudo acceder al micrófono: ' + err.message);
+            stopStudio();
+          }
+        });
+      })();
+
+      async function loadDailyTikTok() {
+        const box = document.getElementById('tiktokDailyPreview');
+        if (!box) return;
+        try {
+          const resp = await fetch(`${apiBase}/admin/daily-tiktok`, { headers: headers() });
+          const data = await resp.json();
+          if (!resp.ok || !data.ok || !data.tiktok) {
+            box.textContent = data.error || 'No se pudo cargar el guion TikTok.';
+            return;
+          }
+          const t = data.tiktok;
+          window.__lastTikTokScript = t;
+          const pantallas = Array.isArray(t.texto_pantalla) && t.texto_pantalla.length
+            ? `<p><span class="text-slate-400">Texto en pantalla:</span> ${escapeHtml(t.texto_pantalla.join(' · '))}</p>`
+            : '';
+          box.innerHTML = `
+            <p class="font-bold text-pink-300">🎬 ${escapeHtml(t.tema)} (${escapeHtml(t.date || '')})</p>
+            <p><span class="text-amber-300 font-semibold">Gancho (0-3s):</span> ${escapeHtml(t.gancho)}</p>
+            <p><span class="text-sky-300 font-semibold">Versículo:</span> ${escapeHtml(t.versiculo)}</p>
+            <p class="whitespace-pre-wrap text-slate-200 bg-slate-900/70 p-2.5 rounded-lg border border-slate-800">${escapeHtml(t.guion)}</p>
+            ${pantallas}
+            <p><span class="text-emerald-300 font-semibold">Caption:</span> ${escapeHtml(t.caption)} <span class="text-slate-400">${escapeHtml(t.hashtags)}</span></p>
+          `;
+        } catch {
+          box.textContent = 'Error al consultar el agente TikTok.';
+        }
+      }
+
+      document.getElementById('btnRefreshTikTok').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const topicEl = document.getElementById('tiktokDailyTopic');
+        const box = document.getElementById('tiktokDailyPreview');
+        btn.disabled = true;
+        box.innerHTML = '<p class="text-pink-300">Generando nuevo guion viral con IA...</p>';
+        try {
+          const resp = await fetch(`${apiBase}/admin/daily-tiktok/refresh`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ tema: (topicEl?.value || '').trim() })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            await loadDailyTikTok();
+          } else {
+            box.textContent = data.error || 'No se pudo generar el guion.';
+          }
+        } catch (err) {
+          box.textContent = `Error: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnCopyTikTok').addEventListener('click', async () => {
+        const t = window.__lastTikTokScript;
+        if (!t) return;
+        const full = `TEMA: ${t.tema}\nGANCHO: ${t.gancho}\nVERSÍCULO: ${t.versiculo}\n\nGUION:\n${t.guion}\n\nCAPTION:\n${t.caption}\n${t.hashtags}`;
+        try {
+          await navigator.clipboard.writeText(full);
+          const btn = document.getElementById('btnCopyTikTok');
+          btn.textContent = '✅ Copiado';
+          setTimeout(() => { btn.textContent = '📋 Copiar Guion'; }, 2000);
+        } catch {}
+      });
+
+      document.getElementById('btnBuildTikTokVideo').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const st = document.getElementById('tiktokVideoStatus');
+        btn.disabled = true;
+        st.classList.remove('hidden');
+        st.className = 'text-xs text-sky-400';
+        st.textContent = 'Renderizando video Pro (B-Roll + música + voz + subtítulos)...';
+        try {
+          const estilo = document.getElementById('tiktokVideoStyle')?.value || 'auto';
+          const resp = await fetch(`${apiBase}/admin/daily-tiktok/video`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ sendTelegram: true, estilo })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.error || 'No se pudo iniciar el render.');
+          }
+          for (let attempt = 0; attempt < 60; attempt++) {
+            await new Promise((r) => setTimeout(r, 2500));
+            const sResp = await fetch(`${apiBase}/admin/daily-tiktok/video-status`, { headers: headers() });
+            const sData = await sResp.json().catch(() => ({}));
+            if (sData.status === 'done' && sData.result) {
+              const r = sData.result;
+              st.className = 'text-xs text-emerald-400';
+              st.innerHTML = `✅ Video Pro listo (${r.duration || 30}s · ${r.brollSource || 'studio'} · ${r.voiceEngine || 'tts'})${r.telegramSent ? ' y enviado a tu Telegram' : ''}. <button type="button" onclick="(async()=>{const r=await fetch('${apiBase}/admin/daily-tiktok/video',{headers:headers()});if(!r.ok)return;const b=await r.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='pulso-de-fe-tiktok.mp4';a.click();URL.revokeObjectURL(u);})()" class="underline text-amber-300 ml-2 cursor-pointer">⬇️ Descargar MP4</button>`;
+              return;
+            }
+            if (sData.status === 'error') {
+              throw new Error(sData.error || 'Error al renderizar el video.');
+            }
+          }
+          throw new Error('El render sigue en proceso en segundo plano; revisa tu Telegram.');
+        } catch (err) {
+          st.className = 'text-xs text-rose-400';
+          st.textContent = `Error: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnRefreshDaily').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const status = document.getElementById('agentEditStatus');
+        btn.disabled = true;
+        status.classList.remove('hidden');
+        status.className = 'text-xs text-sky-400';
+        status.textContent = 'Generando contenido nuevo para las secciones públicas con el Agente IA...';
+        try {
+          const resp = await fetch(`${apiBase}/admin/daily-agent/refresh`, { method: 'POST', headers: headers() });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok) {
+            status.className = 'text-xs text-emerald-400';
+            status.textContent = '✅ Contenido diario regenerado y publicado.';
+            await loadDailyAgent();
+          } else {
+            status.className = 'text-xs text-rose-400';
+            status.textContent = data.error || `Error al regenerar (HTTP ${resp.status}).`;
+          }
+        } catch (err) {
+          status.className = 'text-xs text-rose-400';
+          status.textContent = `Error de conexión: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnAgentEdit').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
         const promptEl = document.getElementById('agentEditPrompt');
         const status = document.getElementById('agentEditStatus');
         const instruction = promptEl.value.trim();
         if (!instruction) return;
+        btn.disabled = true;
         status.classList.remove('hidden');
         status.className = 'text-xs text-sky-400';
         status.textContent = '🤖 El Agente IA está editando el sitio...';
-        const resp = await fetch(`${apiBase}/admin/agent-edit`, {
-          method: 'POST',
-          headers: headers(),
-          body: JSON.stringify({ instruction })
-        });
-        const data = await resp.json();
-        if (resp.ok && data.ok) {
-          promptEl.value = '';
-          status.className = 'text-xs text-emerald-400';
-          status.textContent = `✅ ${data.summary} (${data.appliedCount} cambio(s) aplicado(s)).`;
-        } else {
+        try {
+          const resp = await fetch(`${apiBase}/admin/agent-edit`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ instruction })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok) {
+            promptEl.value = '';
+            status.className = 'text-xs text-emerald-400';
+            status.textContent = `✅ ${data.summary} (${data.appliedCount} cambio(s) aplicado(s)).`;
+          } else {
+            status.className = 'text-xs text-rose-400';
+            status.textContent = data.error || `No se pudo aplicar el cambio (HTTP ${resp.status}).`;
+          }
+        } catch (err) {
           status.className = 'text-xs text-rose-400';
-          status.textContent = data.error || 'No se pudo aplicar el cambio.';
+          status.textContent = `Error de conexión: ${err.message}`;
+        } finally {
+          btn.disabled = false;
         }
       });
 
-      document.getElementById('btnAgentRevert').addEventListener('click', async () => {
+      document.getElementById('btnAgentRevert').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
         const status = document.getElementById('agentEditStatus');
-        const resp = await fetch(`${apiBase}/admin/agent-revert`, { method: 'POST', headers: headers() });
-        const data = await resp.json();
-        status.classList.remove('hidden');
-        if (resp.ok && data.ok) {
-          status.className = 'text-xs text-amber-300';
-          status.textContent = `↩️ ${data.summary}`;
-        } else {
+        btn.disabled = true;
+        try {
+          const resp = await fetch(`${apiBase}/admin/agent-revert`, { method: 'POST', headers: headers() });
+          const data = await resp.json().catch(() => ({}));
+          status.classList.remove('hidden');
+          if (resp.ok && data.ok) {
+            status.className = 'text-xs text-amber-300';
+            status.textContent = `↩️ ${data.summary}`;
+          } else {
+            status.className = 'text-xs text-rose-400';
+            status.textContent = data.error || 'No se pudo revertir.';
+          }
+        } catch (err) {
+          status.classList.remove('hidden');
           status.className = 'text-xs text-rose-400';
-          status.textContent = data.error || 'No se pudo revertir.';
+          status.textContent = `Error de conexión: ${err.message}`;
+        } finally {
+          btn.disabled = false;
         }
       });
 
@@ -609,6 +1371,11 @@
         const tokenStatus = document.getElementById('cfgTokenStatus');
         tokenStatus.textContent = data.hasTelegramToken ? 'configurado' : 'no configurado';
         tokenStatus.className = data.hasTelegramToken ? 'text-emerald-400' : 'text-slate-500';
+        for (const [id, configured] of [['geminiKeyStatus', data.hasGeminiKey], ['groqKeyStatus', data.hasGroqKey], ['pexelsKeyStatus', data.hasPexelsKey], ['elevenKeyStatus', data.hasElevenLabsKey]]) {
+          const el = document.getElementById(id);
+          el.textContent = configured ? 'configurada' : 'no configurada';
+          el.className = configured ? 'text-emerald-400' : 'text-slate-500';
+        }
       }
 
       document.getElementById('configForm').addEventListener('submit', async (e) => {
@@ -636,6 +1403,59 @@
         } else {
           cfgStatus.textContent = data.error || 'Error al guardar.';
           cfgStatus.className = 'text-xs text-rose-400';
+        }
+      });
+
+      document.getElementById('apiConfigForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('apiConfigStatus');
+        const payload = {};
+        const gemini = document.getElementById('cfgGeminiKey').value.trim();
+        const groq = document.getElementById('cfgGroqKey').value.trim();
+        const pexels = document.getElementById('cfgPexelsKey').value.trim();
+        const eleven = document.getElementById('cfgElevenKey').value.trim();
+        if (gemini) payload.geminiApiKey = gemini;
+        if (groq) payload.groqApiKey = groq;
+        if (pexels) payload.pexelsApiKey = pexels;
+        if (eleven) payload.elevenlabsApiKey = eleven;
+        if (!Object.keys(payload).length) {
+          status.textContent = 'Escribe al menos una clave nueva para guardar.';
+          status.className = 'text-xs text-amber-300';
+          status.classList.remove('hidden');
+          return;
+        }
+        const resp = await fetch(`${apiBase}/admin/config`, { method: 'PUT', headers: headers(), body: JSON.stringify(payload) });
+        const data = await resp.json();
+        status.classList.remove('hidden');
+        if (resp.ok && data.ok) {
+          document.getElementById('cfgGeminiKey').value = '';
+          document.getElementById('cfgGroqKey').value = '';
+          document.getElementById('cfgPexelsKey').value = '';
+          document.getElementById('cfgElevenKey').value = '';
+          status.textContent = 'Claves guardadas. Se aplican de inmediato.';
+          status.className = 'text-xs text-emerald-400';
+          await loadConfig();
+        } else {
+          status.textContent = data.error || 'No se pudieron guardar las claves.';
+          status.className = 'text-xs text-rose-400';
+        }
+      });
+
+      document.getElementById('btnTestApis').addEventListener('click', async () => {
+        const status = document.getElementById('apiConfigStatus');
+        status.classList.remove('hidden');
+        status.textContent = 'Probando conexiones con los proveedores...';
+        status.className = 'text-xs text-sky-400';
+        try {
+          const resp = await fetch(`${apiBase}/admin/apis/test`, { method: 'POST', headers: headers() });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'No se pudieron probar las APIs.');
+          const label = (name, value) => `${name}: ${!value.configured ? 'sin clave' : value.connected ? 'conectada' : 'sin conexión'}`;
+          status.textContent = [label('Gemini', data.providers.gemini), label('Groq', data.providers.groq)].join(' · ');
+          status.className = 'text-xs text-emerald-300';
+        } catch (error) {
+          status.textContent = error.message || 'Error probando conexiones.';
+          status.className = 'text-xs text-rose-400';
         }
       });
 
@@ -708,13 +1528,18 @@
         for (const item of data.oraciones) {
           const card = document.createElement('div');
           card.className = 'bg-slate-950/70 border border-slate-800 rounded-xl p-4 space-y-2.5';
-          const fecha = new Date(item.created_at).toLocaleString('es-ES');
+          const fecha = new Date(item.created_at).toLocaleString('es-CR');
           const badgeTipo =
             item.tipo === 'salvacion'
               ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Decisión de Fe</span>'
               : '<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">Petición</span>';
           const badgePublica = item.publica
             ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-sky-500/15 text-sky-300 border border-sky-500/30">Muro Público (🙏 ${item.amen_count})</span>`
+            : item.solicita_publica
+              ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-300 border border-amber-500/30">⏳ Solicita Muro (pendiente)</span>'
+              : '';
+          const badgeAnon = item.anonima
+            ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">🔒 Anónima</span>'
             : '';
 
           card.innerHTML = `
@@ -724,6 +1549,7 @@
                 <span class="text-xs text-slate-400"></span>
                 ${badgeTipo}
                 ${badgePublica}
+                ${badgeAnon}
               </div>
               <span class="text-xs text-slate-500">${fecha}</span>
             </div>
@@ -853,7 +1679,10 @@
             document.getElementById('liveTitleInput').value = cfg.liveTitle || '';
             document.getElementById('liveUrlInput').value = cfg.liveUrl || '';
           }
-        } catch (_) {}
+        } catch (err) {
+          pBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando visitantes: ${escapeHtml(err.message || 'desconocido')}</p>`;
+          if (eBox) eBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando actividad.</p>`;
+        }
       }
 
       document.getElementById('btnRefreshStatus').addEventListener('click', loadSystemStatus);
@@ -908,7 +1737,10 @@
           if (d.ok && Array.isArray(d.jids)) {
             document.getElementById('waJidsInput').value = d.jids.join('\n');
           }
-        } catch (_) {}
+        } catch (err) {
+          pBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando visitantes: ${escapeHtml(err.message || 'desconocido')}</p>`;
+          if (eBox) eBox.innerHTML = `<p class="text-xs text-rose-400 py-4 text-center">Error cargando actividad.</p>`;
+        }
       }
 
       document.getElementById('btnSaveWaJids').addEventListener('click', async () => {
@@ -931,20 +1763,34 @@
         }
       });
 
-      document.getElementById('btnSendWaDaily').addEventListener('click', async () => {
+      document.getElementById('btnSendWaDaily').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
         const st = document.getElementById('waStatus');
+        btn.disabled = true;
         st.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
         st.classList.add('text-slate-300');
         st.textContent = 'Enviando versículo del día...';
-        const r = await fetch(`${apiBase}/admin/whatsapp-send-daily`, { method: 'POST', headers: headers() });
-        const d = await r.json();
-        st.classList.remove('text-slate-300');
-        if (d.ok) {
-          st.classList.add('text-emerald-400');
-          st.textContent = `Enviado: ${d.sent}/${d.total} (fallidos: ${d.failed}).`;
-        } else {
+        try {
+          const r = await fetch(`${apiBase}/admin/whatsapp-send-daily`, {
+            method: 'POST',
+            headers: headers(),
+            signal: AbortSignal.timeout(20000)
+          });
+          const d = await r.json().catch(() => ({}));
+          st.classList.remove('text-slate-300');
+          if (r.ok && d.ok) {
+            st.classList.add('text-emerald-400');
+            st.textContent = `Enviado a números individuales: ${d.sent}/${d.total} (fallidos: ${d.failed}).`;
+          } else {
+            st.classList.add('text-rose-400');
+            st.textContent = d.error || `No se pudo enviar (HTTP ${r.status}).`;
+          }
+        } catch (err) {
+          st.classList.remove('text-slate-300');
           st.classList.add('text-rose-400');
-          st.textContent = d.error || 'No se pudo enviar.';
+          st.textContent = `Error o tiempo agotado: ${err.message}`;
+        } finally {
+          btn.disabled = false;
         }
       });
 
@@ -972,33 +1818,229 @@
         }
       });
 
-      document.getElementById('btnExportCsv').addEventListener('click', async () => {
-        const r = await fetch(`${apiBase}/admin/oraciones`, { headers: headers() });
-        const d = await r.json();
-        if (!d.ok || !Array.isArray(d.items)) return;
-        const rows = [['ID', 'Fecha', 'Nombre', 'Ciudad', 'Tipo', 'Estado', 'Mensaje']];
-        d.items.forEach((o) => {
-          rows.push([
-            o.id,
-            o.created_at || '',
-            `"${String(o.nombre || '').replace(/"/g, '""')}"`,
-            `"${String(o.ciudad || '').replace(/"/g, '""')}"`,
-            o.tipo || '',
-            o.estado || '',
-            `"${String(o.mensaje || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`
-          ]);
-        });
-        const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'peticiones-pulso-de-fe.csv';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      document.getElementById('btnSendTgDaily').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const st = document.getElementById('tgBroadcastStatus');
+        btn.disabled = true;
+        st.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+        st.classList.add('text-slate-300');
+        st.textContent = 'Enviando versículo de hoy a suscriptores de Telegram...';
+        try {
+          const r = await fetch(`${apiBase}/admin/telegram-send-daily`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ force: true })
+          });
+          const d = await r.json().catch(() => ({}));
+          st.classList.remove('text-slate-300');
+          if (r.ok && d.ok) {
+            st.classList.add('text-emerald-400');
+            st.textContent = d.total
+              ? `✅ Versículo (${d.cita || 'hoy'}) enviado a Telegram: ${d.sent}/${d.total} suscriptores (fallidos: ${d.failed}).`
+              : 'No hay suscriptores activos en Telegram.';
+          } else {
+            st.classList.add('text-rose-400');
+            st.textContent = d.error || `No se pudo enviar (HTTP ${r.status}).`;
+          }
+        } catch (err) {
+          st.classList.remove('text-slate-300');
+          st.classList.add('text-rose-400');
+          st.textContent = `Error enviando a Telegram: ${err.message}`;
+        } finally {
+          btn.disabled = false;
+        }
       });
 
-      tryAutoLogin().then(() => { if (adminPass) { loadTestimonios(); loadWaGrupos(); loadSystemStatus(); } });
+      document.getElementById('btnExportCsv').addEventListener('click', async () => {
+        try {
+          const r = await fetch(`${apiBase}/admin/oraciones?limit=500`, { headers: headers() });
+          const d = await r.json().catch(() => ({}));
+          const list = Array.isArray(d.oraciones) ? d.oraciones : Array.isArray(d.items) ? d.items : [];
+          if (!d.ok || !list.length) return;
+          const rows = [['ID', 'Fecha', 'Nombre', 'Ciudad', 'Tipo', 'Estado', 'Mensaje']];
+          list.forEach((o) => {
+            rows.push([
+              o.id,
+              o.created_at || '',
+              `"${String(o.nombre || '').replace(/"/g, '""')}"`,
+              `"${String(o.ciudad || '').replace(/"/g, '""')}"`,
+              o.tipo || '',
+              o.estado || '',
+              `"${String(o.mensaje || '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`
+            ]);
+          });
+          const blob = new Blob([rows.map((row) => row.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'peticiones-pulso-de-fe.csv';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        } catch (_) {}
+      });
+
+      // Manejador del Generador de Guiones Virales para TikTok
+      const tiktokTopicInput = document.getElementById('tiktokTopicInput');
+      const btnGenTiktok = document.getElementById('btnGenerateTiktokScript');
+      const tiktokResultBox = document.getElementById('tiktokScriptResultBox');
+      const tiktokContent = document.getElementById('tiktokScriptContent');
+      const btnCopyTiktok = document.getElementById('btnCopyTiktokScript');
+      const tiktokCopyStatus = document.getElementById('tiktokCopyStatus');
+
+      document.querySelectorAll('.btn-quick-tiktok').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tiktokTopicInput.value = btn.textContent.replace(/^[^\wáéíóúÁÉÍÓÚ]+/, '').trim();
+          btnGenTiktok.click();
+        });
+      });
+
+      btnGenTiktok.addEventListener('click', async () => {
+        const tema = tiktokTopicInput.value.trim() || 'esperanza y fe en momentos difíciles';
+        btnGenTiktok.disabled = true;
+        btnGenTiktok.innerHTML = '<span>⏳ Creando guión...</span>';
+        tiktokResultBox.classList.remove('hidden');
+        tiktokContent.textContent = 'Pensando gancho viral y pasaje bíblico con el Agente de IA...';
+
+        try {
+          const resp = await fetch(`${apiBase}/admin/guion-tiktok`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({ tema })
+          });
+          const data = await resp.json();
+          if (data.ok && data.guion) {
+            tiktokContent.textContent = data.guion;
+          } else {
+            tiktokContent.textContent = 'Error: ' + (data.error || 'No se pudo generar el guión.');
+          }
+        } catch (err) {
+          tiktokContent.textContent = 'Error de conexión: ' + err.message;
+        } finally {
+          btnGenTiktok.disabled = false;
+          btnGenTiktok.innerHTML = '<span>✨ Generar Guión</span>';
+        }
+      });
+
+      btnCopyTiktok.addEventListener('click', () => {
+        const text = tiktokContent.textContent;
+        if (!text) return;
+        navigator.clipboard.writeText(text).then(() => {
+          tiktokCopyStatus.classList.remove('hidden');
+          setTimeout(() => tiktokCopyStatus.classList.add('hidden'), 2500);
+        });
+      });
+
+
+      async function loadAcademiasAdmin() {
+        if (!adminPass) return;
+        try {
+          const [rCursos, rInsc] = await Promise.all([
+            fetch(`${apiBase}/admin/academias/cursos`, { headers: headers() }),
+            fetch(`${apiBase}/admin/academias/inscritos`, { headers: headers() })
+          ]);
+          const dCursos = await rCursos.json();
+          const dInsc = await rInsc.json();
+          const sel = document.getElementById('acadLeccionCursoId');
+          const list = document.getElementById('acadCursosList');
+          if (dCursos.ok) {
+            sel.innerHTML = dCursos.cursos.map((c) => `<option value="${c.id}">${escapeHtml(c.titulo)}</option>`).join('');
+            list.innerHTML = dCursos.cursos.map((c) => `
+              <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] font-bold text-amber-400">${escapeHtml(c.nivel)}</span>
+                    <span class="text-sm font-bold text-white ml-2">${escapeHtml(c.titulo)}</span>
+                    <span class="text-xs text-slate-400 ml-2">(${(c.lecciones || []).length} lecciones · ${c.total_inscritos || 0} inscritos)</span>
+                  </div>
+                  <button type="button" data-del-curso="${c.id}" class="text-xs text-rose-400 hover:underline">Eliminar curso</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${(c.lecciones || []).map((l) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                      ${Number(l.numero) || 1}. ${escapeHtml(l.titulo)}
+                      <button type="button" data-del-lec="${l.id}" class="text-rose-400 hover:text-rose-300" title="Eliminar lección">✕</button>
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('');
+            list.querySelectorAll('[data-del-curso]').forEach((b) => {
+              b.addEventListener('click', async () => {
+                if (!confirm('¿Eliminar este curso y todas sus lecciones?')) return;
+                await fetch(`${apiBase}/admin/academias/cursos/${b.dataset.delCurso}`, { method: 'DELETE', headers: headers() });
+                loadAcademiasAdmin();
+              });
+            });
+            list.querySelectorAll('[data-del-lec]').forEach((b) => {
+              b.addEventListener('click', async () => {
+                if (!confirm('¿Eliminar esta lección?')) return;
+                await fetch(`${apiBase}/admin/academias/lecciones/${b.dataset.delLec}`, { method: 'DELETE', headers: headers() });
+                loadAcademiasAdmin();
+              });
+            });
+          }
+          const inscList = document.getElementById('acadInscritosList');
+          if (dInsc.ok) {
+            inscList.innerHTML = dInsc.inscritos.length
+              ? dInsc.inscritos.map((i) => `<div class="flex flex-wrap justify-between gap-2 bg-slate-950/60 border border-slate-800 rounded-lg px-3 py-2"><span class="text-white font-semibold">${escapeHtml(i.nombre)} <span class="text-slate-400 font-normal">(${escapeHtml(i.contacto || 'sin contacto')})</span></span><span class="text-slate-300">${escapeHtml(i.curso_titulo)} · <strong class="text-amber-300">${Number(i.completadas) || 0}/${Number(i.total_lecciones) || 0}</strong> · <code>${escapeHtml(i.codigo_acceso)}</code></span></div>`).join('')
+              : '<p class="text-slate-500">Aún no hay estudiantes inscritos.</p>';
+          }
+        } catch {}
+      }
+
+      document.getElementById('btnRefreshAcademias').addEventListener('click', loadAcademiasAdmin);
+      document.getElementById('formNewCurso').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await fetch(`${apiBase}/admin/academias/cursos`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({
+            titulo: document.getElementById('acadCursoTitulo').value,
+            nivel: document.getElementById('acadCursoNivel').value,
+            subtitulo: document.getElementById('acadCursoSubtitulo').value,
+            descripcion: document.getElementById('acadCursoDesc').value,
+            duracion_estimada: document.getElementById('acadCursoDuracion').value
+          })
+        });
+        e.target.reset();
+        loadAcademiasAdmin();
+      });
+      document.getElementById('formNewLeccion').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await fetch(`${apiBase}/admin/academias/lecciones`, {
+          method: 'POST',
+          headers: headers(),
+          body: JSON.stringify({
+            curso_id: document.getElementById('acadLeccionCursoId').value,
+            titulo: document.getElementById('acadLeccionTitulo').value,
+            versiculo_clave: document.getElementById('acadLeccionVersiculo').value,
+            video_url: document.getElementById('acadLeccionVideo').value,
+            contenido: document.getElementById('acadLeccionContenido').value
+          })
+        });
+        e.target.reset();
+        loadAcademiasAdmin();
+      });
+
+      tryAutoLogin();
     })();
   </script>
+<!-- AuraFlow Source Code Protection -->
+<script id="aura-source-guard">
+(function(){
+  document.addEventListener('contextmenu',function(e){
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
+    e.preventDefault();
+  },{capture:true});
+  document.addEventListener('keydown',function(e){
+    var k=e.key?e.key.toUpperCase():'';
+    var c=e.ctrlKey||e.metaKey;
+    if(e.keyCode===123||k==='F12'||(c&&e.shiftKey&&(k==='I'||k==='J'||k==='C'))||(c&&(k==='U'||k==='S'))){
+      e.preventDefault();e.stopPropagation();return false;
+    }
+  },{capture:true});
+  document.addEventListener('dragstart',function(e){if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+})();
+</script>
 </body>
 </html>

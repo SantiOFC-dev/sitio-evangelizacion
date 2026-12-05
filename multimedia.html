@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1D1F26">
+<title>Pulso de Fe — Estudio 3-en-1 (OBS 33 + WorshipTools + Reuna)</title>
+<meta name="description" content="Estudio multimedia 3-en-1 de Pulso de Fe: transmisiones cristianas, proyección de letras de alabanza y cultos en vivo desde Pérez Zeledón, Costa Rica.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pulsodefe.org/multimedia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CR">
+<meta property="og:site_name" content="Pulso de Fe">
+<meta property="og:title" content="Pulso de Fe — Estudio Multimedia y Transmisiones en Vivo">
+<meta property="og:description" content="Estudio multimedia cristiano de Pulso de Fe con herramientas de transmisión, proyección de alabanza y cultos en vivo.">
+<meta property="og:url" content="https://pulsodefe.org/multimedia">
+<meta property="og:image" content="https://pulsodefe.org/img/hero-pulsodefe.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulso de Fe — Estudio Multimedia">
+<meta name="twitter:description" content="Transmisiones cristianas, proyección de alabanza y estudio en vivo de Pulso de Fe.">
+<meta name="twitter:image" content="https://pulsodefe.org/img/hero-pulsodefe.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://pulsodefe.org/multimedia#webpage",
+      "url": "https://pulsodefe.org/multimedia",
+      "name": "Pulso de Fe — Estudio Multimedia",
+      "isPartOf": { "@id": "https://pulsodefe.org/#website" },
+      "inLanguage": "es-CR"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://pulsodefe.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Multimedia", "item": "https://pulsodefe.org/multimedia" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Paleta oficial OBS Studio 33.0.3 (Yami.obt) */
+:root{
+  color-scheme:dark;
+  --grey1:#5B6273; --grey2:#4E5566; --grey3:#464B59; --grey4:#3C404D;
+  --grey5:#323540; --grey6:#272A33; --grey7:#1D1F26; --grey8:#13141A;
+  --blue1:#718CDC; --blue2:#476BD7; --blue3:#284CB8; --blue4:#213E97;
+  --red1:#E85E75;  --red2:#E33B57;  --red3:#C01C37;
+  --green1:#59D966;--green2:#37D247;--green3:#25A231;
+  --yellow1:#EABC48;--yellow2:#E5AF24;--teal2:#16B1F3;
+  --bg_window:var(--grey7);
+  --bg_base:var(--grey6);
+  --bg_preview:var(--grey8);
+  --border_color:var(--grey4);
+  --text:#FFFFFF;
+  --text_muted:#969696;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg_window);color:var(--text);font:12px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button,.btn-link{cursor:pointer;border:1px solid var(--border_color);border-radius:4px;background:var(--grey5);padding:6px 10px;transition:.14s;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#E1E1E1}
+button:hover,.btn-link:hover{background:var(--grey3);border-color:var(--grey1);color:#fff}
+button:active{background:var(--grey7)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button.primary{background:var(--blue3);border-color:var(--blue2);color:#fff;font-weight:700}
+button.primary:hover{background:var(--blue2)}
+button.danger{background:var(--red3);border-color:var(--red2);color:#fff;font-weight:700}
+button.danger:hover{background:var(--red2)}
+button.live-on{background:var(--red2);border-color:var(--red1);color:#fff;animation:pulse 1.6s infinite}
+button.rec-on{background:var(--blue2);border-color:var(--blue1);color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(227,59,87,.55)}50%{box-shadow:0 0 0 6px rgba(227,59,87,0)}}
+
+.app{height:100vh;display:grid;grid-template-rows:44px minmax(0,1fr) 24px}
+
+/* Topbar estilo OBS */
+.topbar{display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--bg_base);border-bottom:1px solid var(--border_color);overflow-x:auto}
+.brand{font-weight:800;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand img{width:24px;height:24px;border-radius:4px;object-fit:cover}
+.brand b{color:var(--yellow1)}
+.brand small{color:var(--text_muted);font-size:10px;font-weight:600;margin-left:4px}
+.spacer{flex:1}
+.pill{display:flex;align-items:center;gap:6px;background:var(--bg_preview);border:1px solid var(--border_color);border-radius:4px;padding:4px 9px;font-size:11px;color:#D2D2D2;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green2)}
+.dot.off{background:var(--text_muted)}
+.dot.live{background:var(--red2)}
+
+/* Workspace principal: arriba Monitores + Slides, abajo 5 Docks */
+.workspace{min-height:0;display:grid;grid-template-rows:minmax(230px,46%) auto minmax(220px,1fr);gap:4px;padding:4px;background:var(--bg_window)}
+
+/* Monitores Studio Mode (Preview - Transición - Program) */
+.studio-stage{min-height:0;display:grid;grid-template-columns:1fr 170px 1fr;gap:6px;background:var(--bg_preview);border:1px solid var(--border_color);border-radius:4px;padding:6px}
+.monitor-wrap{min-height:0;display:flex;flex-direction:column;gap:4px}
+.monitor-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.08em;padding:0 4px}
+.monitor-head.pv{color:var(--teal2)}
+.monitor-head.pg{color:var(--yellow1)}
+.canvas-box{flex:1;min-height:0;background:#000;border:1px solid var(--grey4);border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.canvas-box.pv{border-color:#0981B4}
+.canvas-box.pg{border-color:#B88A16}
+.canvas-box canvas{max-width:100%;max-height:100%;width:auto;height:auto;aspect-ratio:16/9;background:#000;display:block}
+.badge-rec{position:absolute;top:6px;right:6px;background:var(--red3);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px;display:none}
+.badge-rec.on{display:inline-block}
+
+.center-trans{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:4px;background:var(--bg_base);border:1px solid var(--border_color);border-radius:4px}
+.center-trans .t-btn{padding:10px 8px;font-size:11px;font-weight:800;background:var(--blue3);border-color:var(--blue1);color:#fff}
+.center-trans .t-btn:hover{background:var(--blue2)}
+.emerg-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.emerg-grid button{font-size:9px;padding:5px 4px;font-weight:700}
+.emerg-grid button.on{background:var(--yellow2);color:#13141A;border-color:var(--yellow1)}
+
+/* Tira rápida de diapositivas del Cue seleccionado */
+.slide-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px 6px;background:var(--bg_base);border:1px solid var(--border_color);border-radius:4px;min-height:58px}
+.slide-chip{flex:none;width:140px;height:46px;background:var(--grey5);border:1px solid var(--border_color);border-radius:3px;padding:4px 7px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+.slide-chip:hover{border-color:var(--grey1)}
+.slide-chip.pv{border-color:var(--teal2);box-shadow:inset 0 0 0 1px var(--teal2)}
+.slide-chip.pg{border-color:var(--yellow2);box-shadow:inset 0 0 0 1px var(--yellow2)}
+.slide-chip span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#E1E1E1}
+.slide-chip small{font-size:9px;color:var(--text_muted)}
+
+/* 5 Docks inferiores estilo OBS */
+.docks{min-height:0;display:grid;grid-template-columns:1.1fr 1.2fr 1.15fr .95fr 1fr;gap:4px}
+.dock{min-height:0;display:flex;flex-direction:column;background:var(--bg_base);border:1px solid var(--border_color);border-radius:4px;overflow:hidden}
+.dock-head{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:var(--grey5);border-bottom:1px solid var(--border_color);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#E1E1E1}
+.dock-body{flex:1;min-height:0;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:5px}
+.dock-foot{flex:none;display:flex;gap:4px;padding:5px 6px;border-top:1px solid var(--border_color);background:var(--grey7)}
+.dock-foot button{flex:1;font-size:10px;padding:4px 6px}
+
+/* Items de Docks */
+.list-item{display:flex;align-items:center;gap:6px;padding:5px 7px;background:var(--grey7);border:1px solid transparent;border-radius:3px;cursor:pointer}
+.list-item:hover{background:var(--grey5)}
+.list-item.selected{background:#213E97;border-color:var(--blue1)}
+.list-item .title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:11px}
+.list-item .meta{font-size:9px;color:var(--text_muted);background:var(--grey6);padding:2px 4px;border-radius:2px}
+.list-item .tools{display:flex;gap:2px}
+.list-item .tools button{padding:2px 5px;font-size:10px}
+
+.field{width:100%;background:var(--bg_preview);border:1px solid var(--border_color);border-radius:3px;padding:5px 7px;font-size:11px;color:#fff;outline:none}
+.field:focus{border-color:var(--blue2)}
+.row{display:flex;gap:5px;align-items:center}
+
+/* Biblia resultados */
+.bible-results{flex:1;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.bible-res{text-align:left;justify-content:flex-start;padding:5px 7px;font-size:11px;background:var(--grey7);white-space:normal;line-height:1.3}
+.bible-res b{color:var(--yellow1);margin-right:4px}
+
+/* Mezclador de Audio + VU Meter */
+.mixer-ch{background:var(--grey7);border:1px solid var(--border_color);border-radius:4px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.mixer-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700}
+.vu-track{height:8px;background:var(--bg_preview);border-radius:2px;overflow:hidden;border:1px solid var(--grey4)}
+.vu-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--green2) 0%,var(--yellow2) 75%,var(--red2) 100%);transition:width .06s linear}
+.mixer-ctrl{display:flex;align-items:center;gap:6px}
+.mixer-ctrl input[type=range]{flex:1;accent-color:var(--blue2)}
+
+/* Controles Maestros */
+.ctrl-stack{display:flex;flex-direction:column;gap:5px}
+.ctrl-stack button{justify-content:flex-start;padding:7px 9px;font-size:11px;font-weight:600}
+
+/* Barra de estado */
+.statusbar{background:var(--bg_preview);border-top:1px solid var(--border_color);display:flex;align-items:center;gap:14px;padding:0 10px;font-size:10px;color:var(--text_muted)}
+.statusbar b{color:#E1E1E1}
+
+/* Modal & Toast */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,10,14,.75);display:grid;place-items:center;z-index:100}
+.modal{width:min(520px,94vw);max-height:88vh;overflow:auto;background:var(--bg_base);border:1px solid var(--grey2);border-radius:6px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border_color)}
+.modal-head h3{margin:0;font-size:13px}
+.toast{position:fixed;bottom:34px;right:14px;background:var(--grey5);border:1px solid var(--blue2);color:#fff;padding:8px 12px;border-radius:4px;font-size:11px;z-index:120;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+/* Vista Proyector Limpia (?modo=proyector / ?output=...) */
+.hidden{display:none!important}
+.output-view{position:fixed;inset:0;background:#000;display:grid;place-items:center}
+.output-view.obs{background:transparent}
+.output-view canvas{width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;display:block}
+
+@media (max-width:1200px){
+  html,body{height:auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .app{height:auto;min-height:100vh;grid-template-rows:auto auto 24px}
+  .topbar{flex-wrap:wrap;padding:6px 10px;gap:6px;height:auto}
+  .workspace{display:flex;flex-direction:column;gap:8px;padding:6px}
+  .studio-stage{grid-template-columns:1fr;gap:8px}
+  .canvas-box{aspect-ratio:16/9;max-height:240px}
+  .docks{grid-template-columns:1fr 1fr;gap:8px}
+  .dock{min-height:220px;max-height:360px}
+}
+@media (max-width:700px){
+  .docks{grid-template-columns:1fr}
+  .brand small{display:none}
+  button,.btn-link,.pill{padding:8px 10px;font-size:12px}
+  input,select,textarea{font-size:16px!important}
+}
+</style>
+</head>
+<body>
+
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="/img/icon-pulsodefe.jpg" alt="Pulso de Fe">
+      <span>Pulso <b>de Fe</b> <small>STUDIO 3-EN-1 · OBS 33 + WORSHIPTOOLS + REUNA</small></span>
+    </div>
+    <div class="spacer"></div>
+    <button id="mmRadioBtn" class="pill" type="button" title="Escuchar Radio Pulso de Fe 24/7">
+      <span id="mmRadioDot" class="dot off"></span>
+      <span id="mmRadioLabel">📻 Radio 24/7: ▶</span>
+    </button>
+    <button id="roomBtn" class="pill" type="button" title="Sincronización en línea (live-sync.js)">
+      <span id="roomDot" class="dot off"></span>
+      <span id="roomPill">SESIÓN LOCAL</span>
+    </button>
+    <a class="btn-link" href="/radio">Radio 24/7</a>
+    <a class="btn-link" href="/panel">Panel Pastoral</a>
+    <a class="btn-link" href="/radar/">Radar LIVE</a>
+    <a class="btn-link" href="/biblia">Biblia</a>
+  </header>
+
+  <main class="workspace">
+    <!-- ÁREA SUPERIOR: MONITORES PREVIEW & PROGRAM + TRANSICIÓN CENTRAL -->
+    <section class="studio-stage">
+      <div class="monitor-wrap">
+        <div class="monitor-head pv">
+          <span>VISTA PREVIA (PREVIEW)</span>
+          <span id="pvLabel">Slide 1</span>
+        </div>
+        <div class="canvas-box pv">
+          <canvas id="previewCanvas" width="1920" height="1080"></canvas>
+        </div>
+      </div>
+
+      <div class="center-trans">
+        <button id="btnTransition" class="t-btn" type="button" title="Enviar Preview a Program (Enter / F1)">Transición →</button>
+        <div class="row">
+          <select id="transType" class="field" title="Tipo de transición">
+            <option value="fade">Desvanecer</option>
+            <option value="cut">Corte</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="transMs" class="field" type="number" min="50" max="3000" step="50" value="400" title="Duración en ms">
+          <span style="font-size:10px;color:var(--text_muted)">ms</span>
+        </div>
+        <div class="emerg-grid">
+          <button id="blackBtn" type="button" title="Atajo B">NEGRO</button>
+          <button id="clearBtn" type="button" title="Atajo C">LIMPIAR</button>
+          <button id="logoBtn" type="button" title="Atajo L">LOGO</button>
+          <button id="obsBtn" type="button" title="Fondo verde chroma">CHROMA</button>
+        </div>
+      </div>
+
+      <div class="monitor-wrap">
+        <div class="monitor-head pg">
+          <span>PROGRAMA (EN VIVO)</span>
+          <span id="pgLabel">Slide 1</span>
+        </div>
+        <div class="canvas-box pg">
+          <canvas id="programCanvas" width="1920" height="1080"></canvas>
+          <span id="recBadge" class="badge-rec">● REC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIRA DE DIAPOSITIVAS DEL CUE SELECCIONADO -->
+    <section id="slideStrip" class="slide-strip" aria-label="Diapositivas del elemento"></section>
+
+    <!-- 5 DOCKS ESTILO OBS STUDIO -->
+    <section class="docks">
+      <!-- DOCK 1: ESCENAS Y ORDEN DEL CULTO (WorshipTools + OBS) -->
+      <article class="dock">
+        <header class="dock-head">
+          <span>1. Escenas / Orden</span>
+          <span id="cueCount">0</span>
+        </header>
+        <div id="cueList" class="dock-body"></div>
+        <footer class="dock-foot">
+          <button id="addCueBtn" type="button">+ Escena / Cue</button>
+          <button id="editCueBtn" type="button">✎ Editar</button>
+        </footer>
+      </article>
+
+      <!-- DOCK 2: BIBLIA EN VIVO (Reuna + bible-ref.js) -->
+      <article class="dock">
+        <header class="dock-head">
+          <span>2. Biblia en Vivo</span>
+          <select id="bibleVersion" style="background:var(--grey7);border:1px solid var(--border_color);border-radius:3px;font-size:10px;padding:1px 4px"></select>
+        </header>
+        <div class="dock-body">
+          <div class="row">
+            <input id="verseQuery" class="field" type="text" placeholder="Ej: Juan 3:16, Sal 23, amor...">
+            <button id="searchVerseBtn" class="primary" type="button">Buscar</button>
+          </div>
+          <div class="row">
+            <select id="bibleLayout" class="field" title="Formato de proyección">
+              <option value="fullscreen">Pantalla completa</option>
+              <option value="lower-third">Lower-Third (Barra inferior)</option>
+            </select>
+            <button id="sendBiblePv" type="button" title="Cargar en Preview">Preview</button>
+            <button id="sendBiblePg" class="primary" type="button" title="Lanzar directo a Program">En Vivo</button>
+          </div>
+          <div id="bibleResults" class="bible-results">
+            <span style="color:var(--text_muted);font-size:10px">Escribe una cita (ej. Jn 3:16) o palabra clave y presiona Enter.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- DOCK 3: FUENTES Y CAPAS (OBS) -->
+      <article class="dock">
+        <header class="dock-head">
+          <span>3. Fuentes</span>
+          <button id="addSourceBtn" type="button" style="padding:1px 6px;font-size:10px">+ Fuente</button>
+        </header>
+        <div id="sourceList" class="dock-body"></div>
+        <footer id="sourceFilters" class="dock-foot" style="flex-wrap:wrap;gap:4px">
+          <label style="font-size:9px;display:flex;align-items:center;gap:3px;flex:1">Brillo <input id="fltBright" type="range" min="30" max="180" value="100" style="width:55px"></label>
+          <label style="font-size:9px;display:flex;align-items:center;gap:3px;flex:1">Contr. <input id="fltContrast" type="range" min="30" max="180" value="100" style="width:55px"></label>
+          <button id="fltChroma" type="button" style="flex:0">Chroma</button>
+        </footer>
+      </article>
+
+      <!-- DOCK 4: MEZCLADOR DE AUDIO (Web Audio API) -->
+      <article class="dock">
+        <header class="dock-head">
+          <span>4. Mezclador Audio</span>
+          <button id="enableMicBtn" type="button" style="padding:1px 6px;font-size:10px">Activar Mic</button>
+        </header>
+        <div class="dock-body">
+          <div class="mixer-ch">
+            <div class="mixer-top">
+              <span>🎙️ Micrófono</span>
+              <span id="micPct">100%</span>
+            </div>
+            <div class="vu-track"><div id="vuMic" class="vu-fill"></div></div>
+            <div class="mixer-ctrl">
+              <input id="volMic" type="range" min="0" max="150" value="100">
+              <button id="muteMic" type="button" style="padding:3px 6px;font-size:10px">Mute</button>
+            </div>
+          </div>
+          <div class="mixer-ch">
+            <div class="mixer-top">
+              <span>🎵 Audio de Fondo</span>
+              <span id="bgmPct">70%</span>
+            </div>
+            <div class="vu-track"><div id="vuBgm" class="vu-fill"></div></div>
+            <div class="mixer-ctrl">
+              <input id="volBgm" type="range" min="0" max="150" value="70">
+              <button id="muteBgm" type="button" style="padding:3px 6px;font-size:10px">Mute</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- DOCK 5: TRANSICIONES Y CONTROLES MAESTROS -->
+      <article class="dock">
+        <header class="dock-head">
+          <span>5. Controles</span>
+          <span id="fpsLabel">30 FPS</span>
+        </header>
+        <div class="dock-body ctrl-stack">
+          <button id="btnProjector" type="button">🖥️ Abrir Proyector</button>
+          <button id="btnRecord" type="button">⏺️ Iniciar Grabación</button>
+          <button id="btnStream" type="button">📡 Iniciar Transmisión (RTMP)</button>
+          <button id="btnSettings" type="button">⚙️ Ajustes</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span><b id="statLive">OFFLINE</b></span>
+    <span>REC: <b id="statRec">00:00</b></span>
+    <span>Resolución: <b>1920x1080 @ 30fps</b></span>
+    <span id="statCue" style="margin-left:auto">Listo</span>
+  </footer>
+</div>
+
+<!-- VISTA PROYECTOR LIMPIA (?modo=proyector | ?output=projector | ?output=obs) -->
+<div id="outputView" class="output-view hidden">
+  <canvas id="projectorCanvas" width="1920" height="1080"></canvas>
+</div>
+
+<div id="modalRoot"></div>
+
+<script src="/bible-ref.js"></script>
+<script src="/studio-engine.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const KEY = 'pulsoFeBroadcastSession.v1';
+  const CHANNEL = 'pulso-fe-live-v1';
+  const RKEY = 'pulsoFeRoom.v1';
+  const qs = new URLSearchParams(location.search);
+  const modo = qs.get('modo');
+  const outputMode = modo === 'proyector' ? 'projector' : qs.get('output');
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const DEFAULT_SOURCES = [
+    { id: 'src-video', type: 'video', name: 'Video en bucle (fondo-estudio.mp4)', src: '/fondo-estudio.mp4', visible: false, opacity: 100, x: 0, y: 0, w: 1920, h: 1080, filters: { brightness: 100, contrast: 100, chroma: false } },
+    { id: 'src-cam', type: 'camera', name: 'Cámara en vivo', visible: false, opacity: 100, x: 0, y: 0, w: 1920, h: 1080, filters: { brightness: 100, contrast: 100, chroma: false } },
+    { id: 'src-screen', type: 'screen', name: 'Captura de pantalla', visible: false, opacity: 100, x: 0, y: 0, w: 1920, h: 1080, filters: { brightness: 100, contrast: 100, chroma: false } },
+    { id: 'src-logo', type: 'image', name: 'Logo Pulso de Fe', src: '/img/icon-pulsodefe.jpg', visible: true, opacity: 88, x: 48, y: 40, w: 110, h: 110, filters: { brightness: 100, contrast: 100, chroma: false } },
+    { id: 'src-text', type: 'text', name: 'Texto / Overlay', text: 'PULSO DE FE · EN VIVO', box: true, fontSize: 34, color: '#FFFFFF', visible: false, opacity: 100, x: 180, y: 48, w: 480, h: 68, filters: { brightness: 100, contrast: 100, chroma: false } }
+  ];
+
+  const DEFAULT_STATE = {
+    version: 2,
+    cues: [
+      { id: 'welcome', type: 'Anuncio', title: 'Bienvenida', slides: [{ text: 'Bienvenidos a la casa de Dios', ref: 'Pulso de Fe' }, { text: 'Culto de celebración', ref: 'Evangelista Santiago Delgado' }] },
+      { id: 'worship', type: 'Alabanza', title: 'Alabanza y adoración', slides: [{ text: 'Tu amor no tiene fin\nTu gracia me alcanzó', ref: 'Alabanza' }, { text: 'Santo, Santo, Santo\nToda la tierra llena está', ref: 'Alabanza' }] },
+      { id: 'scripture', type: 'Versículo', title: 'Juan 3:16', slides: [{ text: 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.', ref: 'Juan 3:16 · RV1960', layout: 'fullscreen' }] },
+      { id: 'message', type: 'Mensaje', title: 'La fe que persevera', slides: [{ text: 'La fe ve lo que todavía no está', ref: 'Mensaje' }] }
+    ],
+    selectedCue: 'welcome',
+    preview: { cue: 'welcome', slide: 0 },
+    live: { cue: 'welcome', slide: 0, black: false, clear: false, logo: false },
+    sources: structuredClone(DEFAULT_SOURCES),
+    selectedSource: 'src-logo',
+    settings: {
+      background: 'gradient',
+      shade: 42,
+      fontSize: 42,
+      align: 'center',
+      shadow: 'strong',
+      transition: 'fade',
+      transitionMs: 400,
+      bibleVersion: 'RV1960',
+      bibleLayout: 'fullscreen',
+      obs: false,
+      chroma: false,
+      rtmpUrl: ''
+    }
+  };
+
+  function loadState() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KEY));
+      if (parsed && Array.isArray(parsed.cues) && parsed.settings) {
+        if (!Array.isArray(parsed.sources)) parsed.sources = structuredClone(DEFAULT_SOURCES);
+        if (!parsed.selectedSource) parsed.selectedSource = parsed.sources[0]?.id || null;
+        if (!parsed.settings.transitionMs) parsed.settings.transitionMs = 400;
+        return parsed;
+      }
+    } catch {}
+    return structuredClone(DEFAULT_STATE);
+  }
+
+  let state = loadState();
+  let pendingVerse = null;
+  let recTimer = null;
+  let recSeconds = 0;
+
+  // BroadcastChannel + live-sync.js
+  let channel = null;
+  try {
+    channel = new BroadcastChannel(CHANNEL);
+    channel.onmessage = (e) => {
+      if (e.data && Array.isArray(e.data.cues)) {
+        state = e.data;
+        if (engine) engine.setState(state);
+        if (!outputMode) renderUI();
+      }
+    };
+  } catch {}
+
+  const API = location.pathname.startsWith('/evangelista') ? '/evangelista/api/live' : '/api/live';
+  const rnd = (n) => { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map((x) => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''); };
+  const CLIENT = rnd(8);
+  let room = qs.get('room') || null, syncKey = qs.get('key') || null;
+  if (!room && !outputMode) { try { const s = JSON.parse(localStorage.getItem(RKEY)); if (s && s.room && s.key) { room = s.room; syncKey = s.key; } } catch {} }
+  let es = null, postTimer = null, peers = 0, linkUp = false;
+
+  function updateRoomPill() {
+    const el = $('#roomPill'), dot = $('#roomDot');
+    if (!el) return;
+    el.textContent = !room ? 'SESIÓN LOCAL' : `SALA ${room.slice(0, 4).toUpperCase()} · ${linkUp ? peers + ' conectado' + (peers === 1 ? '' : 's') : 'reconectando…'}`;
+    if (dot) dot.className = 'dot ' + (!room ? 'off' : linkUp ? '' : 'live');
+  }
+
+  function connectRoom() {
+    if (es) { es.close(); es = null; }
+    if (!room || typeof EventSource === 'undefined') { updateRoomPill(); return; }
+    es = new EventSource(`${API}/${room}/stream`);
+    es.addEventListener('state', (e) => {
+      try {
+        const m = JSON.parse(e.data);
+        if (!m || m.from === CLIENT || !m.state) return;
+        state = m.state;
+        if (engine) engine.setState(state);
+        if (!outputMode) renderUI();
+      } catch {}
+    });
+    es.addEventListener('presence', (e) => { try { peers = JSON.parse(e.data).clients; updateRoomPill(); } catch {} });
+    es.onopen = () => { linkUp = true; updateRoomPill(); };
+    es.onerror = () => { linkUp = false; updateRoomPill(); };
+    updateRoomPill();
+  }
+
+  function pushRoom(now) {
+    if (!room || !syncKey || outputMode) return;
+    clearTimeout(postTimer);
+    const send = () => {
+      fetch(`${API}/${room}/state`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-sync-key': syncKey },
+        body: JSON.stringify({ state, from: CLIENT })
+      }).catch(() => {});
+    };
+    now ? send() : (postTimer = setTimeout(send, 80));
+  }
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+    try { channel && channel.postMessage(state); } catch {}
+    pushRoom();
+    if (engine) engine.setState(state);
+  }
+
+  function toast(msg) {
+    const n = document.createElement('div');
+    n.className = 'toast';
+    n.textContent = msg;
+    document.body.append(n);
+    setTimeout(() => n.remove(), 2600);
+  }
+
+  function showModal(title, html) {
+    $('#modalRoot').innerHTML = `<div class="modal-backdrop"><div class="modal"><div class="modal-head"><h3>${title}</h3><button id="closeModal" type="button">✕</button></div><div>${html}</div></div></div>`;
+    $('#closeModal').onclick = () => { $('#modalRoot').innerHTML = ''; };
+  }
+
+  // ---- Inicializar StudioEngine ----
+  const engine = new window.PulsoStudioEngine({
+    previewCanvas: outputMode ? null : $('#previewCanvas'),
+    programCanvas: outputMode ? $('#projectorCanvas') : $('#programCanvas'),
+    initialState: state,
+    onLevels: (lv) => {
+      if (outputMode) return;
+      const m = $('#vuMic'), b = $('#vuBgm');
+      if (m) m.style.width = lv.mic + '%';
+      if (b) b.style.width = lv.bgm + '%';
+    },
+    onStatus: (ev) => {
+      if (ev.type === 'rec-started') {
+        $('#btnRecord').textContent = '⏹️ Detener Grabación';
+        $('#btnRecord').classList.add('rec-on');
+        $('#recBadge').classList.add('on');
+        recSeconds = 0;
+        clearInterval(recTimer);
+        recTimer = setInterval(() => {
+          recSeconds++;
+          const mm = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+          const ss = String(recSeconds % 60).padStart(2, '0');
+          $('#statRec').textContent = `${mm}:${ss}`;
+        }, 1000);
+      } else if (ev.type === 'rec-stopped') {
+        $('#btnRecord').textContent = '⏺️ Iniciar Grabación';
+        $('#btnRecord').classList.remove('rec-on');
+        $('#recBadge').classList.remove('on');
+        clearInterval(recTimer);
+        toast('Grabación guardada (.webm)');
+      } else if (ev.type === 'rtmp-live') {
+        $('#btnStream').textContent = '⏹️ Detener Transmisión';
+        $('#btnStream').classList.add('live-on');
+        $('#statLive').textContent = 'EN VIVO (RTMP)';
+        toast('Transmisión RTMP iniciada');
+      } else if (ev.type === 'rtmp-stopped') {
+        $('#btnStream').textContent = '📡 Iniciar Transmisión (RTMP)';
+        $('#btnStream').classList.remove('live-on');
+        $('#statLive').textContent = 'OFFLINE';
+      } else if (ev.type === 'rtmp-error') {
+        toast(ev.message || 'Error RTMP');
+      } else if (ev.type === 'source-ended') {
+        renderSources();
+      }
+    }
+  });
+
+  // Activa las fuentes marcadas como visibles de tipo imagen/video al arrancar
+  state.sources.forEach((s) => {
+    if (s.visible && (s.type === 'video' || s.type === 'image')) engine.activateSource(s).catch(() => {});
+  });
+  engine.start();
+  connectRoom();
+
+  // ---- Modo Proyector Limpio (?modo=proyector / ?output=...) ----
+  if (outputMode) {
+    $('#app').classList.add('hidden');
+    const out = $('#outputView');
+    out.classList.remove('hidden');
+    if (outputMode === 'obs') out.classList.add('obs');
+    if (qs.get('chroma') === '1') { state.settings.obs = true; state.settings.chroma = true; }
+    window.addEventListener('dblclick', () => document.documentElement.requestFullscreen?.().catch(() => {}));
+    return;
+  }
+
+  // ---- Renderizado UI de los 5 Docks ----
+  const getCue = (id) => state.cues.find((c) => c.id === id);
+
+  function renderCues() {
+    const host = $('#cueList');
+    host.innerHTML = '';
+    $('#cueCount').textContent = state.cues.length;
+    state.cues.forEach((c, idx) => {
+      const el = document.createElement('div');
+      el.className = 'list-item' + (c.id === state.selectedCue ? ' selected' : '');
+      el.innerHTML = `<span style="color:var(--text_muted);font-size:10px">${String(idx + 1).padStart(2, '0')}</span><span class="title"></span><span class="meta"></span><div class="tools"><button data-a="up">↑</button><button data-a="dn">↓</button><button data-a="del">×</button></div>`;
+      el.querySelector('.title').textContent = c.title;
+      el.querySelector('.meta').textContent = c.type;
+      el.onclick = (e) => {
+        const a = e.target.dataset.a;
+        if (a) {
+          e.stopPropagation();
+          if (a === 'del') { state.cues = state.cues.filter((x) => x.id !== c.id); if (state.selectedCue === c.id) state.selectedCue = state.cues[0]?.id || null; }
+          if (a === 'up' && idx > 0) [state.cues[idx - 1], state.cues[idx]] = [state.cues[idx], state.cues[idx - 1]];
+          if (a === 'dn' && idx < state.cues.length - 1) [state.cues[idx + 1], state.cues[idx]] = [state.cues[idx], state.cues[idx + 1]];
+          persist(); renderUI(); return;
+        }
+        state.selectedCue = c.id;
+        state.preview = { cue: c.id, slide: 0 };
+        persist(); renderUI();
+      };
+      host.append(el);
+    });
+  }
+
+  function renderSlideStrip() {
+    const host = $('#slideStrip');
+    host.innerHTML = '';
+    const c = getCue(state.selectedCue);
+    if (!c) return;
+    c.slides.forEach((s, i) => {
+      const chip = document.createElement('div');
+      const isPv = state.preview.cue === c.id && state.preview.slide === i;
+      const isPg = state.live.cue === c.id && state.live.slide === i && !state.live.black && !state.live.logo;
+      chip.className = 'slide-chip' + (isPv ? ' pv' : '') + (isPg ? ' pg' : '');
+      chip.innerHTML = `<span></span><small>${s.ref || c.title}</small>`;
+      chip.querySelector('span').textContent = s.text;
+      chip.onclick = () => { state.preview = { cue: c.id, slide: i }; persist(); renderUI(); };
+      chip.ondblclick = () => { state.preview = { cue: c.id, slide: i }; doTransition(); };
+      host.append(chip);
+    });
+  }
+
+  function renderSources() {
+    const host = $('#sourceList');
+    host.innerHTML = '';
+    state.sources.forEach((s, idx) => {
+      const el = document.createElement('div');
+      el.className = 'list-item' + (s.id === state.selectedSource ? ' selected' : '');
+      el.innerHTML = `<button data-a="eye" style="padding:2px 5px;font-size:10px">${s.visible ? '👁️' : '🚫'}</button><span class="title"></span><div class="tools"><button data-a="up">↑</button><button data-a="dn">↓</button></div>`;
+      el.querySelector('.title').textContent = s.name;
+      el.onclick = async (e) => {
+        const a = e.target.dataset.a;
+        if (a === 'eye') {
+          e.stopPropagation();
+          s.visible = !s.visible;
+          try {
+            if (s.visible) await engine.activateSource(s);
+            else engine.deactivateSource(s.id);
+          } catch (err) {
+            s.visible = false;
+            toast('No se pudo activar fuente: ' + err.message);
+          }
+          persist(); renderSources(); return;
+        }
+        if (a === 'up' && idx > 0) {
+          e.stopPropagation();
+          [state.sources[idx - 1], state.sources[idx]] = [state.sources[idx], state.sources[idx - 1]];
+          persist(); renderSources(); return;
+        }
+        if (a === 'dn' && idx < state.sources.length - 1) {
+          e.stopPropagation();
+          [state.sources[idx + 1], state.sources[idx]] = [state.sources[idx], state.sources[idx + 1]];
+          persist(); renderSources(); return;
+        }
+        state.selectedSource = s.id;
+        renderSources();
+        syncFilterBar();
+      };
+      host.append(el);
+    });
+    syncFilterBar();
+  }
+
+  function syncFilterBar() {
+    const s = state.sources.find((x) => x.id === state.selectedSource);
+    if (!s) return;
+    s.filters = s.filters || { brightness: 100, contrast: 100, chroma: false };
+    $('#fltBright').value = s.filters.brightness ?? 100;
+    $('#fltContrast').value = s.filters.contrast ?? 100;
+    $('#fltChroma').classList.toggle('primary', Boolean(s.filters.chroma));
+  }
+
+  function renderUI() {
+    renderCues();
+    renderSlideStrip();
+    renderSources();
+    $('#pvLabel').textContent = `Slide ${(state.preview.slide || 0) + 1}`;
+    $('#pgLabel').textContent = state.live.black ? 'NEGRO' : state.live.logo ? 'LOGO' : state.live.clear ? 'LIMPIO' : `Slide ${(state.live.slide || 0) + 1}`;
+    $('#blackBtn').classList.toggle('on', Boolean(state.live.black));
+    $('#clearBtn').classList.toggle('on', Boolean(state.live.clear));
+    $('#logoBtn').classList.toggle('on', Boolean(state.live.logo));
+    $('#obsBtn').classList.toggle('on', Boolean(state.settings.obs));
+    $('#transType').value = state.settings.transition || 'fade';
+    $('#transMs').value = state.settings.transitionMs || 400;
+    $('#bibleLayout').value = state.settings.bibleLayout || 'fullscreen';
+    $('#statCue').textContent = getCue(state.selectedCue)?.title || 'Sin selección';
+  }
+
+  function doTransition() {
+    engine.triggerTransition(state.settings.transition, state.settings.transitionMs);
+    state.live = { ...state.preview, black: false, clear: false, logo: false };
+    persist(); renderUI();
+  }
+
+  // ---- Eventos de Transición y Emergencia ----
+  $('#btnTransition').onclick = doTransition;
+  $('#transType').onchange = (e) => { state.settings.transition = e.target.value; persist(); };
+  $('#transMs').onchange = (e) => { state.settings.transitionMs = Math.max(50, Number(e.target.value) || 400); persist(); };
+  $('#blackBtn').onclick = () => { state.live.black = !state.live.black; state.live.clear = false; state.live.logo = false; persist(); renderUI(); };
+  $('#clearBtn').onclick = () => { state.live.clear = !state.live.clear; state.live.black = false; state.live.logo = false; persist(); renderUI(); };
+  $('#logoBtn').onclick = () => { state.live.logo = !state.live.logo; state.live.black = false; state.live.clear = false; persist(); renderUI(); };
+  $('#obsBtn').onclick = () => { state.settings.obs = !state.settings.obs; state.settings.chroma = state.settings.obs; persist(); renderUI(); };
+
+  // ---- Dock 1: Escenas / Cues ----
+  function openCueModal(cue) {
+    const isNew = !cue;
+    const c = cue || { id: uid(), type: 'Anuncio', title: '', slides: [{ text: '', ref: '' }] };
+    showModal(isNew ? 'Nueva Escena / Cue' : 'Editar Escena', `
+      <div style="display:grid;gap:8px">
+        <input id="mCueTitle" class="field" placeholder="Título (ej. Alabanza, Anuncio)" value="${c.title.replace(/"/g, '&quot;')}">
+        <select id="mCueType" class="field">
+          <option ${c.type === 'Alabanza' ? 'selected' : ''}>Alabanza</option>
+          <option ${c.type === 'Versículo' ? 'selected' : ''}>Versículo</option>
+          <option ${c.type === 'Anuncio' ? 'selected' : ''}>Anuncio</option>
+          <option ${c.type === 'Mensaje' ? 'selected' : ''}>Mensaje</option>
+          <option ${c.type === 'Escena' ? 'selected' : ''}>Escena</option>
+        </select>
+        <textarea id="mCueText" class="field" rows="6" placeholder="Separa diapositivas con una línea en blanco">${c.slides.map((s) => s.text).join('\n\n')}</textarea>
+        <button id="mCueSave" class="primary" type="button">Guardar</button>
+      </div>
+    `);
+    $('#mCueSave').onclick = () => {
+      const title = $('#mCueTitle').value.trim() || 'Sin título';
+      const type = $('#mCueType').value;
+      const blocks = $('#mCueText').value.trim().split(/\n\s*\n+/).filter(Boolean);
+      const slides = (blocks.length ? blocks : [title]).map((text) => ({ text, ref: title }));
+      if (isNew) {
+        c.title = title; c.type = type; c.slides = slides;
+        state.cues.push(c);
+        state.selectedCue = c.id;
+      } else {
+        c.title = title; c.type = type; c.slides = slides;
+      }
+      $('#modalRoot').innerHTML = '';
+      persist(); renderUI();
+    };
+  }
+  $('#addCueBtn').onclick = () => openCueModal(null);
+  $('#editCueBtn').onclick = () => { const c = getCue(state.selectedCue); if (c) openCueModal(c); };
+
+  // ---- Dock 2: Biblia en Vivo (Reuna + PulsoBible) ----
+  const PB = window.PulsoBible;
+  const BAPI = location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+  $('#bibleVersion').innerHTML = PB.VERSIONS.map((v) => `<option value="${v}">${v}</option>`).join('');
+  $('#bibleVersion').value = state.settings.bibleVersion || 'RV1960';
+  $('#bibleVersion').onchange = (e) => { state.settings.bibleVersion = e.target.value; persist(); };
+  $('#bibleLayout').onchange = (e) => { state.settings.bibleLayout = e.target.value; persist(); };
+
+  async function searchBible() {
+    const raw = $('#verseQuery').value.trim();
+    const host = $('#bibleResults');
+    if (!raw) return;
+    const ver = $('#bibleVersion').value;
+    const ref = PB.parseReference(raw);
+    host.innerHTML = '<span style="color:var(--text_muted)">Buscando…</span>';
+    try {
+      if (ref && !ref.error) {
+        const r = await fetch(`${BAPI}/biblia/${ver}/${ref.book}/${ref.chapter}`);
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error('Capítulo no encontrado');
+        const picked = (d.verses || []).filter((v) => Number(v.verse) >= ref.vStart && Number(v.verse) <= ref.vEnd);
+        if (!picked.length) throw new Error('Versículo fuera de rango');
+        host.innerHTML = '';
+        picked.forEach((v) => {
+          const clean = String(v.text || '').replace(/<[^>]+>/g, '').trim();
+          const label = `${PB.formatRef(ref.name, ref.chapter, v.verse, v.verse)} · ${ver}`;
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'bible-res';
+          btn.innerHTML = `<b>${label}</b><span></span>`;
+          btn.querySelector('span').textContent = clean;
+          btn.onclick = () => { pendingVerse = { text: clean, ref: label }; toast('Versículo seleccionado'); };
+          btn.ondblclick = () => { pendingVerse = { text: clean, ref: label }; pushBible(true); };
+          host.append(btn);
+        });
+        pendingVerse = {
+          text: picked.map((v) => String(v.text || '').replace(/<[^>]+>/g, '').trim()).join(' '),
+          ref: `${PB.formatRef(ref.name, ref.chapter, picked[0].verse, picked[picked.length - 1].verse)} · ${ver}`
+        };
+      } else {
+        const r = await fetch(`${BAPI}/biblia-buscar/${ver}?q=${encodeURIComponent(raw)}`);
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error('Sin resultados');
+        host.innerHTML = '';
+        (d.results || []).slice(0, 20).forEach((x) => {
+          const clean = String(x.text || '').replace(/<[^>]+>/g, '').trim();
+          const label = `${PB.formatRef(PB.NAMES[x.book - 1], x.chapter, x.verse, x.verse)} · ${ver}`;
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'bible-res';
+          btn.innerHTML = `<b>${label}</b><span></span>`;
+          btn.querySelector('span').textContent = clean;
+          btn.onclick = () => { pendingVerse = { text: clean, ref: label }; };
+          btn.ondblclick = () => { pendingVerse = { text: clean, ref: label }; pushBible(true); };
+          host.append(btn);
+        });
+      }
+    } catch (err) {
+      host.innerHTML = `<span style="color:var(--red1)">${err.message}</span>`;
+    }
+  }
+
+  function pushBible(goLive) {
+    if (!pendingVerse) { toast('Busca y selecciona un versículo primero'); return; }
+    const layout = $('#bibleLayout').value;
+    const c = { id: uid(), type: 'Versículo', title: pendingVerse.ref, slides: [{ text: pendingVerse.text, ref: pendingVerse.ref, layout }] };
+    state.cues.push(c);
+    state.selectedCue = c.id;
+    state.preview = { cue: c.id, slide: 0 };
+    if (goLive) {
+      engine.triggerTransition(state.settings.transition, state.settings.transitionMs);
+      state.live = { cue: c.id, slide: 0, black: false, clear: false, logo: false };
+    }
+    persist(); renderUI();
+  }
+  $('#searchVerseBtn').onclick = searchBible;
+  $('#verseQuery').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); searchBible(); } };
+  $('#sendBiblePv').onclick = () => pushBible(false);
+  $('#sendBiblePg').onclick = () => pushBible(true);
+
+  // ---- Dock 3: Fuentes y Filtros ----
+  $('#fltBright').oninput = (e) => {
+    const s = state.sources.find((x) => x.id === state.selectedSource);
+    if (!s) return;
+    s.filters = s.filters || {}; s.filters.brightness = Number(e.target.value);
+    persist();
+  };
+  $('#fltContrast').oninput = (e) => {
+    const s = state.sources.find((x) => x.id === state.selectedSource);
+    if (!s) return;
+    s.filters = s.filters || {}; s.filters.contrast = Number(e.target.value);
+    persist();
+  };
+  $('#fltChroma').onclick = () => {
+    const s = state.sources.find((x) => x.id === state.selectedSource);
+    if (!s) return;
+    s.filters = s.filters || {}; s.filters.chroma = !s.filters.chroma;
+    persist(); syncFilterBar();
+  };
+  $('#addSourceBtn').onclick = () => {
+    showModal('Agregar Fuente / Overlay', `
+      <div style="display:grid;gap:8px">
+        <input id="mSrcName" class="field" placeholder="Nombre de la fuente" value="Texto en pantalla">
+        <input id="mSrcText" class="field" placeholder="Texto a mostrar" value="BIENVENIDOS · PULSO DE FE">
+        <button id="mSrcAdd" class="primary" type="button">Agregar Overlay de Texto</button>
+      </div>
+    `);
+    $('#mSrcAdd').onclick = () => {
+      state.sources.push({
+        id: 'src-' + uid(), type: 'text', name: $('#mSrcName').value.trim() || 'Texto',
+        text: $('#mSrcText').value, box: true, fontSize: 36, color: '#FFFFFF',
+        visible: true, opacity: 100, x: 120, y: 920, w: 1680, h: 90,
+        filters: { brightness: 100, contrast: 100, chroma: false }
+      });
+      $('#modalRoot').innerHTML = '';
+      persist(); renderSources();
+    };
+  };
+
+  // ---- Dock 4: Mezclador de Audio ----
+  $('#enableMicBtn').onclick = async () => {
+    try {
+      await engine.mixer.enableMic();
+      $('#enableMicBtn').textContent = 'Mic Activo';
+      $('#enableMicBtn').classList.add('primary');
+      toast('Micrófono conectado al mezclador');
+    } catch (err) {
+      toast('No se pudo activar micrófono: ' + err.message);
+    }
+  };
+  $('#volMic').oninput = (e) => {
+    $('#micPct').textContent = e.target.value + '%';
+    engine.mixer.setVolume('mic', Number(e.target.value) / 100);
+  };
+  $('#muteMic').onclick = () => {
+    const m = !engine.mixer.channels.mic.muted;
+    engine.mixer.setMuted('mic', m);
+    $('#muteMic').classList.toggle('danger', m);
+  };
+  $('#volBgm').oninput = (e) => {
+    $('#bgmPct').textContent = e.target.value + '%';
+    engine.mixer.setVolume('bgm', Number(e.target.value) / 100);
+  };
+  $('#muteBgm').onclick = () => {
+    const m = !engine.mixer.channels.bgm.muted;
+    engine.mixer.setMuted('bgm', m);
+    $('#muteBgm').classList.toggle('danger', m);
+  };
+
+  // ---- Dock 5: Controles Maestros ----
+  function projectorUrl(mode) {
+    const u = new URL(location.href);
+    u.search = ''; u.hash = '';
+    if (mode === 'proyector') u.searchParams.set('modo', 'proyector');
+    else u.searchParams.set('output', mode);
+    if (room) u.searchParams.set('room', room);
+    return u.href;
+  }
+
+  $('#btnProjector').onclick = () => window.open(projectorUrl('proyector'), 'pulso-proyector', 'noopener');
+  $('#btnRecord').onclick = () => engine.isRecording ? engine.stopRecording() : engine.startRecording();
+  $('#btnStream').onclick = () => {
+    if (engine.isStreaming) { engine.stopRtmpStream(); return; }
+    const url = state.settings.rtmpUrl;
+    if (!url) { $('#btnSettings').click(); toast('Configura primero la URL RTMP en Ajustes'); return; }
+    try { engine.startRtmpStream(url); } catch (err) { toast(err.message); }
+  };
+
+  $('#btnSettings').onclick = () => {
+    showModal('⚙️ Ajustes del Estudio 3-en-1', `
+      <div style="display:grid;gap:9px">
+        <label style="font-size:11px">URL de Transmisión RTMP (Servidor + Clave)
+          <input id="setRtmp" class="field" placeholder="rtmp://a.rtmp.youtube.com/live2/TU-CLAVE" value="${(state.settings.rtmpUrl || '').replace(/"/g, '&quot;')}">
+        </label>
+        <label style="font-size:11px">Fondo por defecto
+          <select id="setBg" class="field">
+            <option value="gradient" ${state.settings.background === 'gradient' ? 'selected' : ''}>Aurora (Degradado)</option>
+            <option value="/img/paz-aguas.jpg" ${state.settings.background === '/img/paz-aguas.jpg' ? 'selected' : ''}>Paz / Aguas</option>
+            <option value="/img/libertad-amanecer.jpg" ${state.settings.background === '/img/libertad-amanecer.jpg' ? 'selected' : ''}>Amanecer</option>
+            <option value="/img/hero-esperanza.jpg" ${state.settings.background === '/img/hero-esperanza.jpg' ? 'selected' : ''}>Esperanza</option>
+          </select>
+        </label>
+        <button id="saveSettings" class="primary" type="button">Guardar Ajustes</button>
+        <hr style="border:0;border-top:1px solid var(--border_color);width:100%">
+        <div class="row">
+          <button id="copyObsUrl" type="button" style="flex:1">Copiar URL OBS (?output=obs)</button>
+          <button id="exportJson" type="button" style="flex:1">Exportar Sesión JSON</button>
+        </div>
+      </div>
+    `);
+    $('#saveSettings').onclick = () => {
+      state.settings.rtmpUrl = $('#setRtmp').value.trim();
+      state.settings.background = $('#setBg').value;
+      persist(); renderUI();
+      $('#modalRoot').innerHTML = '';
+      toast('Ajustes guardados');
+    };
+    $('#copyObsUrl').onclick = () => {
+      navigator.clipboard?.writeText(projectorUrl('obs')).then(() => toast('URL OBS copiada'));
+    };
+    $('#exportJson').onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'pulso-de-fe-sesion.json';
+      a.click();
+    };
+  };
+
+  $('#roomBtn').onclick = () => {
+    showModal('📡 Sala en Línea (live-sync.js)', room
+      ? `<p style="color:#D2D2D2;margin-top:0">Sala activa: <b>${room}</b></p>
+         <div style="display:grid;gap:7px">
+           <button id="copyProj" type="button">Copiar enlace de Proyector (?modo=proyector)</button>
+           <button id="leaveRm" class="danger" type="button">Cerrar Sala</button>
+         </div>`
+      : `<p style="color:#D2D2D2;margin-top:0">Crea una sala para sincronizar proyectores y móviles en tiempo real.</p>
+         <button id="createRm" class="primary" type="button">Crear Sala en Línea</button>`
+    );
+    if ($('#createRm')) $('#createRm').onclick = () => {
+      room = rnd(12); syncKey = rnd(24);
+      localStorage.setItem(RKEY, JSON.stringify({ room, key: syncKey }));
+      connectRoom(); pushRoom(true);
+      $('#modalRoot').innerHTML = '';
+      toast('Sala creada');
+    };
+    if ($('#leaveRm')) $('#leaveRm').onclick = () => {
+      if (es) es.close(); es = null; room = null; syncKey = null; linkUp = false;
+      localStorage.removeItem(RKEY); updateRoomPill();
+      $('#modalRoot').innerHTML = '';
+    };
+    if ($('#copyProj')) $('#copyProj').onclick = () => navigator.clipboard?.writeText(projectorUrl('proyector')).then(() => toast('Enlace copiado'));
+  };
+
+  // Atajos de teclado
+  window.addEventListener('keydown', (e) => {
+    if (e.target.matches('input,textarea,select,[contenteditable=true]')) return;
+    if (e.key === 'Enter' || e.key === 'F1') { e.preventDefault(); doTransition(); }
+    else if (e.key.toLowerCase() === 'b') $('#blackBtn').click();
+    else if (e.key.toLowerCase() === 'c') $('#clearBtn').click();
+    else if (e.key.toLowerCase() === 'l') $('#logoBtn').click();
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const c = getCue(state.selectedCue);
+      if (c && state.preview.slide < c.slides.length - 1) { state.preview.slide++; persist(); renderUI(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (state.preview.slide > 0) { state.preview.slide--; persist(); renderUI(); }
+    }
+  });
+
+  renderUI();
+
+  // Radio Pulso de Fe 24/7 integrada en /multimedia
+  (function initMultimediaRadio() {
+    const btn = document.getElementById('mmRadioBtn');
+    const dot = document.getElementById('mmRadioDot');
+    const lbl = document.getElementById('mmRadioLabel');
+    if (!btn) return;
+    const apiBase = location.pathname.startsWith('/evangelista') ? '/evangelista/api' : '/api';
+    const audio = new Audio();
+    audio.preload = 'none';
+    let playing = false;
+    let trackName = '';
+
+    function paint() {
+      dot.className = playing ? 'dot live' : 'dot off';
+      lbl.textContent = playing
+        ? `⏸ ${trackName || 'Radio En Vivo'}`
+        : `📻 Radio 24/7: ▶`;
+    }
+
+    async function syncTrack() {
+      try {
+        const r = await fetch(`${apiBase}/radio/now-playing`, { cache: 'no-store' });
+        const d = await r.json();
+        if (d && d.ok && d.currentTrack?.name) {
+          trackName = d.currentTrack.name.slice(0, 26);
+          if (playing) paint();
+        }
+      } catch (_) {}
+    }
+
+    btn.addEventListener('click', async () => {
+      if (!playing) {
+        audio.src = `${apiBase}/radio/stream?t=${Date.now()}`;
+        try {
+          await audio.play();
+          playing = true;
+          paint();
+          syncTrack();
+        } catch (_) {}
+      } else {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        playing = false;
+        paint();
+      }
+    });
+
+    syncTrack();
+    setInterval(syncTrack, 5000);
+  })();
+})();
+</script>
+<script src="/pulso-radar.js" defer></script>
+</body>
+</html>

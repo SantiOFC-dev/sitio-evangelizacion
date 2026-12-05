@@ -1,0 +1,14 @@
+/* Ocultar videos de fondo y capas oscuras viejas */
+video, .video-bg, .bg-video, .hero-video {
+  display: none !important;
+}
+
+/* Fondo adaptado Pulso de Fe (Resplandor Cálido + Azul Profundo) */
+.hero, .hero-section, header + section, main > section:first-child {
+  background-color: #090d16 !important;
+  background-image: 
+    radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.16) 0%, rgba(180, 83, 9, 0.06) 35%, transparent 70%),
+    linear-gradient(180deg, #0b101d 0%, #070a11 100%) !important;
+  min-height: 100svh;
+  padding-bottom: calc(95px + env(safe-area-inset-bottom));
+}

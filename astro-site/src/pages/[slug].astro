@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import VerseCard from '../components/VerseCard.astro';
+import { landings } from '../data/landings';
+
+export function getStaticPaths() {
+  return landings.map((l) => ({ params: { slug: l.slug }, props: { l } }));
+}
+const { l } = Astro.props;
+const others = landings.filter((x) => x.slug !== l.slug);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: l.title,
+  description: l.description,
+  inLanguage: 'es',
+  image: new URL(l.image, Astro.site).href,
+  author: { '@type': 'Organization', name: 'Pulso de Fe' },
+  publisher: { '@type': 'Organization', name: 'Pulso de Fe', logo: { '@type': 'ImageObject', url: new URL('/img/icon-512.png', Astro.site).href } },
+};
+---
+<Base title={`${l.title} — Pulso de Fe`} description={l.description} image={l.image} jsonLd={jsonLd} ctaBar>
+  <article class="max-w-3xl mx-auto px-4 py-10 space-y-8">
+    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">{l.badge}</span>
+    <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">{l.title}</h1>
+    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">{l.intro}</p>
+
+    <div class="rounded-2xl overflow-hidden border border-slate-800 h-56 sm:h-72 relative">
+      <img src={l.image} alt={l.imageAlt} width="1376" height="768" fetchpriority="high" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+    </div>
+
+    <section class="space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-white">Promesas de la Biblia</h2>
+      <div class="space-y-3">{l.verses.map((v) => <VerseCard text={v.text} reference={v.ref} />)}</div>
+    </section>
+
+    <section class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-amber-500/30 p-6 sm:p-8 space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-amber-400">{l.prayerTitle}</h2>
+      <p id="prayerText" class="text-slate-200 leading-relaxed">«{l.prayer}»</p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button id="copyPrayer" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold">Copiar oración</button>
+        <a id="waShare" target="_blank" rel="noopener" href="#" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Compartir por WhatsApp</a>
+        <a href="/#peticion" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">Pedir que oremos por ti →</a>
+      </div>
+    </section>
+
+    <section class="pt-4 border-t border-slate-800 flex flex-wrap gap-3 text-xs">
+      <span class="text-slate-400 self-center">Más guías:</span>
+      {others.map((o) => <a href={`/${o.slug}`} class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-slate-300">{o.title}</a>)}
+    </section>
+  </article>
+
+  <script>
+    const text = document.getElementById('prayerText')?.textContent?.trim() ?? '';
+    const wa = document.getElementById('waShare') as HTMLAnchorElement | null;
+    if (wa) wa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text + '\n\n🕊️ ' + location.href);
+    const btn = document.getElementById('copyPrayer');
+    btn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); btn.textContent = '¡Copiada!'; }
+      catch { btn.textContent = 'No se pudo copiar'; }
+      setTimeout(() => (btn.textContent = 'Copiar oración'), 2000);
+    });
+  </script>
+</Base>

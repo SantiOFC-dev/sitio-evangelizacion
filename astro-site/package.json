@@ -1,0 +1,20 @@
+{
+  "name": "pulsodefe-astro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "sync": "node -e \"const fs=require('fs'),path=require('path');fs.cpSync('../img','public/img',{recursive:true});if(fs.existsSync('../public')){for(const f of fs.readdirSync('../public')){const s=path.join('../public',f),d=path.join('public',f);if(fs.statSync(s).isFile())fs.copyFileSync(s,d);}}for(const f of ['promesas.js','custom-bg.css']){if(fs.existsSync('../'+f))fs.copyFileSync('../'+f,'public/'+f);}\"",
+    "predev": "npm run sync",
+    "prebuild": "npm run sync"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

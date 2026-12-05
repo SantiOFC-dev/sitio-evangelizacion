@@ -1,0 +1,118 @@
+{
+  "name": "Pulso de Fe — Evangelista Santiago Delgado",
+  "short_name": "Pulso de Fe",
+  "description": "Aplicación web oficial de Pulso de Fe. Devocionales diarios, Biblia Reina-Valera, promesas bíblicas, alabanza de paz y peticiones de oración.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0f172a",
+  "background_color": "#020617",
+  "lang": "es-CR",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "books",
+    "religion"
+  ],
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Biblia Online",
+      "short_name": "Biblia",
+      "description": "Lee y estudia la Palabra de Dios con versiones RV1960, NTV y LBLA",
+      "url": "/biblia",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Promesas Bíblicas",
+      "short_name": "Promesas",
+      "description": "Botiquín del alma con promesas de Dios para cada momento",
+      "url": "/promesas",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Devocionales Diarios",
+      "short_name": "Devocionales",
+      "description": "Reflexiones bíblicas para comenzar tu día con fe",
+      "url": "/devocionales",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Pedir Oración",
+      "short_name": "Oración",
+      "description": "Comparte tu petición o acompaña a otros en el muro de oración",
+      "url": "/oracion",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Alabanza y Paz",
+      "short_name": "Alabanza",
+      "description": "Música continua de adoración e instrumental de paz",
+      "url": "/alabanza",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dónde Congregarse",
+      "short_name": "Congregarse",
+      "description": "Cultos presenciales y células en Pérez Zeledón",
+      "url": "/congregarse",
+      "icons": [
+        {
+          "src": "/img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
