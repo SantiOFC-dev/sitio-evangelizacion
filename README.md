@@ -1,151 +1,147 @@
-# Hay Esperanza — Sitio Web de Evangelización y Fe
+<div align="center">
 
-Un sitio web moderno, accesible y cálido diseñado para compartir el Evangelio de Jesucristo, ofrecer consuelo a través de las promesas de la Biblia, guiar la oración de fe y recibir peticiones de oración de las personas.
+# ✨ Pulso de Fe — Panel de Plataforma
 
----
+**Ecosistema Cristiano de Evangelización, Biblia en Línea, Devocionales, Oración, Radio y Multimedia**
 
-## 🌟 Características Principales
+[![Sitio Web](https://img.shields.io/badge/Web-pulsodefe.org-f59e0b?style=for-the-badge)](https://pulsodefe.org/)
+[![API Docs](https://img.shields.io/badge/API-api.pulsodefe.org%2Fdocs-38bdf8?style=for-the-badge)](https://api.pulsodefe.org/docs)
+[![RSS Feed](https://img.shields.io/badge/RSS-Feed%20Diario-fb923c?style=for-the-badge)](https://pulsodefe.org/rss.xml)
+[![App Móvil](https://img.shields.io/badge/Capacitor-pulso--de--fe--app-10b981?style=for-the-badge)](https://github.com/SantiOFC-dev/pulso-de-fe-app)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
-1. **El Evangelio en 4 Pasos Claros**:
-   - Dios te ama profundamente (Jeremías 31:3).
-   - La realidad del pecado y la separación (Romanos 3:23).
-   - Jesús como respuesta y reconciliación (Juan 14:6, Romanos 5:8).
-   - Tu decisión por fe y gracia (Efesios 2:8).
+[🌐 Sitio Principal](https://pulsodefe.org/) · [📖 Biblia](https://pulsodefe.org/biblia) · [🙏 Muro de Oración](https://pulsodefe.org/oracion) · [🎵 Alabanza](https://pulsodefe.org/alabanza) · [📻 Radio](https://pulsodefe.org/radio) · [📍 Congregarse](https://pulsodefe.org/congregarse) · [📜 Privacidad](https://pulsodefe.org/privacidad)
 
-2. **Oración de Fe y Aceptación**:
-   - Una oración guiada paso a paso.
-   - Botón interactivo *"¡Hice esta oración hoy!"* que despliega una ventana de celebración y los 4 pasos clave para comenzar la vida cristiana (orar, leer la Biblia, buscar iglesia, compartirlo).
-   - Botón para contactar directamente por WhatsApp a los nuevos creyentes.
-
-3. **Botiquín Bíblico Interactivo**:
-   - Filtros por estado emocional y necesidad: Ansiedad/Estrés, Tristeza/Soledad, Culpa/Perdón, Cansancio/Fuerzas, Dirección/Futuro.
-   - Opción con 1 clic para copiar el versículo o compartirlo directamente en WhatsApp.
-
-4. **Devocionales y Reflexiones Breves**:
-   - Artículos de 2-3 minutos con lecturas edificantes (*Paz en la tormenta*, *La gracia que no merecíamos*, *Propósito de vida*).
-   - Lector modal interactivo con versículo clave y oración de cierre para cada día.
-
-5. **Testimonios Reales de Transformación**:
-   - Historias de restauración de vida, paz mental y matrimonios reconciliados.
-
-6. **Buzón de Peticiones de Oración y Acompañamiento**:
-   - Formulario sencillo con opción de anonimato o datos de contacto.
-   - Envío directo a WhatsApp con mensaje prediseñado listo para enviar.
-
-7. **Música Ambiental Suave (Web Audio API)**:
-   - Botón *"Música de Paz"* que reproduce acordes generativos meditativos y pacíficos directamente desde el navegador, sin necesidad de archivos pesados.
+</div>
 
 ---
 
-## 🚀 Cómo Visualizar y Probar la Página
+## 🧭 Accesos Rápidos del Ecosistema
 
-### Backend integrado (recomendado)
+| Módulo | Ruta Web / Endpoint | Estado | Descripción |
+| :--- | :--- | :---: | :--- |
+| **Inicio y Evangelio** | [`/`](https://pulsodefe.org/) · [`/evangelio`](https://pulsodefe.org/evangelio) | 🟢 Activo | Presentación del Evangelio, promesa diaria y oración de fe. |
+| **Biblia en Línea** | [`/biblia`](https://pulsodefe.org/biblia) | 🟢 Activo | Lectura por capítulos, audio, búsqueda y contexto histórico (Wikipedia). |
+| **Devocionales** | [`/devocionales`](https://pulsodefe.org/devocionales) | 🟢 Activo | Devocional diario, audio, tarjetas y traductor instantáneo (ES/EN/PT). |
+| **Promesas y Fondos HD** | [`/promesas`](https://pulsodefe.org/promesas) | 🟢 Activo | Botiquín bíblico, generador de tarjetas y galería HD libre (Picsum). |
+| **Alabanza y Letras** | [`/alabanza`](https://pulsodefe.org/alabanza) | 🟢 Activo | Reproductor cristiano, música instrumental y letras vía LRCLIB. |
+| **Radio 24/7** | [`/radio`](https://pulsodefe.org/radio) | 🟢 Activo | Stream propio + emisoras cristianas en vivo vía Radio Browser. |
+| **Congregarse y Mapa** | [`/congregarse`](https://pulsodefe.org/congregarse) | 🟢 Activo | Mapa interactivo OpenStreetMap + Leaflet y clima en vivo (Open-Meteo). |
+| **Proyección / OBS** | [`/multimedia`](https://pulsodefe.org/multimedia) | 🟢 Activo | Sincronización en tiempo real entre dispositivos vía `live-sync.js`. |
+| **Aspectos Legales** | [`/privacidad`](https://pulsodefe.org/privacidad) · [`/terminos`](https://pulsodefe.org/terminos) · [`/cookies`](https://pulsodefe.org/cookies) | 🟢 Activo | Política de privacidad (Ley 8968 CR), términos de uso y banner de cookies. |
 
-El proyecto incluye un backend Node.js con Express y SQLite. Sirve las páginas y expone la API bajo `/api` (también bajo `/evangelista/api`). Se requiere Node.js 22 o superior porque usa `node:sqlite`.
+---
 
-Desde la carpeta del proyecto:
+## 🗺️ Arquitectura General
+
+```mermaid
+flowchart LR
+  User["Usuario Web / PWA / App Capacitor"] --> Nginx["Nginx + HTTPS"]
+  Nginx --> Web["sitio-evangelizacion (Node.js :3020)"]
+  Nginx --> Api["api.pulsodefe.org (:3021)"]
+  Web --> SQLite[("SQLite data/evangelizacion.db")]
+  Web --> OpenAPIs["APIs sin clave (LRCLIB, Deezer, OSM, Open-Meteo, Radio Browser, Wikipedia, Picsum, MyMemory)"]
+  Web --> OptAPIs["APIs opcionales (Gemini, Groq, API.Bible, YouTube, Pexels, Turnstile, Resend, OneSignal)"]
+  Web --> Bots["Telegram Bot + WhatsApp Bot"]
+```
+
+---
+
+## ⚡ Paneles Desplegables (Haz clic para abrir)
+
+<details>
+<summary><b>🔓 1. APIs Públicas Abiertas (CORS <code>*</code>, solo lectura, sin clave)</b></summary>
+
+Disponibles directamente desde cualquier app, widget o navegador en `https://pulsodefe.org/api/public/...` (y alias `/api/open/...`):
+
+| Endpoint | Descripción | Prueba rápida |
+| :--- | :--- | :--- |
+| `GET /api/public/info` | Información del ministerio y catálogo abierto | `curl https://pulsodefe.org/api/public/info` |
+| `GET /api/public/versiculo-hoy` | Promesa / versículo del día en JSON | `curl https://pulsodefe.org/api/public/versiculo-hoy` |
+| `GET /api/public/promesas?q=` | Búsqueda de promesas bíblicas | `curl 'https://pulsodefe.org/api/public/promesas?q=paz'` |
+| `GET /api/public/oraciones` | Peticiones aprobadas del muro de oración | `curl https://pulsodefe.org/api/public/oraciones` |
+| `GET /api/public/testimonios` | Testimonios aprobados | `curl https://pulsodefe.org/api/public/testimonios` |
+| `GET /api/public/devocional` | Devocional diario vigente | `curl https://pulsodefe.org/api/public/devocional` |
+| `GET /api/public/plan` | Plan de fe de 7 días | `curl https://pulsodefe.org/api/public/plan` |
+| `GET /api/public/stats` | Contadores públicos del ministerio | `curl https://pulsodefe.org/api/public/stats` |
+| `GET /api/public/network` | Diagnóstico de origen y red actual | `curl https://pulsodefe.org/api/public/network` |
+| `GET /rss.xml` · `/feed.xml` | Feed RSS 2.0 de promesa y devocional diario | `curl https://pulsodefe.org/rss.xml` |
+
+</details>
+
+<details>
+<summary><b>🌍 2. APIs Externas Integradas Sin Clave (listas para usar)</b></summary>
+
+Implementadas en [`external-apis.js`](external-apis.js):
+
+- **LRCLIB** (`GET /api/musica/letras?track=&artist=`): letras de alabanzas.
+- **Deezer Public API** (`GET /api/musica/buscar-avanzado?q=`): búsqueda musical con carátulas y previews.
+- **OpenStreetMap + Nominatim** (`GET /api/congregarse/mapa?q=`): geocodificación y mapa Leaflet.
+- **Open-Meteo** (`GET /api/congregarse/clima?lat=&lon=`): clima actual para cultos y células.
+- **Radio Browser** (`GET /api/radio/emisoras?q=christian&lang=spanish`): directorio de emisoras cristianas en vivo.
+- **Wikipedia REST API** (`GET /api/biblia/contexto?q=`): contexto histórico y geográfico bíblico.
+- **Bible-API.com** (`GET /api/biblia-rapida?ref=`): consulta rápida complementaria a Bolls.life.
+- **Picsum Photos** (`GET /api/imagenes/fondos?q=`): fondos HD libres de derechos.
+- **MyMemory** (`GET /api/traducir?q=&langpair=es|en`): traducción rápida ES / EN / PT.
+
+</details>
+
+<details>
+<summary><b>🔑 3. APIs Opcionales con Clave (configurables vía <code>.env</code> o <code>/panel</code>)</b></summary>
+
+Consulta el estado activo en tiempo real en `GET /api/integraciones/estado`.
+
+| Variable / Clave | Servicio | Función |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` / `GROQ_API_KEY` | Google Gemini / Groq | Consejero bíblico IA y generación diaria |
+| `API_BIBLE_KEY` | API.Bible | Traducciones adicionales (`GET /api/biblia-ext/buscar`) |
+| `YOUTUBE_API_KEY` / `YOUTUBE_CHANNEL_ID` | YouTube Data & Live | Búsqueda oficial y detección de transmisión en vivo |
+| `PEXELS_API_KEY` / `UNSPLASH_ACCESS_KEY` | Pexels / Unsplash | Fondos HD curados para tarjetas y proyección |
+| `ELEVENLABS_API_KEY` | ElevenLabs | Voces naturales para audio devocional |
+| `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile | Protección anti-spam en oración y testimonios |
+| `RESEND_API_KEY` / `BREVO_API_KEY` | Resend / Brevo | Correos transaccionales (`POST /api/admin/email/test`) |
+| `ONESIGNAL_APP_ID` / `ONESIGNAL_REST_API_KEY` / `FCM_SERVER_KEY` | OneSignal / Firebase | Notificaciones push (`POST /api/admin/push`) |
+| `AZURACAST_URL` / `ICECAST_STATUS_URL` | AzuraCast / Icecast | Metadata en vivo en `GET /api/radio/now-playing` |
+| `SENTRY_DSN` | Sentry | Monitoreo de errores |
+
+</details>
+
+<details>
+<summary><b>🛡️ 4. Control de Acceso por Origen, Red y Aspectos Legales</b></summary>
+
+- **CORS por Origen** (`createOriginAndNetworkMiddleware` en [`external-apis.js`](external-apis.js)):
+  - Lecturas públicas abiertas (`*`) para `/api/public/*`, `/api/open/*` y consultas abiertas.
+  - Orígenes de confianza (`https://*.pulsodefe.org`, `localhost`, `capacitor://localhost`, o lista en `ALLOWED_ORIGINS` / `allowed_origins`) para el resto de endpoints.
+- **Políticas de Red / IP**:
+  - `BLOCKED_IPS` / `blocked_ips` para bloquear IPs abusivas.
+  - `ADMIN_ALLOWED_IPS` / `admin_allowed_ips` para restringir `/api/admin/*` a IPs autorizadas o red privada local.
+- **Legal y Privacidad**:
+  - [`privacidad.html`](privacidad.html), [`terminos.html`](terminos.html), [`cookies.html`](cookies.html) y banner global de consentimiento en [`public/pwa-client.js`](public/pwa-client.js).
+
+</details>
+
+<details>
+<summary><b>🚀 5. Instalación Local, Pruebas y Despliegue</b></summary>
+
+Requiere **Node.js 22+** (usa `node:sqlite`).
 
 ```bash
+# 1. Instalar dependencias
 npm install
-ADMIN_PASSWORD='elige-una-clave-segura' npm start
+
+# 2. Iniciar servidor (puerto 3020 por defecto)
+ADMIN_PASSWORD='tu-clave-segura' npm start
+
+# 3. Ejecutar suite de pruebas automáticas
+npm test
 ```
 
-El servidor escucha en el puerto `3020` por defecto. Puedes cambiarlo con `PORT`; `HOST` controla la interfaz de red (por defecto `0.0.0.0`). La base de datos se crea en `data/evangelizacion.db` al iniciar.
+> **Nota:** Para la app móvil Android/iOS (Capacitor + `@capacitor/local-notifications`), consulta el repositorio hermano [`SantiOFC-dev/pulso-de-fe-app`](https://github.com/SantiOFC-dev/pulso-de-fe-app).
 
-Variables opcionales:
-
-| Variable | Uso |
-| --- | --- |
-| `ADMIN_PASSWORD` | Clave requerida para las rutas `/api/admin/*` y el panel. Si falta, las operaciones administrativas quedan rechazadas. |
-| `GEMINI_API_KEY` | Habilita el chat de consejería y funciones de generación basadas en Gemini. |
-| `GROQ_API_KEY` | Habilita el proveedor Groq de respaldo para el chat. |
-| `WHATSAPP_NUMBER` | Número predeterminado para el contacto por WhatsApp. |
-| `SITE_URL` | URL pública del sitio para enlaces generados por el servidor. |
-| `PORT`, `HOST` | Puerto e interfaz de escucha del servidor. |
-
-Configura las variables en el entorno del proceso o en el gestor de servicios que uses (systemd/PM2). El proyecto no carga automáticamente archivos `.env`.
-
-### Rutas principales de la API
-
-Las consultas devuelven JSON, salvo `GET /api/biblia-audio`, que entrega audio `audio/mpeg`. En producción, la base es `https://pulsodefe.org/api`. Para descubrir rutas y páginas disponibles consulta `GET /api/catalog`; `GET /api/pages` lista el contenido del sitio y `GET /api/pages/:slug` entrega el texto de una página pública. `GET /api/search?q=esperanza` busca en las páginas y en promesas, testimonios aprobados, devocional del día y peticiones publicadas. También funciona el prefijo `/evangelista/api`.
-
-Ejemplos:
-
-```bash
-curl https://pulsodefe.org/api/catalog
-curl https://pulsodefe.org/api/pages/evangelio
-curl 'https://pulsodefe.org/api/search?q=esperanza'
-curl 'https://pulsodefe.org/api/biblia-buscar/RV1960?q=salmos%2023'
-```
-
-Las rutas administrativas aceptan la clave en `x-admin-password` o como `Authorization: Bearer <clave>`.
-
-| Método y ruta | Función |
-| --- | --- |
-| `GET /api/health` | Estado del servicio. |
-| `GET /api/config`, `GET /api/plan`, `GET /api/promesas`, `GET /api/promesa/hoy` | Configuración pública y recursos de fe. |
-| `POST /api/oracion` | Guarda petición de oración o decisión de fe. Enviar `mensaje`; admite `nombre`, `ciudad`, `motivo`, `tipo` y `publica`. |
-| `GET /api/oraciones/publicas` | Lista peticiones que la persona autorizó publicar. |
-| `POST /api/oracion/:id/amen` | Añade un “Amén” a una petición pública. |
-| `GET /api/testimonios`, `POST /api/testimonios` | Consulta testimonios aprobados y envía uno para revisión. |
-| `POST /api/chat` | Envía un mensaje al consejero IA; requiere una clave Gemini o Groq. |
-| `POST /api/admin/login` | Valida la clave administrativa. |
-| `/api/admin/oraciones`, `/api/admin/testimonios`, `/api/admin/config` | Consulta y administra contenido; requiere autenticación administrativa. |
-| `PUT /api/admin/config` | Guarda claves Gemini/Groq y configuración de Telegram/WhatsApp desde el panel. Las claves nunca se devuelven al navegador. |
-| `POST /api/admin/apis/test` | Prueba la conexión de Gemini y Groq; requiere autenticación administrativa. |
-| `GET /api/biblia/:version/:book/:chapter`, `GET /api/biblia-buscar/:version?q=...` | Consulta y busca pasajes bíblicos. `:book` acepta el número (por ejemplo, `19`) o el nombre del libro (por ejemplo, `Salmos`). |
-
-Las rutas de administración completas, incluyendo visitas, Telegram y contenido diario, están implementadas en `server.js`.
-
-### Opción 2: Servidor estático (solo páginas)
-
-Para mostrar archivos HTML sin usar las funciones de API, dentro de `/root/sitio-evangelizacion`:
-
-```bash
-python3 -m http.server 8080
-```
-Luego puedes abrirla en `http://localhost:8080`. En este modo no funcionarán la base de datos, el panel ni las rutas `/api`.
+</details>
 
 ---
 
-## 🌐 Cómo Publicarla en Internet
-
-### En Vercel o Netlify (Gratis y con dominio propio o subdominio):
-1. Sube el archivo `index.html` a un repositorio de GitHub (o arrástralo directamente a [Netlify Drop](https://app.netlify.com/drop)).
-2. Tu sitio estará en línea en segundos con HTTPS automático.
-
-### En este mismo servidor VPS (Nginx):
-Si tienes un dominio o subdominio apuntando a este servidor (por ejemplo `esperanza.tudominio.com`):
-1. Crea un archivo en `/etc/nginx/sites-available/esperanza`:
-```nginx
-server {
-    listen 80;
-    server_name esperanza.tudominio.com;
-    root /root/sitio-evangelizacion;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-2. Actívalo con:
-```bash
-ln -s /etc/nginx/sites-available/esperanza /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
-```
-3. Genera el certificado SSL gratis con Let's Encrypt:
-```bash
-certbot --nginx -d esperanza.tudominio.com
-```
-
----
-
-## ✏️ Personalizaciones Frecuentes
-
-- **Número de WhatsApp de contacto**:
-  En el archivo `index.html`, busca `https://wa.me/?text=` y reemplázalo por `https://wa.me/TUNUMEROCONPREFIJO?text=` (por ejemplo: `https://wa.me/34600000000?text=`).
-- **Nombre de tu ministerio, iglesia o proyecto personal**:
-  Reemplaza el texto "Hay Esperanza" por el nombre de tu ministerio.
-- **Agregar más versículos**:
-  En el arreglo `promesasData` dentro del script de `index.html`, puedes añadir todos los pasajes bíblicos que desees.
+<div align="center">
+  <sub>© 2026 <strong>Pulso de Fe</strong> · Ministerio Evangelista Santiago Delgado · Pérez Zeledón, Costa Rica 🇨🇷</sub>
+</div>
