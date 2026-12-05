@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos y Kit para Iglesias — Pulso de Fe</title>
+  <meta name="description" content="Widget gratuito del versículo del día, feed RSS, API pública abierta y recursos digitales de Pulso de Fe para iglesias y ministerios.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pulsodefe.org/recursos">
+  <meta property="og:title" content="Recursos y Kit para Iglesias — Pulso de Fe">
+  <meta property="og:description" content="Integra el versículo diario, feed RSS y herramientas bíblicas gratuitas de Pulso de Fe en tu sitio web.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/jpeg" href="/img/icon-pulsodefe.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { serif: ['Playfair Display', 'Georgia', 'serif'], sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] } } } }
+  </script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a id="homeLink" href="/" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-amber-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg transition-colors">← Pulso de Fe</a>
+      <div class="flex items-center gap-2">
+        <a id="bibliaLink" href="/biblia" class="text-xs font-semibold text-slate-300 hover:text-amber-400 px-3 py-1.5 rounded-lg">📖 Biblia</a>
+        <a id="promesasLink" href="/promesas" class="text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">✨ Promesas</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-10 space-y-10">
+    <section class="text-center space-y-4 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Kit Digital Gratuito para Iglesias
+      </span>
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">Recursos Abiertos de Pulso de Fe</h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        Comparte la Palabra de Dios en tu sitio web, blog o comunidad usando nuestro widget embebible, feed RSS diario y API pública gratuita sin registro.
+      </p>
+    </section>
+
+    <!-- Widget Embebible + Vista previa en vivo -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          <h2>Widget del Versículo del Día</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Copia y pega estas dos líneas en cualquier página HTML, WordPress o sitio de tu congregación. Se actualiza automáticamente cada día.
+        </p>
+        <pre id="widgetCodeBlock" class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-sky-300 overflow-x-auto">&lt;div id="pulso-de-fe-widget"&gt;&lt;/div&gt;
+&lt;script src="https://pulsodefe.org/widget.js" defer&gt;&lt;/script&gt;</pre>
+        <button id="copyWidgetCodeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition-colors">
+          📋 Copiar código HTML
+        </button>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+          <h2>Vista previa en vivo</h2>
+        </div>
+        <div id="pulso-de-fe-widget"></div>
+      </div>
+    </section>
+
+    <!-- Herramientas y APIs Abiertas -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+          <i data-lucide="rss" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-white">Feed RSS Diario</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Suscríbete desde cualquier lector RSS, app o automatización para recibir la promesa y el devocional diario.</p>
+        <a id="rssLink" href="/rss.xml" target="_blank" class="inline-block text-xs font-bold text-amber-400 hover:underline">Abrir /rss.xml ↗</a>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+          <i data-lucide="terminal" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-white">API Pública Abierta</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Consultas JSON de solo lectura con CORS habilitado para apps, bots y proyectos cristianos.</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="testPublicApiBtn" type="button" class="text-xs font-bold text-sky-400 hover:underline cursor-pointer">Probar /api/public/info</button>
+          <a href="https://api.pulsodefe.org/docs" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-amber-400 hover:underline">API Docs ↗</a>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <i data-lucide="radio" class="w-5 h-5"></i>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-white">Canales y Proyección</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">Controla versículos y letras en vivo desde el teléfono hacia tu proyector u OBS, o escucha Radio 24/7.</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a id="multimediaLink" href="/multimedia" class="text-xs font-bold text-emerald-400 hover:underline">Panel /multimedia →</a>
+          <a id="radioLink" href="/radio" class="text-xs font-bold text-slate-300 hover:text-amber-400">Radio 24/7 →</a>
+        </div>
+      </div>
+    </section>
+
+    <pre id="apiPreviewBox" class="hidden p-4 rounded-2xl bg-slate-900 border border-slate-800 text-xs text-emerald-300 overflow-x-auto max-h-64"></pre>
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 px-4 text-center text-xs text-slate-500 space-y-2">
+    <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+      <a id="footerPrivacidad" href="/privacidad" class="hover:text-amber-400">Política de Privacidad</a>
+      <span>·</span>
+      <a id="footerTerminos" href="/terminos" class="hover:text-amber-400">Términos de Uso</a>
+      <span>·</span>
+      <a id="footerCookies" href="/cookies" class="hover:text-amber-400">Aviso de Cookies</a>
+    </div>
+    <div>Pulso de Fe • Ministerio Evangelista Santiago Delgado</div>
+  </footer>
+
+  <script src="/widget.js" defer></script>
+  <script src="/pwa-client.js"></script>
+  <script>
+    (function () {
+      var base = window.location.pathname.startsWith('/evangelista') ? '/evangelista' : '';
+      if (base) {
+        ['homeLink', 'bibliaLink', 'promesasLink', 'rssLink', 'multimediaLink', 'radioLink', 'footerPrivacidad', 'footerTerminos', 'footerCookies'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el && el.getAttribute('href').startsWith('/')) el.href = base + el.getAttribute('href');
+        });
+      }
+      if (window.lucide) window.lucide.createIcons();
+      window.addEventListener('load', function () { if (window.lucide) window.lucide.createIcons(); });
+
+      var copyBtn = document.getElementById('copyWidgetCodeBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var snippet = '<div id="pulso-de-fe-widget"></div>\n<script src="https://pulsodefe.org/widget.js" defer><\/script>';
+          navigator.clipboard && navigator.clipboard.writeText(snippet).then(function () {
+            copyBtn.textContent = '✅ ¡Código copiado!';
+            setTimeout(function () { copyBtn.textContent = '📋 Copiar código HTML'; }, 2000);
+          });
+        });
+      }
+
+      var testBtn = document.getElementById('testPublicApiBtn');
+      var previewBox = document.getElementById('apiPreviewBox');
+      if (testBtn && previewBox) {
+        testBtn.addEventListener('click', async function () {
+          previewBox.classList.remove('hidden');
+          previewBox.textContent = 'Consultando /api/public/info...';
+          try {
+            var r = await fetch((base ? base + '/api' : '/api') + '/public/info');
+            var d = await r.json();
+            previewBox.textContent = JSON.stringify(d, null, 2);
+          } catch (_) {
+            previewBox.textContent = 'Error consultando la API.';
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="/pulso-radar.js" defer></script>
+</body>
+</html>

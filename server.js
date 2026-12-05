@@ -827,7 +827,8 @@ const PUBLIC_PAGE_FILES = {
   'oracion-manana': ['Oración de la mañana', 'oracion-manana.html'],
   privacidad: ['Privacidad', 'privacidad.html'],
   terminos: ['Términos de Uso', 'terminos.html'],
-  cookies: ['Aviso de Cookies', 'cookies.html']
+  cookies: ['Aviso de Cookies', 'cookies.html'],
+  recursos: ['Recursos y Widget', 'recursos.html']
 };
 
 const DAILY_PAGE_TOPICS = Object.fromEntries(
@@ -3484,6 +3485,7 @@ const oracionMananaFile = path.join(__dirname, 'oracion-manana.html');
 const privacidadFile = path.join(__dirname, 'privacidad.html');
 const terminosFile = path.join(__dirname, 'terminos.html');
 const cookiesFile = path.join(__dirname, 'cookies.html');
+const recursosFile = path.join(__dirname, 'recursos.html');
 const cultoPruebaFuegoFile = path.join(__dirname, 'culto-a-prueba-de-fuego.html');
 const celulaVillaLigiaFile = path.join(__dirname, 'celula-villa-ligia.html');
 const evangelioFile = path.join(__dirname, 'evangelio.html');
@@ -3686,6 +3688,11 @@ app.get(['/cookies', '/cookies/', '/evangelista/cookies', '/evangelista/cookies/
   res.sendFile(cookiesFile);
 });
 
+app.get(['/recursos', '/recursos/', '/evangelista/recursos', '/evangelista/recursos/'], (req, res) => {
+  recordVisit(req, '/recursos');
+  res.sendFile(recursosFile);
+});
+
 app.get(['/robots.txt', '/evangelista/robots.txt'], (req, res) => {
   const baseUrl = `https://${req.get('host') || 'pulsodefe.org'}`;
   res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /panel\nDisallow: /radar\nDisallow: /api\nSitemap: ${baseUrl}/sitemap.xml\n`);
@@ -3713,6 +3720,7 @@ app.get(['/sitemap.xml', '/evangelista/sitemap.xml'], (req, res) => {
     '/privacidad',
     '/terminos',
     '/cookies',
+    '/recursos',
     '/oracion-ansiedad',
     '/oracion-familia',
     '/oracion-manana',
